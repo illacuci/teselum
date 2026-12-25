@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modos de juego · Teselum</title>
-<meta name="description" content="Los tres modos de Teselum: Clásico sin fin, Aventura con 90 niveles sobre un mapa de 6 mundos y el Torneo del día con modificadores.">
+<meta name="description" content="Los tres modos de Teselum: Clásico sin fin, Aventura con 90 niveles en un archipiélago de 6 islas y el Torneo del día con modificadores.">
 <meta name="theme-color" content="#0b1530">
 <link rel="alternate" hreflang="es" href="modos.html">
 <link rel="alternate" hreflang="en" href="en/modos.html">
@@ -30,12 +30,12 @@
 <thead><tr><th></th><th>Clásico</th><th>Aventura</th><th>Torneo del día</th></tr></thead>
 <tbody>
 <tr><th>Objetivo</th><td>Tu mejor puntuación</td><td>Cumplir la meta del nivel</td><td>Máximos puntos en 40 jugadas (25 con Relámpago)</td></tr>
-<tr><th>Tablero inicial</th><td>Vacío</td><td>Con un dibujo de piedras o teselas</td><td>Con un dibujo, 3 teselas doradas y lo que añadan los modificadores</td></tr>
-<tr><th>Jugadas</th><td>Sin límite</td><td>Limitadas (22 a 93 según el nivel)</td><td>40 o 25</td></tr>
+<tr><th>Tablero inicial</th><td>Vacío</td><td>Con un dibujo de piedras o teselas; en algunas islas, con forma</td><td>Con un dibujo, 3 teselas doradas y lo que añadan los modificadores</td></tr>
+<tr><th>Jugadas</th><td>Sin límite</td><td>Limitadas (22 a 87 según el nivel)</td><td>40 o 25</td></tr>
 <tr><th>Teselas doradas</th><td>1 moneda cada una</td><td>Cuentan para el objetivo; no dan monedas</td><td>1 moneda cada una en el primer intento del día</td></tr>
 <tr><th>Segunda oportunidad</th><td>Sí, hasta 2</td><td>Sí, hasta 2</td><td>No</td></tr>
 <tr><th>Se guarda a medias</th><td>Sí</td><td>No</td><td>No</td></tr>
-<tr><th>Tabla de posiciones</th><td>No</td><td>Ranking de cada nivel, por jugadas usadas</td><td>Tabla de 50 jugadores, con premios</td></tr>
+<tr><th>Tabla de posiciones</th><td>No</td><td>Ranking de cada nivel, por jugadas usadas, y ranking de Aventura</td><td>Tabla de 50 jugadores, con premios</td></tr>
 </tbody></table></div>
 
 <h2 id="clasico">Clásico</h2>
@@ -54,41 +54,70 @@
 <h2 id="aventura">Aventura</h2>
 <div class="con-captura">
 <div class="texto">
-<p>90 niveles en 6 mundos de 15 niveles. Se desbloquean en orden: para abrir un nivel tienes que haber superado el anterior. No hay vidas ni energía: puedes reintentar un nivel todas las veces que quieras, sin coste.</p>
+<p>La Aventura tiene historia: <strong>Tesi</strong>, una zorra mosaiquista, te recibe en un archipiélago cuyas seis islas perdieron sus mosaicos y te pide ayuda para reconstruirlos. Son 90 niveles en <strong>6 islas de 15 niveles</strong>. Se desbloquean en orden: para abrir un nivel tienes que haber superado el anterior. No hay vidas ni energía: puedes reintentar un nivel todas las veces que quieras, sin coste.</p>
 
 <h3 id="mapa">El mapa</h3>
-<p>Los niveles están sobre un <strong>mapa en forma de camino sinuoso</strong> que recorre los seis mundos de abajo arriba. Cada nivel es un nodo del camino:</p>
+<p>Los niveles están sobre un <strong>camino ilustrado</strong> que recorre las seis islas de abajo arriba: la Isla 1 queda abajo y la 6, arriba. Cada isla tiene su paisaje, sus decorados a los lados del camino y una <strong>portada</strong> con su nombre, la mecánica que presenta y las estrellas que llevas de las 45 posibles. Cada nivel es un nodo del camino:</p>
 <ul>
-<li>Los niveles superados muestran sus <strong>estrellas</strong>, y el tramo de camino ya recorrido se pinta con el color del mundo.</li>
-<li>El <strong>nivel actual</strong> lleva encima tu <a href="competir.html#perfil">avatar</a>; al abrir el mapa, la vista se centra en él.</li>
+<li>Los niveles superados muestran sus <strong>estrellas</strong>, y el tramo de camino ya recorrido se pinta con el color de la isla.</li>
+<li>El <strong>nivel actual</strong> lleva encima tu <a href="competir.html#perfil">avatar</a> y, a su lado, los avatares de otros jugadores que están en ese mismo nivel; al abrir el mapa, la vista se centra en él.</li>
 <li>Los niveles que todavía no puedes jugar tienen un candado.</li>
 <li>Una pequeña insignia indica si el nivel es de teselas doradas, de hielo o de bombas.</li>
-<li>Cada mundo tiene su cartel, con el nombre de su tema y las estrellas que llevas de las 45 posibles.</li>
+<li>Los <a href="#dificiles">niveles difíciles</a> llevan una <strong>calavera violeta</strong> y el jefe de cada isla es un nodo más grande con una <strong>corona</strong>.</li>
+<li>Arriba del mapa están tus estrellas de las 270 posibles y un botón con tu puesto en el <a href="competir.html#ranking-aventura">ranking de Aventura</a>.</li>
 </ul>
-<p>Al tocar un nivel ves su objetivo, sus jugadas, las estrellas que ya tienes y el <strong>ranking del nivel</strong>: 20 jugadores ordenados por las jugadas que usaron para superarlo (menos es mejor). Al ganar vuelves a verlo, ya con tu puesto. Los detalles están en <a href="competir.html#ranking">Competir</a>.</p>
+<p>Al tocar un nivel se abre su ventana, con el objetivo, las jugadas y las estrellas que ya tienes, y además:</p>
+<ul>
+<li>El aviso de <strong>Nivel difícil</strong> o <strong>Jefe de la isla</strong>, si lo es.</li>
+<li>Los <strong>modificadores</strong> del nivel: tablero con forma, bandeja de 2 piezas, hielo y bombas.</li>
+<li><strong>«En este nivel ahora»</strong>: los avatares de los jugadores que están en ese nivel.</li>
+<li>El <strong>ranking del nivel</strong>: 20 jugadores ordenados por las jugadas que usaron para superarlo (menos es mejor). Al ganar vuelves a verlo, ya con tu puesto.</li>
+</ul>
+<p>Los detalles de los rankings están en <a href="competir.html#ranking">Competir</a>. En esta versión el juego no tiene servidor: los jugadores que ves en el mapa y en los rankings los simula el propio juego en tu dispositivo.</p>
 
-<h3>Los mundos</h3>
-<p>Cada mundo se juega con su propio <a href="temas.html">tema visual</a>, lo tengas comprado o no.</p>
+<h3 id="islas">Las islas</h3>
+<p>Cada isla presenta una mecánica nueva y se juega con su propio <a href="temas.html">tema de tablero</a>, lo tengas comprado o no. Las jugadas de la tabla ya incluyen el recorte de los niveles difíciles.</p>
 <div class="tabla"><table>
-<thead><tr><th>Mundo</th><th>Niveles</th><th>Tema</th><th class="n">Jugadas por nivel</th></tr></thead>
+<thead><tr><th>Isla</th><th>Niveles</th><th>Qué presenta</th><th>Tema del tablero</th><th class="n">Jugadas por nivel</th></tr></thead>
 <tbody>
-<tr><th>1</th><td>1–15</td><td>Talavera</td><td class="n">22 a 41</td></tr>
-<tr><th>2</th><td>16–30</td><td>Neón</td><td class="n">31 a 66</td></tr>
-<tr><th>3</th><td>31–45</td><td>Madera</td><td class="n">36 a 66</td></tr>
-<tr><th>4</th><td>46–60</td><td>Caramelo</td><td class="n">32 a 69</td></tr>
-<tr><th>5</th><td>61–75</td><td>Jade</td><td class="n">31 a 76</td></tr>
-<tr><th>6</th><td>76–90</td><td>Tinta</td><td class="n">33 a 93</td></tr>
+<tr><th>1 · Pradera Mosaico</th><td>1–15</td><td>Lo básico: puntos, líneas y teselas doradas</td><td>Talavera</td><td class="n">22 a 41</td></tr>
+<tr><th>2 · Glaciar Cristal</th><td>16–30</td><td><a href="como-jugar.html#hielo">Teselas heladas</a></td><td>Océano</td><td class="n">31 a 66</td></tr>
+<tr><th>3 · Cañón Partido</th><td>31–45</td><td><a href="#formas">Tableros con forma</a>, en los 15 niveles</td><td>Desierto</td><td class="n">26 a 64</td></tr>
+<tr><th>4 · Volcán Brasa</th><td>46–60</td><td><a href="como-jugar.html#bombas">Bombas</a> con cuenta atrás; 5 niveles con forma</td><td>Madera</td><td class="n">29 a 69</td></tr>
+<tr><th>5 · Selva Susurro</th><td>61–75</td><td><a href="#bandeja-corta">Bandeja corta</a> en los 15 niveles; 1 nivel con forma</td><td>Jade</td><td class="n">35 a 87</td></tr>
+<tr><th>6 · Ciudad Neón</th><td>76–90</td><td>Todo junto: forma en 10 niveles, hielo, bombas y bandeja corta en los niveles difíciles</td><td>Neón</td><td class="n">28 a 80</td></tr>
+</tbody></table></div>
+
+<h3 id="formas">Tableros con forma</h3>
+<p>Desde el Cañón Partido hay tableros en los que <strong>algunas celdas no existen</strong>: ahí no se puede colocar nada. Hay ocho formas: esquinas cortadas, hueco central, diamante, muescas, cruz, cuatro pilares, escalera y rejilla.</p>
+<ul>
+<li>Una fila o una columna se completa cuando se llenan <strong>todas sus celdas reales</strong>; las que no existen no cuentan.</li>
+<li>Todas las formas dejan sitio para la pieza de 3×3.</li>
+<li>Tienen forma los 15 niveles del Cañón Partido, los niveles 48, 51, 54, 57 y 60 del Volcán Brasa, el 72 de la Selva Susurro y 10 de los 15 de Ciudad Neón.</li>
+<li>Los niveles cuyo objetivo es <strong>desactivar bombas</strong> van siempre en tablero completo.</li>
+</ul>
+
+<h3 id="bandeja-corta">Bandeja corta</h3>
+<p>En los 15 niveles de la Selva Susurro y en los niveles difíciles de Ciudad Neón (80, 85 y 90) llegan <strong>2 piezas por reparto</strong> en vez de 3. Tienes menos opciones en cada bandeja; a cambio, las piezas de esos niveles son algo más sencillas. La reserva funciona igual.</p>
+
+<h3 id="dificiles">Niveles difíciles y jefes de isla</h3>
+<p>En cada isla hay tres niveles especiales. El mapa los marca y la ventana del nivel lo avisa antes de empezar.</p>
+<div class="tabla"><table>
+<thead><tr><th>Nivel</th><th>Cuáles</th><th>En el mapa</th><th>Jugadas</th><th>Premio de monedas</th></tr></thead>
+<tbody>
+<tr><th>Nivel difícil</th><td>El 5.º y el 10.º de cada isla</td><td>Calavera violeta</td><td>10 % menos</td><td>Doble</td></tr>
+<tr><th>Jefe de la isla</th><td>El 15.º de cada isla (niveles 15, 30, 45, 60, 75 y 90)</td><td>Nodo más grande con corona</td><td>15 % menos</td><td>Triple</td></tr>
 </tbody></table></div>
 
 <h3>Los objetivos</h3>
-<p>Hay cinco tipos de objetivo. Los tres primeros se alternan en el Mundo 1; el hielo se suma en el nivel 16 y las bombas en el 46:</p>
+<p>Hay cinco tipos de objetivo. Los tres primeros se alternan en la Isla 1; el hielo se suma en el nivel 16 y las bombas en el 46:</p>
 <div class="tabla"><table>
 <thead><tr><th>Tipo</th><th>Qué pide</th><th class="n">Niveles</th><th>Primer nivel</th><th>Último nivel</th></tr></thead>
 <tbody>
-<tr><th>Puntos</th><td>Alcanzar una puntuación</td><td class="n">19</td><td>Nivel 1: 180 puntos en 24 jugadas</td><td>Nivel 89: 2.120 puntos en 93 jugadas</td></tr>
-<tr><th>Teselas doradas</th><td>Recoger teselas doradas</td><td class="n">18</td><td>Nivel 2: 5 doradas en 22 jugadas</td><td>Nivel 85: 28 doradas en 60 jugadas</td></tr>
-<tr><th>Líneas</th><td>Limpiar filas o columnas</td><td class="n">18</td><td>Nivel 3: 5 líneas en 24 jugadas</td><td>Nivel 87: 31 líneas en 73 jugadas</td></tr>
-<tr><th>Hielo</th><td>Romper todas las <a href="como-jugar.html#hielo">teselas heladas</a></td><td class="n">20</td><td>Nivel 16: 6 hielos en 42 jugadas</td><td>Nivel 90: 10 hielos en 33 jugadas</td></tr>
+<tr><th>Puntos</th><td>Alcanzar una puntuación</td><td class="n">19</td><td>Nivel 1: 180 puntos en 24 jugadas</td><td>Nivel 89: 2.120 puntos en 53 jugadas</td></tr>
+<tr><th>Teselas doradas</th><td>Recoger teselas doradas</td><td class="n">18</td><td>Nivel 2: 5 doradas en 22 jugadas</td><td>Nivel 85: 28 doradas en 55 jugadas</td></tr>
+<tr><th>Líneas</th><td>Limpiar filas o columnas</td><td class="n">18</td><td>Nivel 3: 5 líneas en 24 jugadas</td><td>Nivel 87: 31 líneas en 71 jugadas</td></tr>
+<tr><th>Hielo</th><td>Romper todas las <a href="como-jugar.html#hielo">teselas heladas</a></td><td class="n">20</td><td>Nivel 16: 6 hielos en 42 jugadas</td><td>Nivel 90: 10 hielos en 28 jugadas</td></tr>
 <tr><th>Bombas</th><td>Desactivar <a href="como-jugar.html#bombas">bombas</a></td><td class="n">15</td><td>Nivel 46: 4 bombas en 50 jugadas</td><td>Nivel 88: 8 bombas en 76 jugadas</td></tr>
 </tbody></table></div>
 <ul>
@@ -96,7 +125,7 @@
 <li>El tablero empieza con un dibujo simétrico de piedras grises o de teselas de colores: unas 4 celdas ocupadas en los primeros niveles y hasta 18 en los últimos. Desde el nivel 31 algunas llegan heladas y desde el 61 puede haber una bomba, aunque el objetivo sea otro. Las piedras se limpian como cualquier tesela al completar su línea.</li>
 <li>En los niveles de teselas doradas, el tablero ya trae algunas doradas colocadas (de 2 a 8) y casi la mitad de las piezas llegan con una.</li>
 <li>Una <strong>jugada</strong> es una pieza colocada en el tablero. Guardar en la reserva y usar ayudas no gasta jugadas.</li>
-<li>Antes de empezar cada nivel ves su objetivo, sus jugadas, las estrellas que ya tienes y el ranking del nivel. En la pausa puedes repasar el objetivo.</li>
+<li>Antes de empezar cada nivel ves su objetivo, sus jugadas, sus modificadores, las estrellas que ya tienes y el ranking del nivel. En la pausa puedes repasar el objetivo.</li>
 </ul>
 
 <h3 id="estrellas">Las estrellas</h3>
@@ -119,13 +148,14 @@
 <tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 20</span></td></tr>
 <tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 25</span></td></tr>
 </tbody></table></div>
+<p>En los <a href="#dificiles">niveles difíciles</a> todo ese premio vale el <strong>doble</strong> y en los jefes de isla, el <strong>triple</strong>: un jefe superado con tres estrellas da <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> la primera vez y <span class="num"><span class="moneda" aria-hidden="true"></span> 75</span> al repetirlo.</p>
 <p>En Aventura las teselas doradas no dan monedas, pero sí cuentan para el logro de las 100 doradas. Cada nivel superado da además 10 copas de liga + 5 por estrella y 20 XP del pase + 10 por estrella.</p>
 
 <h3>Si no llegas</h3>
 <p>Si te quedas sin jugadas («¡Sin jugadas!») o sin espacio, puedes usar una <a href="ayudas-y-monedas.html#segunda">segunda oportunidad</a>: 5 jugadas más en el primer caso, o un tablero despejado en el segundo. Si no, el nivel queda como no superado y puedes reintentarlo.</p>
 </div>
 <div>
-<figure class="captura"><img src="img/mapa.png" alt="Mapa de Aventura: un camino sinuoso con un nodo por nivel, las estrellas de los niveles superados y el avatar del jugador sobre el nivel actual" width="780" height="1688" loading="lazy"><figcaption>El mapa: un camino con un nodo por nivel y tu avatar en el nivel actual.</figcaption></figure>
+<figure class="captura"><img src="img/mapa.png" alt="Mapa de Aventura: un camino con un nodo por nivel, las estrellas de los niveles superados y el avatar del jugador sobre el nivel actual" width="780" height="1688" loading="lazy"><figcaption>El mapa: un camino con un nodo por nivel y tu avatar en el nivel actual.</figcaption></figure>
 <figure class="captura"><img src="img/aventura.png" alt="Nivel de Aventura en juego: arriba el avance del objetivo con su barra y las jugadas restantes" width="780" height="1688" loading="lazy"><figcaption>Arriba, el avance del objetivo y las jugadas que quedan.</figcaption></figure>
 <figure class="captura"><img src="img/ganado.png" alt="Pantalla de nivel superado con las estrellas, las jugadas usadas, el puesto en el ranking del nivel y las monedas ganadas" width="780" height="1688" loading="lazy"><figcaption>Nivel superado: estrellas, puesto y monedas.</figcaption></figure>
 </div>

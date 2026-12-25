@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game modes · Teselum</title>
-<meta name="description" content="The three modes of Teselum: endless Classic, Adventure with 90 levels on a map of 6 worlds and the Daily tournament with modifiers.">
+<meta name="description" content="The three modes of Teselum: endless Classic, Adventure with 90 levels across an archipelago of 6 islands and the Daily tournament with modifiers.">
 <meta name="theme-color" content="#0b1530">
 <link rel="alternate" hreflang="es" href="../modos.html">
 <link rel="alternate" hreflang="en" href="modos.html">
@@ -30,12 +30,12 @@
 <thead><tr><th></th><th>Classic</th><th>Adventure</th><th>Daily tournament</th></tr></thead>
 <tbody>
 <tr><th>Goal</th><td>Your best score</td><td>Meet the level target</td><td>Most points in 40 moves (25 with Lightning)</td></tr>
-<tr><th>Starting board</th><td>Empty</td><td>With a pattern of stones or tiles</td><td>With a pattern, 3 golden tiles and whatever the modifiers add</td></tr>
-<tr><th>Moves</th><td>Unlimited</td><td>Limited (22 to 93 depending on the level)</td><td>40 or 25</td></tr>
+<tr><th>Starting board</th><td>Empty</td><td>With a pattern of stones or tiles; on some islands, a shaped board</td><td>With a pattern, 3 golden tiles and whatever the modifiers add</td></tr>
+<tr><th>Moves</th><td>Unlimited</td><td>Limited (22 to 87 depending on the level)</td><td>40 or 25</td></tr>
 <tr><th>Golden tiles</th><td>1 coin each</td><td>Count toward the goal; no coins</td><td>1 coin each on your first try of the day</td></tr>
 <tr><th>Second chance</th><td>Yes, up to 2</td><td>Yes, up to 2</td><td>No</td></tr>
 <tr><th>Saved mid-game</th><td>Yes</td><td>No</td><td>No</td></tr>
-<tr><th>Standings</th><td>No</td><td>A ranking for every level, by moves used</td><td>A table of 50 players, with prizes</td></tr>
+<tr><th>Standings</th><td>No</td><td>A ranking for every level, by moves used, and the Adventure ranking</td><td>A table of 50 players, with prizes</td></tr>
 </tbody></table></div>
 
 <h2 id="clasico">Classic</h2>
@@ -54,41 +54,70 @@
 <h2 id="aventura">Adventure</h2>
 <div class="con-captura">
 <div class="texto">
-<p>90 levels in 6 worlds of 15 levels each. They unlock in order: to open a level you must have completed the previous one. There are no lives and no energy: you can retry a level as many times as you want, at no cost.</p>
+<p>Adventure has a story: <strong>Tesi</strong>, a fox who makes mosaics, welcomes you to an archipelago whose six islands have lost their mosaics, and asks for your help to rebuild them. There are 90 levels on <strong>6 islands of 15 levels each</strong>. They unlock in order: to open a level you must have completed the previous one. There are no lives and no energy: you can retry a level as many times as you want, at no cost.</p>
 
 <h3 id="mapa">The map</h3>
-<p>The levels sit on a <strong>map shaped like a winding path</strong> that runs through the six worlds from bottom to top. Each level is a node on the path:</p>
+<p>The levels sit on an <strong>illustrated path</strong> that runs through the six islands from bottom to top: Island 1 is at the bottom and Island 6 at the top. Each island has its own scenery, its own decorations beside the path and a <strong>cover</strong> with its name, the mechanic it introduces and the stars you have out of 45. Each level is a node on the path:</p>
 <ul>
-<li>Completed levels show their <strong>stars</strong>, and the stretch of path you have already covered is painted in the world's color.</li>
-<li>The <strong>current level</strong> has your <a href="competir.html#perfil">avatar</a> on top of it; when you open the map, the view centers on it.</li>
+<li>Completed levels show their <strong>stars</strong>, and the stretch of path you have already covered is painted in the island's color.</li>
+<li>The <strong>current level</strong> has your <a href="competir.html#perfil">avatar</a> on top of it and, next to it, the avatars of other players who are on that same level; when you open the map, the view centers on it.</li>
 <li>Levels you cannot play yet show a padlock.</li>
 <li>A small badge tells you whether the level is about golden tiles, ice or bombs.</li>
-<li>Each world has a sign with the name of its theme and the stars you have out of 45.</li>
+<li><a href="#dificiles">Hard levels</a> carry a <strong>purple skull</strong>, and each island's boss is a larger node with a <strong>crown</strong>.</li>
+<li>At the top of the map you see your stars out of 270 and a button with your place in the <a href="competir.html#ranking-aventura">Adventure ranking</a>.</li>
 </ul>
-<p>Tapping a level shows its goal, its moves, the stars you already have and the <strong>level ranking</strong>: 20 players ranked by the moves they used to complete it (fewer is better). When you win you see it again, now with your place. Details are in <a href="competir.html#ranking">Compete</a>.</p>
+<p>Tapping a level opens its window, with the goal, the moves and the stars you already have, plus:</p>
+<ul>
+<li>The <strong>Hard level</strong> or <strong>Island boss</strong> notice, when it applies.</li>
+<li>The level's <strong>modifiers</strong>: shaped board, 2-piece tray, ice and bombs.</li>
+<li><strong>“On this level now”</strong>: the avatars of the players who are on that level.</li>
+<li>The <strong>level ranking</strong>: 20 players ranked by the moves they used to complete it (fewer is better). When you win you see it again, now with your place.</li>
+</ul>
+<p>Ranking details are in <a href="competir.html#ranking">Compete</a>. In this version the game has no server: the players you see on the map and in the rankings are simulated by the game itself on your device.</p>
 
-<h3>The worlds</h3>
-<p>Each world is played with its own <a href="temas.html">visual theme</a>, whether you own it or not.</p>
+<h3 id="islas">The islands</h3>
+<p>Each island introduces a new mechanic and is played with its own <a href="temas.html">board theme</a>, whether you own it or not. The moves in the table already include the cut applied to hard levels.</p>
 <div class="tabla"><table>
-<thead><tr><th>World</th><th>Levels</th><th>Theme</th><th class="n">Moves per level</th></tr></thead>
+<thead><tr><th>Island</th><th>Levels</th><th>What it introduces</th><th>Board theme</th><th class="n">Moves per level</th></tr></thead>
 <tbody>
-<tr><th>1</th><td>1–15</td><td>Talavera</td><td class="n">22 to 41</td></tr>
-<tr><th>2</th><td>16–30</td><td>Neon</td><td class="n">31 to 66</td></tr>
-<tr><th>3</th><td>31–45</td><td>Wood</td><td class="n">36 to 66</td></tr>
-<tr><th>4</th><td>46–60</td><td>Candy</td><td class="n">32 to 69</td></tr>
-<tr><th>5</th><td>61–75</td><td>Jade</td><td class="n">31 to 76</td></tr>
-<tr><th>6</th><td>76–90</td><td>Ink</td><td class="n">33 to 93</td></tr>
+<tr><th>1 · Mosaic Meadow</th><td>1–15</td><td>The basics: points, lines and golden tiles</td><td>Talavera</td><td class="n">22 to 41</td></tr>
+<tr><th>2 · Crystal Glacier</th><td>16–30</td><td><a href="como-jugar.html#hielo">Ice tiles</a></td><td>Ocean</td><td class="n">31 to 66</td></tr>
+<tr><th>3 · Broken Canyon</th><td>31–45</td><td><a href="#formas">Shaped boards</a>, on all 15 levels</td><td>Desert</td><td class="n">26 to 64</td></tr>
+<tr><th>4 · Ember Volcano</th><td>46–60</td><td>Countdown <a href="como-jugar.html#bombas">bombs</a>; 5 shaped levels</td><td>Wood</td><td class="n">29 to 69</td></tr>
+<tr><th>5 · Whisper Jungle</th><td>61–75</td><td><a href="#bandeja-corta">Short tray</a> on all 15 levels; 1 shaped level</td><td>Jade</td><td class="n">35 to 87</td></tr>
+<tr><th>6 · Neon City</th><td>76–90</td><td>Everything at once: shapes on 10 levels, ice, bombs and the short tray on hard levels</td><td>Neon</td><td class="n">28 to 80</td></tr>
+</tbody></table></div>
+
+<h3 id="formas">Shaped boards</h3>
+<p>From Broken Canyon on, there are boards where <strong>some cells do not exist</strong>: nothing can be placed there. There are eight shapes: cut corners, central hole, diamond, notches, cross, four pillars, staircase and grid.</p>
+<ul>
+<li>A row or a column is completed when <strong>all of its real cells</strong> are filled; the missing ones do not count.</li>
+<li>Every shape leaves room for the 3×3 piece.</li>
+<li>Shaped boards are used on all 15 levels of Broken Canyon, on levels 48, 51, 54, 57 and 60 of Ember Volcano, on level 72 of Whisper Jungle and on 10 of the 15 levels of Neon City.</li>
+<li>Levels whose goal is to <strong>defuse bombs</strong> always use the full board.</li>
+</ul>
+
+<h3 id="bandeja-corta">Short tray</h3>
+<p>On all 15 levels of Whisper Jungle and on the hard levels of Neon City (80, 85 and 90) you are dealt <strong>2 pieces at a time</strong> instead of 3. You have fewer options in each tray; in return, the pieces on those levels are somewhat easier. The hold slot works as usual.</p>
+
+<h3 id="dificiles">Hard levels and island bosses</h3>
+<p>Each island has three special levels. The map marks them and the level window warns you before you start.</p>
+<div class="tabla"><table>
+<thead><tr><th>Level</th><th>Which ones</th><th>On the map</th><th>Moves</th><th>Coin reward</th></tr></thead>
+<tbody>
+<tr><th>Hard level</th><td>The 5th and the 10th of each island</td><td>Purple skull</td><td>10% fewer</td><td>Double</td></tr>
+<tr><th>Island boss</th><td>The 15th of each island (levels 15, 30, 45, 60, 75 and 90)</td><td>Larger node with a crown</td><td>15% fewer</td><td>Triple</td></tr>
 </tbody></table></div>
 
 <h3>The goals</h3>
-<p>There are five kinds of goal. The first three alternate in World 1; ice joins at level 16 and bombs at level 46:</p>
+<p>There are five kinds of goal. The first three alternate on Island 1; ice joins at level 16 and bombs at level 46:</p>
 <div class="tabla"><table>
 <thead><tr><th>Type</th><th>What it asks</th><th class="n">Levels</th><th>First level</th><th>Last level</th></tr></thead>
 <tbody>
-<tr><th>Points</th><td>Reach a score</td><td class="n">19</td><td>Level 1: 180 points in 24 moves</td><td>Level 89: 2,120 points in 93 moves</td></tr>
-<tr><th>Golden tiles</th><td>Collect golden tiles</td><td class="n">18</td><td>Level 2: 5 golden tiles in 22 moves</td><td>Level 85: 28 golden tiles in 60 moves</td></tr>
-<tr><th>Lines</th><td>Clear rows or columns</td><td class="n">18</td><td>Level 3: 5 lines in 24 moves</td><td>Level 87: 31 lines in 73 moves</td></tr>
-<tr><th>Ice</th><td>Break every <a href="como-jugar.html#hielo">ice tile</a></td><td class="n">20</td><td>Level 16: 6 ice tiles in 42 moves</td><td>Level 90: 10 ice tiles in 33 moves</td></tr>
+<tr><th>Points</th><td>Reach a score</td><td class="n">19</td><td>Level 1: 180 points in 24 moves</td><td>Level 89: 2,120 points in 53 moves</td></tr>
+<tr><th>Golden tiles</th><td>Collect golden tiles</td><td class="n">18</td><td>Level 2: 5 golden tiles in 22 moves</td><td>Level 85: 28 golden tiles in 55 moves</td></tr>
+<tr><th>Lines</th><td>Clear rows or columns</td><td class="n">18</td><td>Level 3: 5 lines in 24 moves</td><td>Level 87: 31 lines in 71 moves</td></tr>
+<tr><th>Ice</th><td>Break every <a href="como-jugar.html#hielo">ice tile</a></td><td class="n">20</td><td>Level 16: 6 ice tiles in 42 moves</td><td>Level 90: 10 ice tiles in 28 moves</td></tr>
 <tr><th>Bombs</th><td>Defuse <a href="como-jugar.html#bombas">bombs</a></td><td class="n">15</td><td>Level 46: 4 bombs in 50 moves</td><td>Level 88: 8 bombs in 76 moves</td></tr>
 </tbody></table></div>
 <ul>
@@ -96,7 +125,7 @@
 <li>The board starts with a symmetric pattern of grey stones or colored tiles: about 4 occupied cells in the first levels and up to 18 in the last ones. From level 31 some of them arrive frozen and from level 61 there may be a bomb, even when the goal is something else. Stones clear like any other tile when their line is completed.</li>
 <li>In golden-tile levels the board already has some golden tiles on it (2 to 8) and almost half of the pieces arrive carrying one.</li>
 <li>A <strong>move</strong> is a piece placed on the board. Storing in the hold slot and using boosters do not cost moves.</li>
-<li>Before each level you see its goal, its moves, the stars you already have and the level ranking. You can review the goal in the pause menu.</li>
+<li>Before each level you see its goal, its moves, its modifiers, the stars you already have and the level ranking. You can review the goal in the pause menu.</li>
 </ul>
 
 <h3 id="estrellas">Stars</h3>
@@ -119,13 +148,14 @@
 <tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 20</span></td></tr>
 <tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 25</span></td></tr>
 </tbody></table></div>
+<p>On <a href="#dificiles">hard levels</a> that whole reward is <strong>doubled</strong>, and on island bosses it is <strong>tripled</strong>: a boss completed with three stars pays <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> the first time and <span class="num"><span class="moneda" aria-hidden="true"></span> 75</span> on replays.</p>
 <p>In Adventure golden tiles do not pay coins, but they do count toward the 100 golden tiles achievement. Each completed level also gives 10 league trophies + 5 per star and 20 pass XP + 10 per star.</p>
 
 <h3>If you fall short</h3>
 <p>If you run out of moves (“Out of moves!”) or out of space, you can use a <a href="ayudas-y-monedas.html#segunda">second chance</a>: 5 more moves in the first case, or a partly cleared board in the second. Otherwise the level is marked as failed and you can try again.</p>
 </div>
 <div>
-<figure class="captura"><img src="img/mapa.png" alt="Adventure map: a winding path with one node per level, the stars of completed levels and the player's avatar on the current level" width="780" height="1688" loading="lazy"><figcaption>The map: a path with one node per level and your avatar on the current one.</figcaption></figure>
+<figure class="captura"><img src="img/mapa.png" alt="Adventure map: a path with one node per level, the stars of completed levels and the player's avatar on the current level" width="780" height="1688" loading="lazy"><figcaption>The map: a path with one node per level and your avatar on the current one.</figcaption></figure>
 <figure class="captura"><img src="img/aventura.png" alt="An Adventure level in play: goal progress with its bar and remaining moves at the top" width="780" height="1688" loading="lazy"><figcaption>On top: goal progress and moves left.</figcaption></figure>
 <figure class="captura"><img src="img/ganado.png" alt="Level complete screen with the stars, the moves used, the place in the level ranking and the coins earned" width="780" height="1688" loading="lazy"><figcaption>Level complete: stars, place and coins.</figcaption></figure>
 </div>
