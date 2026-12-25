@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Teselum — Block Puzzle</title>
+    <meta name="claude:search" content="Teselum is a tile block puzzle game. The player drags pieces onto an 8×8 board to fill rows and columns, chains combos, plays 90 adventure levels, an endless classic mode and a daily challenge. Colourful mosaic tiles on a deep blue background. Also known as a block puzzle or block blast style game; in Spanish, rompecabezas de bloques." />
+    <meta name="description" content="Teselum: a relaxing tile block puzzle. Fill rows and columns, chain combos, 90 adventure levels and a new daily challenge." />
+    <meta name="theme-color" content="#0b1530" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="iconos/icono-192.png" />
+    <link rel="apple-touch-icon" href="iconos/icono-192.png" />
+    <script type="module" crossorigin src="./assets/index-DRavWbMk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwdBHgdJ.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="pantalla"></div>
+      <div id="juego" hidden>
+        <header id="hud">
+          <button class="redondo" data-a="pausa" aria-label="Pause"></button>
+          <div id="hudCentro"></div>
+          <div id="hudMon" class="mon"></div>
+        </header>
+        <div id="tut" hidden></div>
+        <div id="marco">
+          <canvas id="lienzo"></canvas>
+          <div id="avisos"></div>
+        </div>
+        <button id="barraModo" data-a="cancelarModo" hidden></button>
+        <footer id="ayudas"></footer>
+      </div>
+      <div id="modal" hidden></div>
+      <div id="tostadas"></div>
+    </div>
+  </body>
+</html>

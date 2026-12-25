@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoring · Teselum</title>
+<meta name="description" content="How scoring works in Teselum: cells, lines, combo, pure line and cleared board, with tables and worked examples.">
+<meta name="theme-color" content="#0b1530">
+<link rel="alternate" hreflang="es" href="../puntuacion.html">
+<link rel="alternate" hreflang="en" href="puntuacion.html">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body id="arriba">
+<a class="salto" href="#contenido">Skip to content</a>
+<header class="cabecera">
+<div class="barra">
+<a class="marca" href="index.html"><img src="img/icono.png" alt="" width="36" height="36"> TESELUM <small>Game guide</small></a>
+<div class="idiomas" role="group" aria-label="Language"><a href="../puntuacion.html" lang="es" hreflang="es" title="Español">ES</a><span aria-current="true" lang="en">EN</span></div>
+<a class="btn oro chico" href="../../index.html">Play</a>
+</div>
+<nav class="nav" aria-label="Guide pages"><ul><li><a href="index.html">Home</a></li><li><a href="como-jugar.html">How to play</a></li><li><a href="puntuacion.html" aria-current="page">Scoring</a></li><li><a href="modos.html">Modes</a></li><li><a href="ayudas-y-monedas.html">Boosters & coins</a></li><li><a href="temas.html">Themes</a></li><li><a href="logros.html">Achievements</a></li><li><a href="consejos.html">Tips</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacidad.html">Privacy</a></li><li><a href="terminos.html">Terms</a></li></ul></nav>
+</header>
+<main id="contenido">
+<p class="migas"><a href="index.html">Guide</a> › Scoring</p>
+<h1>Scoring</h1>
+<p class="entrada">Every move scores for the cells you place and, if you clear, for the lines. The combo multiplies the line points.</p>
+
+<h2 id="tabla">The score table</h2>
+<div class="tabla"><table>
+<thead><tr><th>What</th><th class="n">Points</th><th>Multiplied by the combo?</th></tr></thead>
+<tbody>
+<tr><th>Each cell placed</th><td class="n">1</td><td>No</td></tr>
+<tr><th>Lines cleared in one move</th><td class="n">10 × L²</td><td>Yes</td></tr>
+<tr><th>Each pure line</th><td class="n">+100</td><td>Yes</td></tr>
+<tr><th>Board cleared</th><td class="n">+300</td><td>No</td></tr>
+</tbody></table></div>
+<p class="texto">“L” is the number of lines (rows plus columns) you clear <strong>with a single piece</strong>. Because it is squared, clearing several at once is worth far more than clearing them one by one:</p>
+<div class="tabla"><table>
+<thead><tr><th>Lines at once</th><th class="n">Points</th><th class="n">One by one would be</th><th>On-screen callout</th></tr></thead>
+<tbody>
+<tr><th>1</th><td class="n">10</td><td class="n">10</td><td>—</td></tr>
+<tr><th>2</th><td class="n">40</td><td class="n">20</td><td>Double!</td></tr>
+<tr><th>3</th><td class="n">90</td><td class="n">30</td><td>Triple!</td></tr>
+<tr><th>4</th><td class="n">160</td><td class="n">40</td><td>Masterful!</td></tr>
+<tr><th>5</th><td class="n">250</td><td class="n">50</td><td>Masterful!</td></tr>
+<tr><th>6</th><td class="n">360</td><td class="n">60</td><td>Masterful!</td></tr>
+</tbody></table></div>
+<p class="texto">Six is the maximum possible: for example, a 3×3 square that completes its three rows and its three columns at the same time.</p>
+
+<div class="ejemplos">
+<figure class="ejemplo"><div class="tablero" role="img" aria-label="A row and a column that are both missing the same cell"><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i><i class="c1"></i><i class="c1"></i><i class="c2"></i><i class="c2"></i><i class="hueco"></i><i class="c3"></i><i class="c3"></i><i class="c4"></i><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c5"></i><i></i><i></i><i></i></div><figcaption>A 1-cell piece at the crossing completes the row and the column: 1 + 40 = 41 points.</figcaption></figure>
+</div>
+
+<h2 id="combo">The combo</h2>
+<div class="texto">
+<p>Every move that clears at least one line raises your <strong>streak</strong> by 1. Line points (and pure-line points) are multiplied by <strong>1 + the streak you had before that move</strong>:</p>
+</div>
+<div class="tabla"><table>
+<thead><tr><th>Clear within the streak</th><th class="n">Multiplier</th><th class="n">1 line</th><th class="n">2 lines</th><th class="n">3 lines</th></tr></thead>
+<tbody>
+<tr><th>1st</th><td class="n">×1</td><td class="n">10</td><td class="n">40</td><td class="n">90</td></tr>
+<tr><th>2nd</th><td class="n">×2</td><td class="n">20</td><td class="n">80</td><td class="n">180</td></tr>
+<tr><th>3rd</th><td class="n">×3</td><td class="n">30</td><td class="n">120</td><td class="n">270</td></tr>
+<tr><th>4th</th><td class="n">×4</td><td class="n">40</td><td class="n">160</td><td class="n">360</td></tr>
+<tr><th>5th</th><td class="n">×5</td><td class="n">50</td><td class="n">200</td><td class="n">450</td></tr>
+<tr><th>10th</th><td class="n">×10</td><td class="n">100</td><td class="n">400</td><td class="n">900</td></tr>
+</tbody></table></div>
+<div class="texto">
+<p>The multiplier has no cap. From ×2 onwards the game shows a “COMBO ×N” callout and a badge next to the score.</p>
+<h3>The combo survives two moves without a clear</h3>
+<p>You do not have to clear on every move. You can place <strong>up to two pieces in a row without clearing</strong> and the combo stays alive; if the third one does not clear either, the streak drops back to zero.</p>
+</div>
+<div class="tabla"><table>
+<caption>Example: how the combo evolves move by move (always 1 line).</caption>
+<thead><tr><th>Move</th><th>Clears?</th><th class="n">Line points</th><th>Combo afterwards</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Yes</td><td class="n">10 × 1 = 10</td><td>1</td></tr>
+<tr><th>2</th><td>Yes</td><td class="n">10 × 2 = 20</td><td>×2</td></tr>
+<tr><th>3</th><td>No</td><td class="n">—</td><td>×2 (holds)</td></tr>
+<tr><th>4</th><td>No</td><td class="n">—</td><td>×2 (holds)</td></tr>
+<tr><th>5</th><td>Yes</td><td class="n">10 × 3 = 30</td><td>×3</td></tr>
+<tr><th>6, 7 and 8</th><td>No, three times</td><td class="n">—</td><td>Lost</td></tr>
+<tr><th>9</th><td>Yes</td><td class="n">10 × 1 = 10</td><td>1</td></tr>
+</tbody></table></div>
+<div class="nota"><p><strong>What does not break the combo:</strong> storing a piece in the hold slot and using the Hammer, Rotate or Swap boosters do not count as moves. <strong>What does reset it:</strong> the second chance that clears part of the board when you run out of space.</p></div>
+
+<h2 id="pura">Pure line</h2>
+<div class="texto">
+<p>A row or column made of <strong>eight tiles of the same color</strong> is a PURE LINE. It gives <strong>+100 points</strong> on top of the normal line points, and those 100 are multiplied by the combo too. Clear two pure lines in one move and that is +200.</p>
+<p>The grey stones on the starting boards of Adventure and the Daily challenge have no color: a line containing a stone is never pure. Golden tiles do not change the color of their cell.</p>
+</div>
+<div class="ejemplos">
+<figure class="ejemplo"><div class="tablero" role="img" aria-label="Row with seven red tiles and one gap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="hueco"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>Fill the missing cell with a red piece: pure line.</figcaption></figure>
+<figure class="ejemplo"><div class="tablero" role="img" aria-label="Row with six red tiles, one blue tile and one gap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="c1"></i><i class="c3"></i><i class="c3"></i><i class="c3"></i><i class="hueco"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>With a single tile of another color the line clears but is not pure.</figcaption></figure>
+</div>
+
+<h2 id="limpio">Board cleared</h2>
+<p class="texto">If <strong>no tile is left</strong> on the board after a clear, you get <strong>+300 points</strong>. This bonus is flat: the combo does not multiply it.</p>
+
+<h2 id="ejemplos">Worked examples</h2>
+<p class="texto">The full formula for one move is:</p>
+<div class="nota"><p><strong>Points = cells in the piece + (10 × L² + 100 × pure lines) × (1 + previous streak) + 300 if the board is left empty</strong></p></div>
+<div class="tabla"><table>
+<thead><tr><th>Move</th><th>Calculation</th><th class="n">Total</th></tr></thead>
+<tbody>
+<tr><th>4-cell L, clears nothing</th><td>4</td><td class="n">4</td></tr>
+<tr><th>4-bar that completes 1 row, no combo</th><td>4 + 10</td><td class="n">14</td></tr>
+<tr><th>On the next move, a 2×2 square that completes 2 lines</th><td>4 + 40 × 2</td><td class="n">84</td></tr>
+<tr><th>Third clear in a row: a 3-bar that completes 1 pure line</th><td>3 + (10 + 100) × 3</td><td class="n">333</td></tr>
+<tr><th>5-bar that completes 2 lines, one of them pure, no combo</th><td>5 + (40 + 100)</td><td class="n">145</td></tr>
+<tr><th>5-bar that completes 1 line and empties the board, no combo</th><td>5 + 10 + 300</td><td class="n">315</td></tr>
+<tr><th>3×3 square that completes 3 lines, fourth clear in a row</th><td>9 + 90 × 4</td><td class="n">369</td></tr>
+<tr><th>The same 3 lines, cleared one at a time with no combo</th><td>10 + 10 + 10 (plus the cells)</td><td class="n">30</td></tr>
+</tbody></table></div>
+<p class="texto">Comparing the last two rows sums up the scoring strategy: <strong>set up several lines and clear them together, and do not let the combo die</strong>. You will find more ideas in <a href="consejos.html">Tips</a>.</p>
+
+<h2 id="otros">What does not score</h2>
+<ul class="texto">
+<li>The <strong>Hammer</strong> and the <strong>second chance</strong> empty cells but do not score or count as lines. Golden tiles they break are still collected, though.</li>
+<li><strong>Golden tiles</strong> do not give points: they give coins or count toward the level goal. See <a href="ayudas-y-monedas.html#doradas">Boosters &amp; coins</a>.</li>
+</ul>
+<nav class="sigue" aria-label="Previous and next page">
+<a class="btn" href="como-jugar.html">← How to play</a>
+<a class="btn" href="modos.html">Modes →</a>
+</nav>
+</main>
+<footer class="pie"><div>
+<p>Teselum · official game guide.</p>
+<a href="privacidad.html">Privacy</a>
+<a href="terminos.html">Terms</a>
+<a href="#arriba">Back to top</a>
+</div></footer>
+</body>
+</html>
