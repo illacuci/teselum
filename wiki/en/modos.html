@@ -42,6 +42,7 @@
 <p>An endless game on an empty board. You play until no piece fits.</p>
 <ul>
 <li><strong>Rising difficulty:</strong> at first you mostly get small pieces and, often, one that completes a line. As your score grows, more large and diagonal pieces appear. The difficulty stops rising at around 5,500 points.</li>
+<li><strong>Bombs:</strong> once you pass 600 points, every so often a tile on the board turns into a <a href="como-jugar.html#bombas">bomb</a> with an 11-move fuse. There is never more than one at a time.</li>
 <li><strong>Autosave:</strong> the game is saved after every move. If you leave, the home screen shows “Continue” with your score.</li>
 <li><strong>Best score:</strong> your record is registered when the game ends.</li>
 <li><strong>Coins:</strong> 1 for every golden tile you collect and, when the game ends, 1 more for every 200 points.</li>
@@ -60,25 +61,27 @@
 <thead><tr><th>World</th><th>Levels</th><th>Theme</th><th class="n">Moves per level</th></tr></thead>
 <tbody>
 <tr><th>1</th><td>1–15</td><td>Talavera</td><td class="n">22 to 41</td></tr>
-<tr><th>2</th><td>16–30</td><td>Neon</td><td class="n">31 to 47</td></tr>
-<tr><th>3</th><td>31–45</td><td>Wood</td><td class="n">33 to 60</td></tr>
-<tr><th>4</th><td>46–60</td><td>Candy</td><td class="n">44 to 67</td></tr>
-<tr><th>5</th><td>61–75</td><td>Jade</td><td class="n">47 to 73</td></tr>
-<tr><th>6</th><td>76–90</td><td>Ink</td><td class="n">49 to 84</td></tr>
+<tr><th>2</th><td>16–30</td><td>Neon</td><td class="n">31 to 66</td></tr>
+<tr><th>3</th><td>31–45</td><td>Wood</td><td class="n">36 to 66</td></tr>
+<tr><th>4</th><td>46–60</td><td>Candy</td><td class="n">32 to 69</td></tr>
+<tr><th>5</th><td>61–75</td><td>Jade</td><td class="n">31 to 76</td></tr>
+<tr><th>6</th><td>76–90</td><td>Ink</td><td class="n">33 to 93</td></tr>
 </tbody></table></div>
 
 <h3>The goals</h3>
-<p>There are three kinds of goal, alternating level by level always in the same order:</p>
+<p>There are five kinds of goal. The first three alternate in World 1; ice joins at level 16 and bombs at level 46:</p>
 <div class="tabla"><table>
-<thead><tr><th>Type</th><th>What it asks</th><th>Levels</th><th>First level</th><th>Last level</th></tr></thead>
+<thead><tr><th>Type</th><th>What it asks</th><th class="n">Levels</th><th>First level</th><th>Last level</th></tr></thead>
 <tbody>
-<tr><th>Points</th><td>Reach a score</td><td>1, 4, 7… 88</td><td>180 points in 24 moves</td><td>2,100 points in 84 moves</td></tr>
-<tr><th>Golden tiles</th><td>Collect golden tiles</td><td>2, 5, 8… 89</td><td>5 golden tiles in 22 moves</td><td>29 golden tiles in 49 moves</td></tr>
-<tr><th>Lines</th><td>Clear rows or columns</td><td>3, 6, 9… 90</td><td>5 lines in 24 moves</td><td>32 lines in 69 moves</td></tr>
+<tr><th>Points</th><td>Reach a score</td><td class="n">19</td><td>Level 1: 180 points in 24 moves</td><td>Level 89: 2,120 points in 93 moves</td></tr>
+<tr><th>Golden tiles</th><td>Collect golden tiles</td><td class="n">18</td><td>Level 2: 5 golden tiles in 22 moves</td><td>Level 85: 28 golden tiles in 60 moves</td></tr>
+<tr><th>Lines</th><td>Clear rows or columns</td><td class="n">18</td><td>Level 3: 5 lines in 24 moves</td><td>Level 87: 31 lines in 73 moves</td></tr>
+<tr><th>Ice</th><td>Break every <a href="como-jugar.html#hielo">ice tile</a></td><td class="n">20</td><td>Level 16: 6 ice tiles in 42 moves</td><td>Level 90: 10 ice tiles in 33 moves</td></tr>
+<tr><th>Bombs</th><td>Defuse <a href="como-jugar.html#bombas">bombs</a></td><td class="n">15</td><td>Level 46: 4 bombs in 50 moves</td><td>Level 88: 8 bombs in 76 moves</td></tr>
 </tbody></table></div>
 <ul>
 <li>The level is completed <strong>the moment</strong> you reach the target: you do not need to spend the remaining moves.</li>
-<li>The board starts with a symmetric pattern of grey stones or colored tiles: about 4 occupied cells in the first levels and about 26 in the last ones. Stones clear like any other tile when their line is completed.</li>
+<li>The board starts with a symmetric pattern of grey stones or colored tiles: about 4 occupied cells in the first levels and up to 18 in the last ones. From level 31 some of them arrive frozen and from level 61 there may be a bomb, even when the goal is something else. Stones clear like any other tile when their line is completed.</li>
 <li>In golden-tile levels the board already has some golden tiles on it (2 to 8) and almost half of the pieces arrive carrying one.</li>
 <li>A <strong>move</strong> is a piece placed on the board. Storing in the hold slot and using boosters do not cost moves.</li>
 <li>Before each level you see its goal, its moves and the stars you already have. You can review them in the pause menu.</li>
@@ -119,7 +122,7 @@
 <h2 id="diario">Daily challenge</h2>
 <div class="con-captura">
 <div class="texto">
-<p>A <strong>40-move</strong> game on a board that is <strong>the same for every player</strong> each day: the starting pattern and the piece sequence are derived from the date. The aim is to score as many points as you can.</p>
+<p>A <strong>40-move</strong> game on a board that is <strong>the same for every player</strong> each day: the starting pattern and the piece sequence are derived from the date. The aim is to score as many points as you can. The day's board comes with four ice tiles and one bomb with a 12-move fuse.</p>
 <ul>
 <li>The board starts with a pattern of roughly 10 to 16 occupied cells and 3 golden tiles.</li>
 <li>The game ends when you place piece number 40, or earlier if you run out of space. There is <strong>no second chance</strong> here.</li>
