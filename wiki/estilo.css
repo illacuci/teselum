@@ -1078,3 +1078,15 @@ details > :not(summary) {
     color: #000;
   }
 }
+
+/* Retratos de jefes y élites dentro de tablas y párrafos. */
+.retrato {
+  width: 40px;
+  height: 40px;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+  object-fit: contain;
+}
+td:has(> .retrato) {
+  white-space: nowrap;
+}
