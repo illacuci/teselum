@@ -98,6 +98,33 @@
 <h2 id="limpio">Tablero limpio</h2>
 <p class="texto">Si después de limpiar <strong>no queda ninguna tesela</strong> en el tablero, sumas <strong>+300 puntos</strong>. Este premio es fijo: no se multiplica por el combo.</p>
 
+<h2 id="especiales">Cohetes, prismas y cadenas</h2>
+<div class="texto">
+<p>Limpiar varias líneas con una sola pieza deja una <strong>tesela especial</strong> en una de las celdas donde colocaste la pieza:</p>
+</div>
+<div class="tabla"><table>
+<thead><tr><th>Especial</th><th>Cómo se crea</th><th>Qué hace al activarse</th></tr></thead>
+<tbody>
+<tr><th>Cohete (cruz de flechas)</th><td>2 líneas a la vez</td><td>Barre toda su fila y toda su columna.</td></tr>
+<tr><th>Prisma (anillo de colores)</th><td>3 o más líneas a la vez</td><td>Rompe todas las teselas de su color y las ocho que lo rodean.</td></tr>
+</tbody></table></div>
+<ul class="texto">
+<li>Una especial <strong>se activa</strong> cuando limpias una línea que pasa por ella, o cuando la rompe el Martillo.</li>
+<li>Lo que barre sigue las reglas de una línea: el hielo pierde una capa, los candados se abren y las bombas se desactivan. Cuenta para los objetivos de doradas, hielo, bombas, candados, musgo y color, pero <strong>no</strong> suma líneas.</li>
+<li><strong>Puntos:</strong> 40 por la especial y 6 por cada tesela barrida, multiplicados por el combo de esa jugada.</li>
+<li><strong>Cadena:</strong> si una especial alcanza a otra, esa también se activa. Cada eslabón vale más: el segundo ×2, el tercero ×3, y así.</li>
+<li>Si las explosiones dejan el tablero vacío, vale como <a href="#limpio">tablero limpio</a> (+300).</li>
+</ul>
+
+<h2 id="frenesi">Frenesí</h2>
+<div class="texto">
+<p>Cada vez que el combo llega a <strong>×5, ×10, ×15…</strong> empieza el frenesí, que dura las <strong>3 jugadas siguientes</strong>. El marco del tablero arde y muestra cuántas jugadas quedan.</p>
+<ul>
+<li>Todos los puntos de esas jugadas valen <strong>el doble</strong>.</li>
+<li>Cada jugada que limpia <strong>1 línea deja un cohete</strong>, y con 2 o más deja un prisma.</li>
+</ul>
+</div>
+
 <h2 id="ejemplos">Ejemplos calculados</h2>
 <p class="texto">La fórmula completa de una jugada es:</p>
 <div class="nota"><p><strong>Puntos = celdas de la pieza + (10 × L² + 100 × líneas puras) × (1 + racha anterior) + 300 si el tablero queda limpio</strong></p></div>

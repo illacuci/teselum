@@ -98,6 +98,33 @@
 <h2 id="limpio">Board cleared</h2>
 <p class="texto">If <strong>no tile is left</strong> on the board after a clear, you get <strong>+300 points</strong>. This bonus is flat: the combo does not multiply it.</p>
 
+<h2 id="especiales">Rockets, prisms and chains</h2>
+<div class="texto">
+<p>Clearing several lines with a single piece leaves a <strong>special tile</strong> on one of the cells where you placed the piece:</p>
+</div>
+<div class="tabla"><table>
+<thead><tr><th>Special</th><th>How it is created</th><th>What it does when it goes off</th></tr></thead>
+<tbody>
+<tr><th>Rocket (cross of arrows)</th><td>2 lines at once</td><td>Sweeps its whole row and its whole column.</td></tr>
+<tr><th>Prism (ring of colours)</th><td>3 or more lines at once</td><td>Breaks every tile of its colour and the eight around it.</td></tr>
+</tbody></table></div>
+<ul class="texto">
+<li>A special <strong>goes off</strong> when you clear a line through it, or when the Hammer breaks it.</li>
+<li>Whatever it sweeps follows the rules of a line: ice loses a layer, locks open and bombs are defused. It counts toward golden-tile, ice, bomb, lock, moss and colour goals, but it does <strong>not</strong> add lines.</li>
+<li><strong>Points:</strong> 40 for the special and 6 for each tile swept, multiplied by the combo of that move.</li>
+<li><strong>Chain:</strong> if a special reaches another one, that one goes off too. Each link is worth more: the second ×2, the third ×3, and so on.</li>
+<li>If the explosions leave the board empty, it counts as a <a href="#limpio">cleared board</a> (+300).</li>
+</ul>
+
+<h2 id="frenesi">Frenzy</h2>
+<div class="texto">
+<p>Every time the combo reaches <strong>×5, ×10, ×15…</strong> a frenzy starts and lasts for the <strong>next 3 moves</strong>. The board frame burns and shows how many moves are left.</p>
+<ul>
+<li>All points on those moves are <strong>doubled</strong>.</li>
+<li>Every move that clears <strong>1 line leaves a rocket</strong>, and 2 or more leave a prism.</li>
+</ul>
+</div>
+
 <h2 id="ejemplos">Worked examples</h2>
 <p class="texto">The full formula for one move is:</p>
 <div class="nota"><p><strong>Points = cells in the piece + (10 × L² + 100 × pure lines) × (1 + previous streak) + 300 if the board is left empty</strong></p></div>
