@@ -43,6 +43,7 @@
 <p>Partida sin fin en un tablero vacío. Juegas hasta que no entra ninguna pieza.</p>
 <ul>
 <li><strong>Dificultad progresiva:</strong> al empezar salen sobre todo piezas pequeñas y, a menudo, alguna que completa una línea. A medida que sumas puntos aparecen más piezas grandes y diagonales. La dificultad sigue subiendo con los puntos hasta llegar al máximo, alrededor de los 9.200 puntos.</li>
+<li><strong>Niveles de dificultad:</strong> el Clásico tiene 8. Arriba, bajo tu puntaje, ves en cuál estás, una barrita de avance y los puntos que faltan para el siguiente; al subir aparece el aviso «¡Dificultad N!». Suben a los 900, 2.500, 4.500, 6.000, 9.200, 12.000 y 20.000 puntos.</li>
 <li><strong>Bombas:</strong> al pasar los 900 puntos, cada tanto una tesela del tablero se convierte en <a href="como-jugar.html#bombas">bomba</a> con 11 jugadas de mecha, y aparecen cada vez más seguido: desde 900 puntos, una cada 12 piezas colocadas; desde 6.000, cada 9; desde 12.000, cada 7, y puede haber dos a la vez; desde 20.000, cada 5. Así ninguna partida es eterna.</li>
 <li><strong>Guardado automático:</strong> la partida se guarda después de cada jugada. Si sales, en el inicio aparece «Continuar» con tus puntos.</li>
 <li><strong>Récord:</strong> tu mejor puntuación se registra cuando la partida termina.</li>
@@ -160,6 +161,55 @@
 <tr><th>Jefe de la isla</th><td>El 15.º de cada isla (niveles 15, 30, 45… hasta el 300)</td><td>Nodo más grande con corona</td><td>15 % menos</td><td>Triple</td></tr>
 </tbody></table></div>
 
+<h3 id="jefes">Jefes y élites</h3>
+<p>Los niveles difíciles y los jefes no son solo más cortos: en cada uno hay un <strong>rival</strong>. En los niveles difíciles es un <strong>élite</strong>; en el último nivel de la isla, el <strong>jefe</strong>. Al entrar se presenta con una animación y cuenta su poder (un toque la cierra).</p>
+<ul>
+<li><strong>Marca antes de golpear:</strong> el rival dibuja en el tablero, con un borde punteado y el ícono de su poder, las celdas donde caerá su próximo golpe. Cuando falta una sola jugada, la marca parpadea.</li>
+<li><strong>Cuenta regresiva:</strong> la barra del rival, encima del tablero, muestra el poder que viene y las jugadas que faltan. Golpea cada cierto número de jugadas tuyas, nunca por tiempo.</li>
+<li><strong>Se puede esquivar:</strong> si cuando llega a cero ya no hay nada que golpear en lo marcado (ocupaste las celdas o limpiaste esas teselas), el golpe falla y aparece «¡Esquivado!». El Sismo es el único que no se esquiva.</li>
+<li><strong>Nunca regala ni rompe líneas:</strong> una piedra no cae donde completaría una línea, y el Remolino tampoco deja una línea completa.</li>
+<li><strong>Las jugadas ya lo tienen en cuenta:</strong> los niveles con rival se midieron con sus poderes activos; no son más difíciles que antes, son distintos.</li>
+</ul>
+<div class="tabla"><table>
+<thead><tr><th>Poder</th><th>Qué hace al llegar a cero</th><th>Cómo se esquiva</th><th>Versión de élite</th></tr></thead>
+<tbody>
+<tr><th>⛰️ Derrumbe</th><td>Caen piedras en las celdas vacías marcadas</td><td>Ocupa esas celdas antes</td><td>1 piedra cada 6 jugadas</td></tr>
+<tr><th>🌿 Brote</th><td>Brota musgo en las celdas vacías marcadas</td><td>Ocupa esas celdas antes</td><td>1 brote cada 6 jugadas</td></tr>
+<tr><th>❄️ Helada</th><td>Pone una capa de hielo a las teselas y piedras de la zona marcada</td><td>Limpia esas teselas antes</td><td>Zona de 2×2 cada 7 jugadas</td></tr>
+<tr><th>🌪️ Remolino</th><td>Revuelve todo lo que haya en la zona marcada</td><td>Deja la zona vacía</td><td>Zona de 2×2 cada 7 jugadas</td></tr>
+<tr><th>💣 Mecha corta</th><td>La tesela marcada se vuelve <a href="como-jugar.html#bombas">bomba</a></td><td>Limpia esa tesela antes</td><td>Mecha de 9 jugadas, cada 8</td></tr>
+<tr><th>💨 Sismo</th><td>Las filas marcadas corren una celda a la derecha, como una <a href="#cinta">cinta</a>; si eso completa una línea, se limpia</td><td>No se esquiva: úsalo a tu favor</td><td>1 fila cada 6 jugadas</td></tr>
+<tr><th>⏱️ Prisa</th><td>Reloj para colocar cada pieza; si se acaba, el jefe coloca una al azar</td><td>Juega antes de que se agote</td><td>Los élites no la usan</td></tr>
+</tbody></table></div>
+<p>El reloj de la Prisa solo corre mientras puedes jugar: se detiene en la pausa, con cualquier ventana abierta y con el juego en segundo plano. Guardar una pieza en la reserva no lo reinicia.</p>
+<p>Si un poder no tiene dónde caer (por ejemplo, Mecha corta con el tablero vacío), ese golpe se cambia por un Derrumbe.</p>
+<div class="tabla"><table>
+<thead><tr><th>Isla</th><th>Jefe</th><th>Poder</th><th class="n">Cada (jugadas)</th><th class="n">Prisa</th><th>Élites (niveles 5.º · 10.º)</th></tr></thead>
+<tbody>
+<tr><th>1 · Pradera Mosaico</th><td>🐗 <strong>Trufo</strong></td><td>Derrumbe: 2 piedras</td><td class="n">6</td><td class="n">—</td><td>Derrumbe · Derrumbe</td></tr>
+<tr><th>2 · Glaciar Cristal</th><td>🐺 <strong>Escarcha</strong></td><td>Helada: zona de 3×3</td><td class="n">6</td><td class="n">—</td><td>Derrumbe · Helada</td></tr>
+<tr><th>3 · Cañón Partido</th><td>🦂 <strong>Pinzas</strong></td><td>Remolino: zona de 3×3</td><td class="n">6</td><td class="n">—</td><td>Helada · Remolino</td></tr>
+<tr><th>4 · Volcán Brasa</th><td>🐲 <strong>Magmo</strong></td><td>Mecha corta: bomba con mecha de 7 jugadas</td><td class="n">6</td><td class="n">—</td><td>Remolino · Mecha corta</td></tr>
+<tr><th>5 · Selva Susurro</th><td>🦍 <strong>Gorgo</strong></td><td>Sismo: 2 filas</td><td class="n">5</td><td class="n">—</td><td>Mecha corta · Sismo</td></tr>
+<tr><th>6 · Ciudad Neón</th><td>🤖 <strong>Volt</strong></td><td>Derrumbe: 2 piedras</td><td class="n">6</td><td class="n">16 s</td><td>Sismo · Derrumbe</td></tr>
+<tr><th>7 · Pantano Bruma</th><td>🐊 <strong>Fango</strong></td><td>Brote: 2 brotes de musgo</td><td class="n">5</td><td class="n">—</td><td>Derrumbe · Brote</td></tr>
+<tr><th>8 · Fortaleza Cerrojo</th><td>🧛 <strong>Cerrojo</strong></td><td>Helada: zona de 3×3</td><td class="n">5</td><td class="n">—</td><td>Remolino · Helada</td></tr>
+<tr><th>9 · Fábrica Engranaje</th><td>🐀 <strong>Tuerca</strong></td><td>Sismo: 2 filas</td><td class="n">4</td><td class="n">15 s</td><td>Derrumbe · Sismo</td></tr>
+<tr><th>10 · Valle Caramelo</th><td>🐻 <strong>Goloso</strong></td><td>Remolino: zona de 3×3</td><td class="n">5</td><td class="n">—</td><td>Helada · Remolino</td></tr>
+<tr><th>11 · Arrecife Coral</th><td>🦈 <strong>Dentón</strong></td><td>Derrumbe: 3 piedras</td><td class="n">5</td><td class="n">—</td><td>Sismo · Derrumbe</td></tr>
+<tr><th>12 · Jardín Sakura</th><td>👺 <strong>Tengu</strong></td><td>Remolino: zona de 3×3</td><td class="n">5</td><td class="n">14 s</td><td>Derrumbe · Remolino</td></tr>
+<tr><th>13 · Dunas Espejismo</th><td>🐍 <strong>Sirocco</strong></td><td>Derrumbe: 3 piedras</td><td class="n">5</td><td class="n">—</td><td>Mecha corta · Derrumbe</td></tr>
+<tr><th>14 · Cueva Amatista</th><td>🦇 <strong>Eco</strong></td><td>Mecha corta: bomba con mecha de 6 jugadas</td><td class="n">5</td><td class="n">—</td><td>Remolino · Mecha corta</td></tr>
+<tr><th>15 · Reino Nube</th><td>🦅 <strong>Trueno</strong></td><td>Sismo: 2 filas</td><td class="n">4</td><td class="n">13 s</td><td>Helada · Sismo</td></tr>
+<tr><th>16 · Bosque Ámbar</th><td>🦉 <strong>Hojarasca</strong></td><td>Brote: 3 brotes de musgo</td><td class="n">4</td><td class="n">—</td><td>Sismo · Brote</td></tr>
+<tr><th>17 · Base Lunar</th><td>👽 <strong>Zorg</strong></td><td>Remolino: zona de 3×3</td><td class="n">4</td><td class="n">13 s</td><td>Derrumbe · Remolino</td></tr>
+<tr><th>18 · Isla Tinta</th><td>🐙 <strong>Borrón</strong></td><td>Mecha corta: bomba con mecha de 5 jugadas</td><td class="n">5</td><td class="n">—</td><td>Remolino · Mecha corta</td></tr>
+<tr><th>19 · Templo Dorado</th><td>🗿 <strong>Coloso</strong></td><td>Derrumbe: 3 piedras</td><td class="n">4</td><td class="n">12 s</td><td>Helada · Derrumbe</td></tr>
+<tr><th>20 · Corona Estelar</th><td>🐉 <strong>Tormenta</strong></td><td>Tormenta: todos los poderes, por turnos</td><td class="n">4</td><td class="n">11 s</td><td>Mecha corta · Remolino</td></tr>
+</tbody></table></div>
+<p>Los élites son siempre los mismos seis personajes, uno por poder: 🐹 Topo (Derrumbe), 🐧 Carámbano (Helada), 🐒 Revoltoso (Remolino), 🐭 Chispa (Mecha corta), 🐘 Pisotón (Sismo) y 🐸 Brote (Brote). El segundo élite de cada isla adelanta, en versión suave, el poder del jefe. En la <a href="#semanal">Isla de la semana</a> los rivales son los del nivel que sirvió de molde.</p>
+
+
 <h3>Los objetivos</h3>
 <p>Hay ocho tipos de objetivo. Los tres primeros se alternan en la Isla 1; la recolección por color aparece en el nivel 7, el hielo en el 16, las bombas en el 46, el musgo en el 91 y los candados en el 106:</p>
 <div class="tabla"><table>
@@ -202,6 +252,7 @@
 <tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> si tenías una estrella</td></tr>
 <tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 10</span> si tenías una estrella; <span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> si tenías dos</td></tr>
 </tbody></table></div>
+<p><strong>Remate:</strong> al superar el nivel, cada jugada que te sobra sale disparada como un cohete y deja <strong>1 moneda</strong> (hasta 20 por nivel). Como el resto del premio, solo se cobra la primera vez o cuando mejoras tus estrellas, y no cambia ni tus estrellas ni tu puesto en el ranking del nivel.</p>
 <p>En los <a href="#dificiles">niveles difíciles</a> todo ese premio vale el <strong>doble</strong> y en los jefes de isla, el <strong>triple</strong>: un jefe superado con tres estrellas da <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> la primera vez, y mejorarlo más tarde de una a tres estrellas da <span class="num"><span class="moneda" aria-hidden="true"></span> 30</span>.</p>
 <p>Las teselas doradas no dan monedas en ningún modo: suman para la <a href="competir.html#evento">Fiebre dorada</a>, para el saldo del <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a> y para los <a href="logros.html">logros</a> de teselas doradas. Cada nivel superado, también al repetirlo, da además <a href="competir.html#copas">copas de liga</a> (10 + 5 por estrella, y más cuanto más avanzada es la isla y en los niveles difíciles y los jefes) y 20 XP del pase + 10 por estrella.</p>
 

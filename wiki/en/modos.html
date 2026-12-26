@@ -43,6 +43,7 @@
 <p>An endless game on an empty board. You play until no piece fits.</p>
 <ul>
 <li><strong>Rising difficulty:</strong> at first you mostly get small pieces and, often, one that completes a line. As your score grows, more large and diagonal pieces appear. The difficulty keeps rising with your score until it reaches its maximum, at around 9,200 points.</li>
+<li><strong>Difficulty levels:</strong> Classic has 8. At the top, under your score, you see your level, a small progress bar and the points left to the next one; when you move up, “Difficulty N!” appears. They rise at 900, 2,500, 4,500, 6,000, 9,200, 12,000 and 20,000 points.</li>
 <li><strong>Bombs:</strong> once you pass 900 points, every so often a tile on the board turns into a <a href="como-jugar.html#bombas">bomb</a> with an 11-move fuse, and they show up more and more often: from 900 points, one every 12 pieces placed; from 6,000, every 9; from 12,000, every 7, and there can be two at a time; from 20,000, every 5. That way no game lasts forever.</li>
 <li><strong>Autosave:</strong> the game is saved after every move. If you leave, the home screen shows “Continue” with your score.</li>
 <li><strong>Best score:</strong> your record is registered when the game ends.</li>
@@ -160,6 +161,55 @@
 <tr><th>Island boss</th><td>The 15th of each island (levels 15, 30, 45… up to 300)</td><td>Larger node with a crown</td><td>15% fewer</td><td>Triple</td></tr>
 </tbody></table></div>
 
+<h3 id="jefes">Bosses and elites</h3>
+<p>Hard levels and bosses are not just shorter: each one has a <strong>rival</strong>. On hard levels it is an <strong>elite</strong>; on the last level of the island, the <strong>boss</strong>. As you enter, it shows up with an animation and explains its power (a tap closes it).</p>
+<ul>
+<li><strong>It marks before it hits:</strong> the rival draws on the board, with a dashed outline and its power icon, the cells where its next hit will land. When only one move is left, the mark flashes.</li>
+<li><strong>Countdown:</strong> the rival bar, above the board, shows the incoming power and the moves left. It hits every few moves of yours, never on a timer.</li>
+<li><strong>You can dodge it:</strong> if there is nothing left to hit in the marked cells when it reaches zero (you filled them or cleared those tiles), the hit misses and “Dodged!” appears. Quake is the only one that cannot be dodged.</li>
+<li><strong>It never gives or breaks lines:</strong> a rock does not fall where it would complete a line, and Whirlwind never leaves a complete line either.</li>
+<li><strong>The move limits already account for it:</strong> levels with a rival were measured with its powers on; they are not harder than before, just different.</li>
+</ul>
+<div class="tabla"><table>
+<thead><tr><th>Power</th><th>What it does at zero</th><th>How to dodge it</th><th>Elite version</th></tr></thead>
+<tbody>
+<tr><th>⛰️ Rockfall</th><td>Rocks fall on the marked empty cells</td><td>Fill those cells first</td><td>1 rock every 6 moves</td></tr>
+<tr><th>🌿 Overgrowth</th><td>Moss sprouts on the marked empty cells</td><td>Fill those cells first</td><td>1 sprout every 6 moves</td></tr>
+<tr><th>❄️ Frost</th><td>Adds a layer of ice to the tiles and rocks in the marked zone</td><td>Clear those tiles first</td><td>2×2 zone every 7 moves</td></tr>
+<tr><th>🌪️ Whirlwind</th><td>Shuffles everything inside the marked zone</td><td>Leave the zone empty</td><td>2×2 zone every 7 moves</td></tr>
+<tr><th>💣 Short fuse</th><td>The marked tile becomes a <a href="como-jugar.html#bombas">bomb</a></td><td>Clear that tile first</td><td>9-move fuse, every 8 moves</td></tr>
+<tr><th>💨 Quake</th><td>The marked rows slide one cell to the right, like a <a href="#cinta">conveyor</a>; if that completes a line, it is cleared</td><td>Cannot be dodged: use it to your advantage</td><td>1 row every 6 moves</td></tr>
+<tr><th>⏱️ Hurry</th><td>A clock for placing each piece; if it runs out, the boss places one at random</td><td>Play before it runs out</td><td>Elites never use it</td></tr>
+</tbody></table></div>
+<p>The Hurry clock only runs while you can play: it stops on pause, with any window open and with the game in the background. Storing a piece in the hold slot does not reset it.</p>
+<p>If a power has nowhere to land (for example, Short fuse on an empty board), that hit is replaced by a Rockfall.</p>
+<div class="tabla"><table>
+<thead><tr><th>Island</th><th>Boss</th><th>Power</th><th class="n">Every (moves)</th><th class="n">Hurry</th><th>Elites (5th · 10th level)</th></tr></thead>
+<tbody>
+<tr><th>1 · Mosaic Meadow</th><td>🐗 <strong>Trufo</strong></td><td>Rockfall: 2 rocks</td><td class="n">6</td><td class="n">—</td><td>Rockfall · Rockfall</td></tr>
+<tr><th>2 · Crystal Glacier</th><td>🐺 <strong>Escarcha</strong></td><td>Frost: 3×3 zone</td><td class="n">6</td><td class="n">—</td><td>Rockfall · Frost</td></tr>
+<tr><th>3 · Broken Canyon</th><td>🦂 <strong>Pinzas</strong></td><td>Whirlwind: 3×3 zone</td><td class="n">6</td><td class="n">—</td><td>Frost · Whirlwind</td></tr>
+<tr><th>4 · Ember Volcano</th><td>🐲 <strong>Magmo</strong></td><td>Short fuse: bomb with a 7-move fuse</td><td class="n">6</td><td class="n">—</td><td>Whirlwind · Short fuse</td></tr>
+<tr><th>5 · Whisper Jungle</th><td>🦍 <strong>Gorgo</strong></td><td>Quake: 2 rows</td><td class="n">5</td><td class="n">—</td><td>Short fuse · Quake</td></tr>
+<tr><th>6 · Neon City</th><td>🤖 <strong>Volt</strong></td><td>Rockfall: 2 rocks</td><td class="n">6</td><td class="n">16 s</td><td>Quake · Rockfall</td></tr>
+<tr><th>7 · Misty Marsh</th><td>🐊 <strong>Fango</strong></td><td>Overgrowth: 2 moss sprouts</td><td class="n">5</td><td class="n">—</td><td>Rockfall · Overgrowth</td></tr>
+<tr><th>8 · Padlock Keep</th><td>🧛 <strong>Cerrojo</strong></td><td>Frost: 3×3 zone</td><td class="n">5</td><td class="n">—</td><td>Whirlwind · Frost</td></tr>
+<tr><th>9 · Cogwheel Works</th><td>🐀 <strong>Tuerca</strong></td><td>Quake: 2 rows</td><td class="n">4</td><td class="n">15 s</td><td>Rockfall · Quake</td></tr>
+<tr><th>10 · Caramel Valley</th><td>🐻 <strong>Goloso</strong></td><td>Whirlwind: 3×3 zone</td><td class="n">5</td><td class="n">—</td><td>Frost · Whirlwind</td></tr>
+<tr><th>11 · Coral Reef</th><td>🦈 <strong>Dentón</strong></td><td>Rockfall: 3 rocks</td><td class="n">5</td><td class="n">—</td><td>Quake · Rockfall</td></tr>
+<tr><th>12 · Sakura Garden</th><td>👺 <strong>Tengu</strong></td><td>Whirlwind: 3×3 zone</td><td class="n">5</td><td class="n">14 s</td><td>Rockfall · Whirlwind</td></tr>
+<tr><th>13 · Mirage Dunes</th><td>🐍 <strong>Sirocco</strong></td><td>Rockfall: 3 rocks</td><td class="n">5</td><td class="n">—</td><td>Short fuse · Rockfall</td></tr>
+<tr><th>14 · Amethyst Cave</th><td>🦇 <strong>Eco</strong></td><td>Short fuse: bomb with a 6-move fuse</td><td class="n">5</td><td class="n">—</td><td>Whirlwind · Short fuse</td></tr>
+<tr><th>15 · Cloud Kingdom</th><td>🦅 <strong>Trueno</strong></td><td>Quake: 2 rows</td><td class="n">4</td><td class="n">13 s</td><td>Frost · Quake</td></tr>
+<tr><th>16 · Amber Woods</th><td>🦉 <strong>Hojarasca</strong></td><td>Overgrowth: 3 moss sprouts</td><td class="n">4</td><td class="n">—</td><td>Quake · Overgrowth</td></tr>
+<tr><th>17 · Moon Base</th><td>👽 <strong>Zorg</strong></td><td>Whirlwind: 3×3 zone</td><td class="n">4</td><td class="n">13 s</td><td>Rockfall · Whirlwind</td></tr>
+<tr><th>18 · Ink Isle</th><td>🐙 <strong>Borrón</strong></td><td>Short fuse: bomb with a 5-move fuse</td><td class="n">5</td><td class="n">—</td><td>Whirlwind · Short fuse</td></tr>
+<tr><th>19 · Golden Temple</th><td>🗿 <strong>Coloso</strong></td><td>Rockfall: 3 rocks</td><td class="n">4</td><td class="n">12 s</td><td>Frost · Rockfall</td></tr>
+<tr><th>20 · Star Crown</th><td>🐉 <strong>Tormenta</strong></td><td>Storm: every power, in turn</td><td class="n">4</td><td class="n">11 s</td><td>Short fuse · Whirlwind</td></tr>
+</tbody></table></div>
+<p>The elites are always the same six characters, one per power: 🐹 Topo (Rockfall), 🐧 Carámbano (Frost), 🐒 Revoltoso (Whirlwind), 🐭 Chispa (Short fuse), 🐘 Pisotón (Quake) and 🐸 Brote (Overgrowth). The second elite of each island previews, in its mild version, the boss power. On the <a href="#semanal">Island of the week</a> the rivals are those of the level used as a mould.</p>
+
+
 <h3>The goals</h3>
 <p>There are eight kinds of goal. The first three alternate on Island 1; colour collection appears at level 7, ice at level 16, bombs at level 46, moss at level 91 and locks at level 106:</p>
 <div class="tabla"><table>
@@ -202,6 +252,7 @@
 <tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> if you had one star</td></tr>
 <tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 10</span> if you had one star; <span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> if you had two</td></tr>
 </tbody></table></div>
+<p><strong>Finishing burst:</strong> when you complete the level, every move you have left fires off as a rocket and leaves <strong>1 coin</strong> (up to 20 per level). Like the rest of the reward, it is only paid the first time or when you improve your stars, and it changes neither your stars nor your place in the level ranking.</p>
 <p>On <a href="#dificiles">hard levels</a> that whole reward is <strong>doubled</strong>, and on island bosses it is <strong>tripled</strong>: a boss completed with three stars pays <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> the first time, and improving it later from one star to three pays <span class="num"><span class="moneda" aria-hidden="true"></span> 30</span>.</p>
 <p>Golden tiles pay no coins in any mode: they count toward the <a href="competir.html#evento">Gold rush</a>, your <a href="ayudas-y-monedas.html#mercado">Golden market</a> balance and the golden tile <a href="logros.html">achievements</a>. Each completed level, replays included, also gives <a href="competir.html#copas">league trophies</a> (10 + 5 per star, and more the further along the island is and on hard levels and bosses) and 20 pass XP + 10 per star.</p>
 
