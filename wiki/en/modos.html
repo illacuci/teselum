@@ -32,8 +32,8 @@
 <tr><th>Goal</th><td>Your best score</td><td>Meet the level target</td><td>Most points in 40 moves (25 with Lightning)</td></tr>
 <tr><th>Starting board</th><td>Empty</td><td>With a pattern of stones or tiles; on some islands, a shaped board</td><td>With a pattern, 3 golden tiles and whatever the modifiers add</td></tr>
 <tr><th>Moves</th><td>Unlimited</td><td>Limited (22 to 87 depending on the level)</td><td>40 or 25</td></tr>
-<tr><th>Golden tiles</th><td>1 coin each</td><td>Count toward the goal; no coins</td><td>1 coin each on your first try of the day</td></tr>
-<tr><th>Second chance</th><td>Yes, up to 2</td><td>Yes, up to 2</td><td>No</td></tr>
+<tr><th>Golden tiles</th><td>Count toward the Gold rush and your Golden market balance; no coins</td><td>The same, and they also count toward the level goal</td><td>The same; toward the balance, only on your first try of the day</td></tr>
+<tr><th>Second chance</th><td>Yes, up to 3</td><td>Yes, up to 3</td><td>No</td></tr>
 <tr><th>Saved mid-game</th><td>Yes</td><td>No</td><td>No</td></tr>
 <tr><th>Standings</th><td>No</td><td>A ranking for every level, by moves used, and the Adventure ranking</td><td>A table of 50 players, with prizes</td></tr>
 </tbody></table></div>
@@ -42,11 +42,12 @@
 <div class="texto">
 <p>An endless game on an empty board. You play until no piece fits.</p>
 <ul>
-<li><strong>Rising difficulty:</strong> at first you mostly get small pieces and, often, one that completes a line. As your score grows, more large and diagonal pieces appear. The difficulty stops rising at around 5,500 points.</li>
-<li><strong>Bombs:</strong> once you pass 900 points, every so often a tile on the board turns into a <a href="como-jugar.html#bombas">bomb</a> with an 11-move fuse. There is never more than one at a time.</li>
+<li><strong>Rising difficulty:</strong> at first you mostly get small pieces and, often, one that completes a line. As your score grows, more large and diagonal pieces appear. The difficulty keeps rising with your score until it reaches its maximum, at around 9,200 points.</li>
+<li><strong>Bombs:</strong> once you pass 900 points, every so often a tile on the board turns into a <a href="como-jugar.html#bombas">bomb</a> with an 11-move fuse, and they show up more and more often: from 900 points, one every 12 pieces placed; from 6,000, every 9; from 12,000, every 7, and there can be two at a time; from 20,000, every 5. That way no game lasts forever.</li>
 <li><strong>Autosave:</strong> the game is saved after every move. If you leave, the home screen shows “Continue” with your score.</li>
 <li><strong>Best score:</strong> your record is registered when the game ends.</li>
-<li><strong>Coins:</strong> 1 for every golden tile you collect and, when the game ends, 1 more for every 300 points.</li>
+<li><strong>Coins:</strong> when the game ends, 1 for every 300 points.</li>
+<li><strong>Golden tiles:</strong> they pay no coins. Each one counts toward the <a href="competir.html#evento">Gold rush</a> and is added to your balance for the <a href="ayudas-y-monedas.html#mercado">Golden market</a>.</li>
 </ul>
 <div class="nota"><p><strong>“Restart” keeps what you earned:</strong> if you restart from the pause menu, the current game is closed, counts toward your best score and pays the coins for points.</p></div>
 </div>
@@ -192,17 +193,17 @@
 </tbody></table></div>
 <p>Your best result on each level is always kept. There are 900 stars in total. If you complete a level thanks to the 5 extra moves of a second chance, you get 1 star.</p>
 
-<h3>Coins per level</h3>
-<p>Every completed level pays <strong>10 coins + 5 per star</strong>, plus <strong>20 more the first time</strong> you complete it:</p>
+<h3 id="monedas-nivel">Coins per level</h3>
+<p>The <strong>first time</strong> you complete a level you get <strong>30 coins + 5 per star</strong>. Replaying a level you have already completed <strong>only pays if you improve your stars</strong>: 5 coins for each star you gain.</p>
 <div class="tabla"><table>
-<thead><tr><th>Result</th><th class="n">First time</th><th class="n">Replays</th></tr></thead>
+<thead><tr><th>Result</th><th class="n">First time</th><th>Replaying a completed level</th></tr></thead>
 <tbody>
-<tr><th>★☆☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 35</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 15</span></td></tr>
-<tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 20</span></td></tr>
-<tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 25</span></td></tr>
+<tr><th>★☆☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 35</span></td><td>Nothing</td></tr>
+<tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> if you had one star</td></tr>
+<tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 10</span> if you had one star; <span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> if you had two</td></tr>
 </tbody></table></div>
-<p>On <a href="#dificiles">hard levels</a> that whole reward is <strong>doubled</strong>, and on island bosses it is <strong>tripled</strong>: a boss completed with three stars pays <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> the first time and <span class="num"><span class="moneda" aria-hidden="true"></span> 75</span> on replays.</p>
-<p>In Adventure golden tiles do not pay coins, but they do count toward the golden tile <a href="logros.html">achievements</a>. Each completed level also gives 10 league trophies + 5 per star and 20 pass XP + 10 per star.</p>
+<p>On <a href="#dificiles">hard levels</a> that whole reward is <strong>doubled</strong>, and on island bosses it is <strong>tripled</strong>: a boss completed with three stars pays <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> the first time, and improving it later from one star to three pays <span class="num"><span class="moneda" aria-hidden="true"></span> 30</span>.</p>
+<p>Golden tiles pay no coins in any mode: they count toward the <a href="competir.html#evento">Gold rush</a>, your <a href="ayudas-y-monedas.html#mercado">Golden market</a> balance and the golden tile <a href="logros.html">achievements</a>. Each completed level, replays included, also gives <a href="competir.html#copas">league trophies</a> (10 + 5 per star, and more the further along the island is and on hard levels and bosses) and 20 pass XP + 10 per star.</p>
 
 <h3>If you fall short</h3>
 <p>If you run out of moves (“Out of moves!”) or out of space, you can use a <a href="ayudas-y-monedas.html#segunda">second chance</a>: 5 more moves in the first case, or a partly cleared board in the second. Otherwise the level is marked as failed and you can try again.</p>
@@ -229,7 +230,7 @@
 
 <h3 id="premios">Table and prizes</h3>
 <p>Your best score of the day enters a <strong>table of 50 players</strong>. When the day ends you collect according to your place: in the Bronze league, from 30 coins (26th to 50th) to <strong>300 coins and 15 diamonds</strong> for 1st. The full prize table, and how prizes grow with your league, is in <a href="competir.html#premios-torneo">Compete</a>.</p>
-<p>During the game, each golden tile you collect is worth 1 coin on your first try of the day; on replays they no longer pay. Every finished game also gives league trophies (1 per 50 points, up to 80) and pass experience.</p>
+<p>During the game, each golden tile you collect counts toward the <a href="competir.html#evento">Gold rush</a> and, on your first try of the day, also toward your <a href="ayudas-y-monedas.html#mercado">Golden market</a> balance; on replays they are no longer added to the balance. Every finished game also gives league trophies (1 per 50 points, up to 80) and pass experience.</p>
 
 <h3 id="racha">The streak</h3>
 <p>The streak counts the <strong>consecutive days</strong> on which you have finished at least one tournament game, with any score. If you have not played yet today, yesterday's streak holds until the day ends. One day without playing resets it to zero. The streak unlocks <a href="logros.html">achievements</a> at 3, 7, 14 and 30 days in a row; the 30-day one gives an exclusive avatar background.</p>

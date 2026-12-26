@@ -38,14 +38,14 @@
 <tr><th>Qué es</th><td>Una sola partida con las reglas especiales del día (dos modificadores), iguales para todos.</td><td>No es una partida: es la suma de las <strong>copas</strong> que te da todo lo que juegas.</td></tr>
 <tr><th>Cuánto dura</th><td>Un día. Se cierra a medianoche.</td><td>Una semana, de lunes a domingo.</td></tr>
 <tr><th>Contra quién</th><td>Una tabla de 50 jugadores.</td><td>Un grupo de 20 jugadores de tu misma liga.</td></tr>
-<tr><th>Qué cuenta</th><td>Tu <strong>mejor puntaje</strong> en esa partida.</td><td>Las copas de la semana: niveles de Aventura (15 a 25 cada uno), partidas de Clásico (hasta 60), partidas de torneo (hasta 80), el puesto final en el torneo (hasta 100) y misiones cobradas (10 cada una).</td></tr>
+<tr><th>Qué cuenta</th><td>Tu <strong>mejor puntaje</strong> en esa partida.</td><td>Las copas de la semana: niveles de Aventura (15 a 145 cada uno), partidas de Clásico (hasta 300), partidas de torneo (hasta 80), el puesto final en el torneo (hasta 100), combates de la Arena (3 a 15) y misiones cobradas (10 cada una).</td></tr>
 <tr><th>Intentos</th><td>3 por día; cada intento extra cuesta 3 diamantes.</td><td>Sin límite: cuanto más juegas, más copas sumas.</td></tr>
 <tr><th>Al cerrar</th><td>Se reparten los premios según tu puesto y al día siguiente hay un torneo nuevo.</td><td>Los 5 primeros <strong>suben de liga</strong> y los 5 últimos <strong>bajan</strong>: Bronce → Plata → Oro → Platino → Diamante → Maestro. Las copas vuelven a cero.</td></tr>
-<tr><th>Premios por puesto</th><td>De 30 a 300 monedas y, entre los 25 primeros, de 2 a 15 diamantes y copas de liga. Ver <a href="#premios-torneo">la tabla</a>.</td><td>De 30 a 400 monedas y, entre los 10 primeros, de 1 a 10 diamantes. Ver <a href="#premios-liga">la tabla</a>.</td></tr>
+<tr><th>Premios por puesto</th><td>De 30 a 300 monedas y, entre los 25 primeros, de 2 a 15 diamantes y copas de liga. Ver <a href="#premios-torneo">la tabla</a>.</td><td>En Bronce, de 30 a 400 monedas y, entre los 10 primeros, de 1 a 10 diamantes; en Maestro, hasta 900 monedas y 25 diamantes. Ver <a href="#premios-liga">la tabla</a>.</td></tr>
 <tr><th>Qué premia</th><td>Una gran partida.</td><td>La constancia.</td></tr>
 </tbody></table></div>
 <div class="texto">
-<p>Las dos están conectadas: cada partida de torneo y tu puesto final en él suman copas para la liga, y en las ligas altas los premios en monedas del torneo y de la liga son mayores.</p>
+<p>Las dos están conectadas: cada partida de torneo y tu puesto final en él suman copas para la liga, y en las ligas altas son mayores los premios en monedas del torneo y los premios en monedas y en diamantes de la liga.</p>
 </div>
 
 <h2 id="torneo">Torneo del día</h2>
@@ -120,7 +120,7 @@
 
 <h2 id="ranking-logros">Ranking de logros</h2>
 <div class="texto">
-<p>Cada <a href="logros.html">logro</a> vale en <strong>puntos de logro</strong> lo mismo que su premio en monedas: de 30 a 800 según el escalón que ocupa en su familia, y 16.250 entre los 105. La pantalla <strong>Logros</strong> muestra arriba tus puntos y tu puesto entre <strong>20 jugadores</strong>, y debajo la tabla. Subes de puesto al desbloquear logros; este ranking tampoco reparte premios.</p>
+<p>Cada <a href="logros.html">logro</a> vale en <strong>puntos de logro</strong> lo mismo que su premio en monedas: de 20 a 500 según el escalón que ocupa en su familia, y 16.280 entre los 121. La pantalla <strong>Logros</strong> muestra arriba tus puntos y tu puesto entre <strong>20 jugadores</strong>, y debajo la tabla. Subes de puesto al desbloquear logros; este ranking tampoco reparte premios.</p>
 </div>
 
 <h2 id="liga">Liga semanal</h2>
@@ -132,27 +132,47 @@
 <div class="tabla"><table>
 <thead><tr><th>Qué juegas</th><th>Copas</th></tr></thead>
 <tbody>
-<tr><th>Nivel de Aventura superado</th><td>10 + 5 por estrella (15 a 25)</td></tr>
-<tr><th>Partida de Clásico</th><td>1 cada 100 puntos, máximo 60</td></tr>
+<tr><th>Nivel de Aventura superado</th><td>(10 + 5 por estrella) × el multiplicador de la isla; ×1,5 en los niveles difíciles y ×2 en los jefes (15 a 145)</td></tr>
+<tr><th>Partida de Clásico</th><td>1 cada 100 puntos, y cada punto vale más con marcas altas; máximo 300</td></tr>
 <tr><th>Partida de Torneo</th><td>1 cada 50 puntos, máximo 80</td></tr>
 <tr><th>Puesto final en el Torneo del día</th><td>Hasta 100 más (ver la tabla de premios del torneo)</td></tr>
+<tr><th>Combate de la <a href="#duelo">Arena</a></th><td>15 por ganar, 8 por empatar y 3 por perder</td></tr>
 <tr><th>Misión diaria cobrada</th><td>10</td></tr>
 </tbody></table></div>
+<p><strong>Aventura: cuanto más lejos, más copas.</strong> Cada isla ya avanzada suma un 10 %: los niveles de la isla 1 valen ×1,0; los de la isla 2, ×1,1; los de la isla 10, ×1,9, y los de la isla 20, ×2,9. Encima, los <a href="modos.html#dificiles">niveles difíciles</a> valen ×1,5 y los jefes de isla, ×2. El resultado se redondea.</p>
+<div class="tabla"><table>
+<thead><tr><th>Nivel superado con ★★★</th><th class="n">Isla 1</th><th class="n">Isla 10</th><th class="n">Isla 20</th></tr></thead>
+<tbody>
+<tr><th>Nivel normal</th><td class="n">25</td><td class="n">48</td><td class="n">73</td></tr>
+<tr><th>Nivel difícil</th><td class="n">38</td><td class="n">71</td><td class="n">109</td></tr>
+<tr><th>Jefe de la isla</th><td class="n">50</td><td class="n">95</td><td class="n">145</td></tr>
+</tbody></table></div>
+<p><strong>Clásico: cada punto vale más con marcas altas.</strong> Las copas de una partida son puntos ÷ 100 × (1 + puntos ÷ 20.000), sin decimales y con un máximo de 300 por partida. Por ejemplo: 3.000 puntos dan 34 copas; 7.000 dan 94, y 15.000 dan 262. El máximo se alcanza con unos 16.500 puntos.</p>
 
 <h3 id="ligas">Las seis ligas</h3>
 <p><strong>Bronce → Plata → Oro → Platino → Diamante → Maestro.</strong> Empiezas en Bronce. Al terminar la semana, los <strong>5 primeros ascienden</strong> y los <strong>5 últimos descienden</strong>; del 6.º al 15.º te quedas donde estás. De Bronce no se desciende y de Maestro no se asciende. Las copas vuelven a cero cada lunes.</p>
 
 <h3 id="premios-liga">Premios semanales</h3>
+<p>Los premios <strong>crecen con la liga</strong>. Las <strong>monedas suben un 25 % por cada liga</strong> por encima de Bronce (en Maestro, 2,25 veces) y los <strong>diamantes, un 30 % por cada liga</strong>, redondeados (en Maestro, dos veces y media).</p>
 <div class="tabla"><table>
-<thead><tr><th>Puesto</th><th class="n">Monedas</th><th class="n">Diamantes</th></tr></thead>
+<thead><tr><th>Monedas</th><th class="n">Bronce</th><th class="n">Plata</th><th class="n">Oro</th><th class="n">Platino</th><th class="n">Diamante</th><th class="n">Maestro</th></tr></thead>
 <tbody>
-<tr><th>1.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 400</span></td><td class="n">10</td></tr>
-<tr><th>2.º–3.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 250</span></td><td class="n">6</td></tr>
-<tr><th>4.º–5.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 150</span></td><td class="n">4</td></tr>
-<tr><th>6.º–10.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 80</span></td><td class="n">1</td></tr>
-<tr><th>11.º–20.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 30</span></td><td class="n">—</td></tr>
+<tr><th>1.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 400</span></td><td class="n">500</td><td class="n">600</td><td class="n">700</td><td class="n">800</td><td class="n">900</td></tr>
+<tr><th>2.º–3.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 250</span></td><td class="n">313</td><td class="n">375</td><td class="n">438</td><td class="n">500</td><td class="n">563</td></tr>
+<tr><th>4.º–5.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 150</span></td><td class="n">188</td><td class="n">225</td><td class="n">263</td><td class="n">300</td><td class="n">338</td></tr>
+<tr><th>6.º–10.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 80</span></td><td class="n">100</td><td class="n">120</td><td class="n">140</td><td class="n">160</td><td class="n">180</td></tr>
+<tr><th>11.º–20.º</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 30</span></td><td class="n">38</td><td class="n">45</td><td class="n">53</td><td class="n">60</td><td class="n">68</td></tr>
 </tbody></table></div>
-<p>La tabla es la de Bronce. Las <strong>monedas suben un 25 % por cada liga</strong> (en Maestro, 2,25 veces); los diamantes no cambian. El premio se entrega al abrir el juego después del cierre, y solo si esa semana sumaste alguna copa.</p>
+<div class="tabla"><table>
+<thead><tr><th>Diamantes</th><th class="n">Bronce</th><th class="n">Plata</th><th class="n">Oro</th><th class="n">Platino</th><th class="n">Diamante</th><th class="n">Maestro</th></tr></thead>
+<tbody>
+<tr><th>1.º</th><td class="n">10</td><td class="n">13</td><td class="n">16</td><td class="n">19</td><td class="n">22</td><td class="n">25</td></tr>
+<tr><th>2.º–3.º</th><td class="n">6</td><td class="n">8</td><td class="n">10</td><td class="n">11</td><td class="n">13</td><td class="n">15</td></tr>
+<tr><th>4.º–5.º</th><td class="n">4</td><td class="n">5</td><td class="n">6</td><td class="n">8</td><td class="n">9</td><td class="n">10</td></tr>
+<tr><th>6.º–10.º</th><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><th>11.º–20.º</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+</tbody></table></div>
+<p>El premio se entrega al abrir el juego después del cierre, y solo si esa semana sumaste alguna copa. En la pantalla de la Liga <strong>cada liga tiene su escudo</strong>: toca el escudo de cualquier liga para ver sus premios.</p>
 </div>
 <figure class="captura"><img src="img/liga.png" alt="Pantalla de la Liga: la liga actual, las copas de la semana, la escala de las seis ligas, la tabla del grupo con las zonas de ascenso y descenso y los premios" width="780" height="1688" loading="lazy"><figcaption>La Liga: tu grupo de la semana.</figcaption></figure>
 </div>
@@ -173,7 +193,7 @@
 </ul>
 
 <h2 id="evento">Fiebre dorada (evento semanal)</h2>
-<p>Cada semana, de lunes a domingo, todas las <a href="como-jugar.html">teselas doradas</a> que juntes cuentan para el evento, en cualquier modo. Hay 7 pasos y cada uno da un premio, que se cobra en orden desde la tarjeta «Fiebre dorada» del menú:</p>
+<p>Cada semana, de lunes a domingo, todas las <a href="ayudas-y-monedas.html#doradas">teselas doradas</a> que juntes cuentan para el evento, en cualquier modo (las del tutorial no cuentan). Hay 11 pasos y cada uno da un premio, que se cobra en orden desde la tarjeta «Fiebre dorada» del menú:</p>
 <div class="tabla"><table>
 <thead><tr><th>Paso</th><th class="n">Teselas doradas</th><th>Premio</th></tr></thead>
 <tbody>
@@ -184,8 +204,13 @@
 <tr><th>5</th><td class="n">100</td><td>400 monedas</td></tr>
 <tr><th>6</th><td class="n">140</td><td>2 Martillos, 2 Giros y 2 Cambios</td></tr>
 <tr><th>7</th><td class="n">200</td><td>5 diamantes</td></tr>
+<tr><th>8</th><td class="n">300</td><td>300 monedas</td></tr>
+<tr><th>9</th><td class="n">450</td><td>3 Martillos, 3 Giros y 3 Cambios</td></tr>
+<tr><th>10</th><td class="n">650</td><td>5 diamantes</td></tr>
+<tr><th>11</th><td class="n">900</td><td>8 diamantes</td></tr>
 </tbody></table></div>
 <p>El lunes el evento empieza de cero. Si te quedaron pasos alcanzados sin cobrar, sus premios se entregan solos al cerrar la semana.</p>
+<p>Las teselas doradas ya no dan monedas: además de sumar para el evento, cada una queda como <strong>saldo</strong> para gastar en el <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a>, al que también se llega con el botón «Mercado dorado» de esta pantalla. Cobrar los pasos del evento no gasta ese saldo.</p>
 
 <h2 id="carrera">Carrera de islas</h2>
 <p>Una competencia corta contra 4 rivales: gana quien supere antes <strong>5 niveles nuevos</strong> de la Aventura.</p>
@@ -193,7 +218,7 @@
 <li>Cuentan los niveles que ganas por primera vez. Si ya completaste la Aventura, cuentan también los niveles de Corona Estelar o de la <a href="modos.html#semanal">Isla de la semana</a> que vuelvas a ganar.</li>
 <li>La carrera dura hasta 3 horas. Si se acaba el tiempo, vale el puesto en que estés: va adelante quien lleva más niveles y, a igualdad, quien llegó antes a ese número.</li>
 <li>Puedes empezar 2 carreras por día.</li>
-<li>Premios: 1.º, 250 monedas y 2 diamantes; 2.º, 120 monedas; 3.º, 60 monedas.</li>
+<li>Premios: 1.º, 150 monedas y 1 diamante; 2.º, 80 monedas; 3.º, 40 monedas.</li>
 </ul>
 <p>En esta versión los rivales de la carrera los genera el juego, igual que en los rankings.</p>
 
@@ -201,11 +226,11 @@
 <p>Las estrellas de la Aventura también sirven para reconstruir las islas. <strong>Cada isla tiene su propio edificio</strong>, que se levanta en 5 etapas. Solo puedes construir en las islas a las que ya llegaste.</p>
 <table>
 <tr><th>Etapa</th><th>Cuesta</th><th>Premio al construirla</th></tr>
-<tr><td>1. Cimientos</td><td>★ 3</td><td>60 monedas</td></tr>
-<tr><td>2. Muros</td><td>★ 5</td><td>120 monedas</td></tr>
+<tr><td>1. Cimientos</td><td>★ 3</td><td>30 monedas</td></tr>
+<tr><td>2. Muros</td><td>★ 5</td><td>60 monedas</td></tr>
 <tr><td>3. Techo</td><td>★ 7</td><td>1 ayuda de cada tipo</td></tr>
-<tr><td>4. Detalles</td><td>★ 9</td><td>250 monedas</td></tr>
-<tr><td>5. Inauguración</td><td>★ 12</td><td>3 diamantes</td></tr>
+<tr><td>4. Detalles</td><td>★ 9</td><td>120 monedas</td></tr>
+<tr><td>5. Inauguración</td><td>★ 12</td><td>2 diamantes</td></tr>
 </table>
 <ul>
 <li>Terminar un edificio cuesta ★ 36; los veinte, ★ 720 de las 900 que hay en el juego.</li>
@@ -219,7 +244,7 @@
 <tr><td>1 · Pradera Mosaico</td><td>Molino de la Pradera</td><td>Misiones de hoy</td></tr>
 <tr><td>2 · Glaciar Cristal</td><td>Observatorio de hielo</td><td>Torneo del día y Liga</td></tr>
 <tr><td>3 · Cañón Partido</td><td>Mina de oro</td><td>Fiebre dorada</td></tr>
-<tr><td>4 · Volcán Brasa</td><td>Coliseo de lava</td><td>Duelo de 1 minuto</td></tr>
+<tr><td>4 · Volcán Brasa</td><td>Coliseo de lava</td><td>Arena</td></tr>
 <tr><td>5 · Selva Susurro</td><td>Puerto de la selva</td><td>Carrera de islas</td></tr>
 <tr><td>6 · Ciudad Neón</td><td>Banco de la ciudad</td><td>No abre nada: cada etapa da +5 % de monedas en la Aventura (hasta +25 %)</td></tr>
 </table>
@@ -231,24 +256,26 @@
 <tr><td>8 · Fortaleza Cerrojo</td><td>Estatua del guardián</td><td>+3 % de monedas en Misiones de hoy</td></tr>
 <tr><td>9 · Fábrica Engranaje</td><td>Taller de relojes</td><td>+3 % de monedas en Torneo del día y Liga</td></tr>
 <tr><td>10 · Valle Caramelo</td><td>Fuente del valle</td><td>+3 % de monedas en Fiebre dorada</td></tr>
-<tr><td>11 · Arrecife Coral</td><td>Puente del arrecife</td><td>+3 % de monedas en Duelo de 1 minuto</td></tr>
+<tr><td>11 · Arrecife Coral</td><td>Puente del arrecife</td><td>+3 % de monedas en Arena</td></tr>
 <tr><td>12 · Jardín Sakura</td><td>Casas de té</td><td>+3 % de monedas en Carrera de islas</td></tr>
 <tr><td>13 · Dunas Espejismo</td><td>Pirámide del oasis</td><td>+3 % de monedas en la Aventura</td></tr>
 <tr><td>14 · Cueva Amatista</td><td>Forja de cristal</td><td>+3 % de monedas en el modo Clásico</td></tr>
 <tr><td>15 · Reino Nube</td><td>Castillo de nubes</td><td>+3 % de monedas en Misiones de hoy</td></tr>
 <tr><td>16 · Bosque Ámbar</td><td>Aserradero</td><td>+3 % de monedas en Torneo del día y Liga</td></tr>
 <tr><td>17 · Base Lunar</td><td>Cohete lunar</td><td>+3 % de monedas en Fiebre dorada</td></tr>
-<tr><td>18 · Isla Tinta</td><td>Gran biblioteca</td><td>+3 % de monedas en Duelo de 1 minuto</td></tr>
+<tr><td>18 · Isla Tinta</td><td>Gran biblioteca</td><td>+3 % de monedas en Arena</td></tr>
 <tr><td>19 · Templo Dorado</td><td>Templo del sol</td><td>+3 % de monedas en Carrera de islas</td></tr>
 <tr><td>20 · Corona Estelar</td><td>Portal estelar</td><td>+3 % de monedas en la Aventura</td></tr>
 </table>
 
-<h2 id="duelo">Duelo de 1 minuto</h2>
-<p>Se abre al empezar el <strong>Coliseo de lava</strong> (isla 4). Tú y un rival juegan a la vez durante 60 segundos, con las mismas piezas; arriba ves su tablero en miniatura y su puntaje en vivo. Gana quien tenga más puntos al terminar el minuto.</p>
+<h2 id="duelo">Arena</h2>
+<p>Se abre al empezar el <strong>Coliseo de lava</strong> (isla 4). Cada partida de la Arena es un <strong>combate</strong> de 1 minuto: tú y un rival juegan a la vez durante 60 segundos, con las mismas piezas; arriba ves su tablero en miniatura y su puntaje en vivo. Gana quien tenga más puntos al terminar el minuto.</p>
 <ul>
-<li>No se usan ayudas: solo cuenta lo rápido y lo bien que coloques.</li>
+<li>No se usan ayudas ni hay pausa: solo cuenta lo rápido y lo bien que coloques.</li>
 <li>Si te quedas sin jugadas antes de tiempo, tu puntaje queda como está y el rival sigue hasta el final.</li>
 <li>Premios: ganar da 40 monedas, 15 copas de liga y 25 de experiencia del pase; empatar, 20, 8 y 15; perder, 10, 3 y 10.</li>
+<li>Los <strong>5 primeros combates del día</strong> pagan el premio completo en monedas. A partir del sexto, cada combate da 5 monedas, ganes o pierdas. Las copas y la experiencia no cambian.</li>
+<li>La pantalla de la Arena guarda el <strong>historial de tus últimos 10 combates</strong>: el rival, los puntos de cada uno y el resultado.</li>
 <li>El rival es de tu misma liga: cuanto más alta, más rápido y preciso juega.</li>
 <li>Por ahora los rivales son simulados; con el servidor en línea se jugará contra otras personas.</li>
 </ul>
@@ -258,7 +285,7 @@
 <ul>
 <li>Ahí llegan los premios del <strong>torneo del día</strong>, de la <strong>liga semanal</strong> y de la <strong>Fiebre dorada</strong> cuando cierran, y el de la <a href="modos.html#semanal">Isla de la semana</a> al completarla. Se cobran desde la carta, de a una o con «Cobrar todo».</li>
 <li>También llegan los avisos y las novedades de cada versión, a veces con un regalo.</li>
-<li>Se guardan las últimas 30 cartas. Las que tienen un premio sin cobrar no se borran.</li>
+<li>Se guardan las últimas 30 cartas. Puedes <strong>borrar las cartas leídas</strong>, una por una o todas juntas con «Borrar las cartas leídas»; las que tienen un premio sin cobrar no se borran.</li>
 </ul>
 
 <h2 id="perfil">Perfil y avatar</h2>
@@ -268,18 +295,26 @@
 <ul>
 <li><strong>Nombre:</strong> de 2 a 12 caracteres. El juego propone uno provisional («Jugador» y un número). Se guarda solo en tu dispositivo.</li>
 <li><strong>Avatar:</strong> se compone de una cara, un fondo y un marco.</li>
-<li>El Perfil muestra <strong>solo lo que ya es tuyo</strong>: toca una cara, un fondo o un marco para ponértelo. Lo demás se compra en la <a href="ayudas-y-monedas.html#tienda">Tienda</a>, en las pestañas Avatares, Fondos y Marcos; el botón «Ver todo en la tienda» te lleva allí. Los artículos exclusivos no se venden: se ganan con <a href="logros.html#exclusivos">logros</a>.</li>
+<li>El Perfil muestra <strong>solo lo que ya es tuyo</strong>: toca una cara, un fondo o un marco para ponértelo. Lo demás se compra en la <a href="ayudas-y-monedas.html#tienda">Tienda</a>, en las pestañas Avatares, Fondos y Marcos; el botón «Ver todo en la tienda» te lleva allí. Hay artículos que no se compran con monedas ni con diamantes: los de <a href="logros.html#exclusivos">logros</a>, los del <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a> (se pagan con teselas doradas) y los del <a href="#pase">pase</a>.</li>
 </ul>
 <div class="tabla"><table>
-<thead><tr><th>Parte</th><th class="n">Total</th><th>Gratis</th><th>Con monedas</th><th>Con diamantes</th><th>Del pase premium</th><th>Solo con logros</th></tr></thead>
+<thead><tr><th>Parte</th><th class="n">Total</th><th>Gratis</th><th>Con monedas</th><th>Con diamantes</th><th>Mercado dorado</th><th>Del pase</th><th>Solo con logros</th></tr></thead>
 <tbody>
-<tr><th>Caras</th><td class="n">30</td><td>6</td><td>6 (400, 600 u 800)</td><td>6 (de 30 a 90)</td><td>2: Cohete (nivel 5) y Trofeo (nivel 25)</td><td>10</td></tr>
-<tr><th>Fondos</th><td class="n">22</td><td>4</td><td>7 (de 300 a 1.200)</td><td>8 (de 30 a 60)</td><td>—</td><td>3: Prisma, Lava y Medianoche</td></tr>
-<tr><th>Marcos</th><td class="n">8</td><td>1 (liso)</td><td>—</td><td>3: Oro 50, Neón 70 y Fuego 90</td><td>1: Cristal (nivel 15)</td><td>3: Laurel, Arcoíris y Leyenda</td></tr>
+<tr><th>Caras</th><td class="n">66</td><td>6</td><td>6 (400, 600 u 800)</td><td>14: 6 comunes (de 30 a 90) y 8 raras (de 120 a 300)</td><td>6 (de 600 a 800 doradas)</td><td>24: dos por cada colección mensual</td><td>10</td></tr>
+<tr><th>Fondos</th><td class="n">55</td><td>4</td><td>7 (de 300 a 1.200)</td><td>14: 8 comunes (de 30 a 60), 4 raros (de 120 a 200) y 2 legendarios animados (3.000 y 4.000)</td><td>3 (600, 700 y 800 doradas)</td><td>24: uno por cada colección mensual y el fondo animado del pase élite de cada mes</td><td>3: Prisma, Lava y Medianoche</td></tr>
+<tr><th>Marcos</th><td class="n">41</td><td>1 (liso)</td><td>—</td><td>10: Oro 50, Neón 70 y Fuego 90; 4 raros (de 150 a 300) y 3 legendarios animados (3.000, 3.500 y 5.000)</td><td>3 (700, 800 y 900 doradas)</td><td>24: uno por cada colección mensual y el marco legendario del nivel 50 de cada mes</td><td>3: Laurel, Arcoíris y Leyenda</td></tr>
 </tbody></table></div>
+<ul>
+<li><strong>Rarezas:</strong> los artículos comunes no llevan borde especial; los <strong>raros</strong> llevan borde celeste y los <strong>legendarios</strong>, borde dorado y animación. Ver <a href="ayudas-y-monedas.html#rarezas">Rarezas</a>.</li>
+<li><strong>Caras raras:</strong> 🦖 120, 🧛 150, 🧜 150, 🧞 180, 🧚 200, 🦸 220, 🧑‍🚀 250 y 🐉 300 diamantes.</li>
+<li><strong>Marcos raros:</strong> Hielo 150, Jade 180, Real 250 y Plasma 300 diamantes. <strong>Marcos legendarios animados:</strong> Arco vivo 3.000, Llama viva 3.500 y Cosmos 5.000 diamantes.</li>
+<li><strong>Colecciones del pase:</strong> los dos avatares, el fondo y el marco de cada <a href="#colecciones">colección mensual</a> solo salen en el pase premium durante su mes. Fuera de su mes se venden por diamantes: 300 cada avatar, 350 el fondo y 400 el marco.</li>
+<li>El marco legendario del nivel 50 del pase y el fondo animado del pase élite <strong>no se venden</strong>: solo se consiguen en su mes.</li>
+<li>Los <a href="ayudas-y-monedas.html#efectos">efectos de línea</a> no son parte del avatar: cambian lo que salta al limpiar una línea en tu tablero.</li>
+</ul>
 
 <h3 id="fondos">Los fondos</h3>
-<p>Hay 12 fondos de color (3 de ellos exclusivos de logros) y 10 <strong>paisajes ilustrados</strong>, entre ellos los de las seis primeras islas.</p>
+<p>Los fondos básicos son 12 de color (3 de ellos exclusivos de logros) y 10 <strong>paisajes ilustrados</strong>, entre ellos los de las seis primeras islas. A ellos se suman los degradados raros, los legendarios animados, los del Mercado dorado y los del pase.</p>
 <div class="tabla"><table>
 <thead><tr><th>Fondos</th><th>Tipo</th><th class="n">Precio</th></tr></thead>
 <tbody>
@@ -297,6 +332,14 @@
 <tr><th>Volcán</th><td>Paisaje</td><td class="n">45 diamantes</td></tr>
 <tr><th>Ciudad</th><td>Paisaje</td><td class="n">45 diamantes</td></tr>
 <tr><th>Espacio</th><td>Paisaje</td><td class="n">60 diamantes</td></tr>
+<tr><th>Océano</th><td>Degradado raro</td><td class="n">120 diamantes</td></tr>
+<tr><th>Nebulosa y Esmeralda</th><td>Degradado raro</td><td class="n">150 diamantes cada uno</td></tr>
+<tr><th>Rubí</th><td>Degradado raro</td><td class="n">200 diamantes</td></tr>
+<tr><th>Aurora viva</th><td>Legendario animado</td><td class="n">3.000 diamantes</td></tr>
+<tr><th>Supernova</th><td>Legendario animado</td><td class="n">4.000 diamantes</td></tr>
+<tr><th>Trigo, Miel y Atardecer</th><td>Degradado</td><td class="n">600, 700 y 800 teselas doradas, en el <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a></td></tr>
+<tr><th>El fondo de cada colección mensual (12)</th><td>Degradado raro</td><td class="n">Pase premium de su mes (nivel 20); después, 350 diamantes</td></tr>
+<tr><th>El fondo animado de cada mes (12)</th><td>Legendario animado</td><td class="n">Solo con el pase élite de ese mes</td></tr>
 <tr><th>Prisma, Lava y Medianoche</th><td>Color</td><td class="n">Solo con <a href="logros.html#exclusivos">logros</a></td></tr>
 </tbody></table></div>
 <p>Antes de cada compra el juego pide <a href="ayudas-y-monedas.html#confirmacion">confirmación</a>. Lo que compras queda tuyo y se pone al instante. Los artículos del avatar son solo de aspecto: no cambian nada de la partida.</p>
@@ -307,7 +350,7 @@
 <h2 id="pase">Pase de temporada</h2>
 <div class="con-captura">
 <div class="texto">
-<p>Cada <strong>mes calendario</strong> es una temporada nueva de <strong>30 niveles</strong>. Todo lo que juegas da experiencia (XP), y cada <strong>100 XP</strong> subes un nivel del pase.</p>
+<p>Cada <strong>mes calendario</strong> es una temporada nueva de <strong>50 niveles</strong>. Todo lo que juegas da experiencia (XP), y cada <strong>180 XP</strong> subes un nivel del pase. También puedes <strong>«Subir un nivel»</strong> por 30 diamantes, las veces que quieras, hasta el nivel 50.</p>
 
 <h3 id="xp">Cómo se gana experiencia</h3>
 <div class="tabla"><table>
@@ -316,6 +359,7 @@
 <tr><th>Nivel de Aventura superado</th><td>20 + 10 por estrella (30 a 50)</td></tr>
 <tr><th>Partida de Clásico</th><td>1 cada 40 puntos, máximo 80</td></tr>
 <tr><th>Partida de Torneo</th><td>40 + 1 cada 40 puntos, máximo 120</td></tr>
+<tr><th>Combate de la <a href="#duelo">Arena</a></th><td>25 por ganar, 15 por empatar y 10 por perder</td></tr>
 <tr><th>Misión diaria cobrada</th><td>30</td></tr>
 </tbody></table></div>
 
@@ -324,22 +368,52 @@
 <div class="tabla"><table>
 <thead><tr><th></th><th>Vía gratuita</th><th>Vía premium</th></tr></thead>
 <tbody>
-<tr><th>Diamantes</th><td>30 en total: 5 cada 5 niveles</td><td>260 en total: 20 en ocho niveles y 100 en el nivel 30</td></tr>
-<tr><th>Monedas</th><td>2.100 en total, de a 100 o 150</td><td>3.600 en total, de a 400</td></tr>
-<tr><th>Ayudas</th><td>6 de cada una (1 Martillo, 1 Giro y 1 Cambio por vez)</td><td>16 de cada una (2 de cada una por vez)</td></tr>
-<tr><th>Tema</th><td>—</td><td><a href="temas.html">Aurora</a>, en el nivel 10</td></tr>
-<tr><th>Avatar</th><td>—</td><td>Cara Cohete (nivel 5), marco Cristal (nivel 15) y cara Trofeo (nivel 25)</td></tr>
+<tr><th>Diamantes</th><td>50 en total: 5 cada 5 niveles</td><td>310 en total: 15 en catorce niveles y 100 en el nivel 25</td></tr>
+<tr><th>Monedas</th><td>2.200 en total, de a 60 o 100</td><td>4.500 en total, de a 300</td></tr>
+<tr><th>Ayudas</th><td>10 de cada una (1 Martillo, 1 Giro y 1 Cambio por vez)</td><td>28 de cada una (2 de cada una por vez)</td></tr>
+<tr><th>Tema</th><td>—</td><td><a href="temas.html">Aurora</a>, en el nivel 15</td></tr>
+<tr><th>Colección del mes</th><td>—</td><td>Un avatar (nivel 10), el fondo (nivel 20), el otro avatar (nivel 30) y el marco (nivel 40)</td></tr>
+<tr><th>Legendario</th><td>—</td><td>El marco legendario animado del mes, en el nivel 50. No se vende.</td></tr>
 </tbody></table></div>
+
+<h3 id="colecciones">La colección del mes</h3>
+<p>Cada mes calendario tiene su <strong>colección</strong>: dos avatares, un fondo y un marco, todos raros, que ese mes solo salen en la vía premium del pase (niveles 10, 20, 30 y 40). Hay 12 colecciones, una por mes:</p>
+<div class="tabla"><table>
+<thead><tr><th>Mes</th><th>Colección</th><th>Avatares</th></tr></thead>
+<tbody>
+<tr><th>Enero</th><td>Despegue</td><td>🚀 Cohete y 🏆 Trofeo</td></tr>
+<tr><th>Febrero</th><td>Océano</td><td>🐬 Delfín y 🦑 Calamar</td></tr>
+<tr><th>Marzo</th><td>Jardín</td><td>🐌 Caracol y 🦎 Lagarto</td></tr>
+<tr><th>Abril</th><td>Circo</td><td>🤡 Payaso y 🦭 Foca</td></tr>
+<tr><th>Mayo</th><td>Piratas</td><td>☠️ Calavera y 🦀 Cangrejo</td></tr>
+<tr><th>Junio</th><td>Dulces</td><td>🍭 Piruleta y 🧁 Pastel</td></tr>
+<tr><th>Julio</th><td>Safari</td><td>🦒 Jirafa y 🦓 Cebra</td></tr>
+<tr><th>Agosto</th><td>Música</td><td>🎸 Guitarra y 🎧 Auriculares</td></tr>
+<tr><th>Septiembre</th><td>Dinosaurios</td><td>🦕 Dinosaurio y 🦣 Mamut</td></tr>
+<tr><th>Octubre</th><td>Monstruos</td><td>👹 Ogro y 🧟 Zombi</td></tr>
+<tr><th>Noviembre</th><td>Mitos</td><td>🧝 Elfo y 🔱 Tridente</td></tr>
+<tr><th>Diciembre</th><td>Invierno</td><td>🦌 Reno y 🎄 Pino</td></tr>
+</tbody></table></div>
+<ul>
+<li>Los artículos de la colección <strong>solo salen en el pase durante su mes</strong>. Fuera de su mes se venden en la Tienda por diamantes: 300 cada avatar, 350 el fondo y 400 el marco.</li>
+<li>Si un premio del pase es un artículo o un tema que <strong>ya tenías</strong>, el pase te da <strong>25 diamantes</strong> en su lugar.</li>
+<li>El <strong>marco legendario</strong> del nivel 50 es animado, cambia cada mes y no se vende: solo se consigue llegando al último nivel de la vía premium de ese mes.</li>
+</ul>
+
+<h3 id="elite">Pase élite</h3>
+<p>El <strong>pase élite</strong> incluye el pase premium de la temporada, <strong>adelanta 15 niveles al instante</strong> y entrega el <strong>fondo animado legendario del mes</strong>, que no se consigue de otra forma. Se compra en la app de Android (US$ 9,99, precio de ejemplo), una vez por temporada.</p>
+
+<h3 id="detalles-pase">Cómo se cobra</h3>
 <ul>
 <li>Los premios <strong>se cobran a mano</strong> en la pantalla del Pase, con el botón «Cobrar» de cada nivel alcanzado.</li>
 <li>Al cambiar el mes empieza una temporada nueva desde cero: <strong>cobra tus premios antes de que termine</strong>.</li>
-<li>El <strong>pase premium</strong> se compra en la app de Android y vale para la temporada en curso. Si lo compras con la temporada avanzada, puedes cobrar de una vez la vía premium de todos los niveles que ya alcanzaste.</li>
+<li>El <strong>pase premium</strong> y el pase élite se compran en la app de Android y valen para la temporada en curso. Si lo compras con la temporada avanzada, puedes cobrar de una vez la vía premium de todos los niveles que ya alcanzaste.</li>
 <li>En la <strong>edición de pago</strong> de Steam e itch.io el pase premium de cada temporada viene incluido.</li>
 <li>En la <strong>demo web</strong> solo está la vía gratuita.</li>
 </ul>
-<div class="nota"><p>La vía gratuita, sin pagar nada, da 30 diamantes por temporada.</p></div>
+<div class="nota"><p>La vía gratuita, sin pagar nada, da 50 diamantes por temporada.</p></div>
 </div>
-<figure class="captura"><img src="img/pase.png" alt="Pantalla del Pase de temporada: el nivel actual y la lista de los 30 niveles con el premio de la vía gratuita y el de la vía premium" width="780" height="1688" loading="lazy"><figcaption>El Pase: vía gratuita y vía premium.</figcaption></figure>
+<figure class="captura"><img src="img/pase.png" alt="Pantalla del Pase de temporada: el nivel actual y la lista de los 50 niveles con el premio de la vía gratuita y el de la vía premium" width="780" height="1688" loading="lazy"><figcaption>El Pase: vía gratuita y vía premium.</figcaption></figure>
 </div>
 <nav class="sigue" aria-label="Página anterior y siguiente">
 <a class="btn" href="modos.html">← Modos</a>

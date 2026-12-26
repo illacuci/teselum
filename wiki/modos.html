@@ -32,8 +32,8 @@
 <tr><th>Objetivo</th><td>Tu mejor puntuación</td><td>Cumplir la meta del nivel</td><td>Máximos puntos en 40 jugadas (25 con Relámpago)</td></tr>
 <tr><th>Tablero inicial</th><td>Vacío</td><td>Con un dibujo de piedras o teselas; en algunas islas, con forma</td><td>Con un dibujo, 3 teselas doradas y lo que añadan los modificadores</td></tr>
 <tr><th>Jugadas</th><td>Sin límite</td><td>Limitadas (22 a 87 según el nivel)</td><td>40 o 25</td></tr>
-<tr><th>Teselas doradas</th><td>1 moneda cada una</td><td>Cuentan para el objetivo; no dan monedas</td><td>1 moneda cada una en el primer intento del día</td></tr>
-<tr><th>Segunda oportunidad</th><td>Sí, hasta 2</td><td>Sí, hasta 2</td><td>No</td></tr>
+<tr><th>Teselas doradas</th><td>Suman para la Fiebre dorada y para el saldo del Mercado dorado; no dan monedas</td><td>Lo mismo, y además cuentan para el objetivo del nivel</td><td>Lo mismo; para el saldo, solo en el primer intento del día</td></tr>
+<tr><th>Segunda oportunidad</th><td>Sí, hasta 3</td><td>Sí, hasta 3</td><td>No</td></tr>
 <tr><th>Se guarda a medias</th><td>Sí</td><td>No</td><td>No</td></tr>
 <tr><th>Tabla de posiciones</th><td>No</td><td>Ranking de cada nivel, por jugadas usadas, y ranking de Aventura</td><td>Tabla de 50 jugadores, con premios</td></tr>
 </tbody></table></div>
@@ -42,11 +42,12 @@
 <div class="texto">
 <p>Partida sin fin en un tablero vacío. Juegas hasta que no entra ninguna pieza.</p>
 <ul>
-<li><strong>Dificultad progresiva:</strong> al empezar salen sobre todo piezas pequeñas y, a menudo, alguna que completa una línea. A medida que sumas puntos aparecen más piezas grandes y diagonales. La dificultad deja de subir alrededor de los 5.500 puntos.</li>
-<li><strong>Bombas:</strong> al pasar los 900 puntos, cada tanto una tesela del tablero se convierte en <a href="como-jugar.html#bombas">bomba</a> con 11 jugadas de mecha. Nunca hay más de una a la vez.</li>
+<li><strong>Dificultad progresiva:</strong> al empezar salen sobre todo piezas pequeñas y, a menudo, alguna que completa una línea. A medida que sumas puntos aparecen más piezas grandes y diagonales. La dificultad sigue subiendo con los puntos hasta llegar al máximo, alrededor de los 9.200 puntos.</li>
+<li><strong>Bombas:</strong> al pasar los 900 puntos, cada tanto una tesela del tablero se convierte en <a href="como-jugar.html#bombas">bomba</a> con 11 jugadas de mecha, y aparecen cada vez más seguido: desde 900 puntos, una cada 12 piezas colocadas; desde 6.000, cada 9; desde 12.000, cada 7, y puede haber dos a la vez; desde 20.000, cada 5. Así ninguna partida es eterna.</li>
 <li><strong>Guardado automático:</strong> la partida se guarda después de cada jugada. Si sales, en el inicio aparece «Continuar» con tus puntos.</li>
 <li><strong>Récord:</strong> tu mejor puntuación se registra cuando la partida termina.</li>
-<li><strong>Monedas:</strong> 1 por cada tesela dorada que recoges y, al terminar, 1 más por cada 300 puntos.</li>
+<li><strong>Monedas:</strong> al terminar, 1 por cada 300 puntos.</li>
+<li><strong>Teselas doradas:</strong> no dan monedas. Cada una suma para la <a href="competir.html#evento">Fiebre dorada</a> y queda como saldo para el <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a>.</li>
 </ul>
 <div class="nota"><p><strong>«Reiniciar» no pierde lo jugado:</strong> si reinicias desde la pausa, la partida en curso se cierra, cuenta para el récord y reparte las monedas por puntos.</p></div>
 </div>
@@ -192,17 +193,17 @@
 </tbody></table></div>
 <p>Se conserva siempre tu mejor resultado en cada nivel. En total hay 900 estrellas. Si superas el nivel gracias a las 5 jugadas extra de una segunda oportunidad, obtienes 1 estrella.</p>
 
-<h3>Monedas por nivel</h3>
-<p>Cada nivel superado da <strong>10 monedas + 5 por estrella</strong>, y <strong>20 más la primera vez</strong> que lo superas:</p>
+<h3 id="monedas-nivel">Monedas por nivel</h3>
+<p>La <strong>primera vez</strong> que superas un nivel recibes <strong>30 monedas + 5 por estrella</strong>. Repetir un nivel ya superado <strong>solo paga si mejoras las estrellas</strong>: 5 monedas por cada estrella que ganas.</p>
 <div class="tabla"><table>
-<thead><tr><th>Resultado</th><th class="n">Primera vez</th><th class="n">Al repetir</th></tr></thead>
+<thead><tr><th>Resultado</th><th class="n">Primera vez</th><th>Al repetir un nivel ya superado</th></tr></thead>
 <tbody>
-<tr><th>★☆☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 35</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 15</span></td></tr>
-<tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 20</span></td></tr>
-<tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 25</span></td></tr>
+<tr><th>★☆☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 35</span></td><td>Nada</td></tr>
+<tr><th>★★☆</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 40</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> si tenías una estrella</td></tr>
+<tr><th>★★★</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 45</span></td><td><span class="num"><span class="moneda" aria-hidden="true"></span> 10</span> si tenías una estrella; <span class="num"><span class="moneda" aria-hidden="true"></span> 5</span> si tenías dos</td></tr>
 </tbody></table></div>
-<p>En los <a href="#dificiles">niveles difíciles</a> todo ese premio vale el <strong>doble</strong> y en los jefes de isla, el <strong>triple</strong>: un jefe superado con tres estrellas da <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> la primera vez y <span class="num"><span class="moneda" aria-hidden="true"></span> 75</span> al repetirlo.</p>
-<p>En Aventura las teselas doradas no dan monedas, pero sí cuentan para los <a href="logros.html">logros</a> de teselas doradas. Cada nivel superado da además 10 copas de liga + 5 por estrella y 20 XP del pase + 10 por estrella.</p>
+<p>En los <a href="#dificiles">niveles difíciles</a> todo ese premio vale el <strong>doble</strong> y en los jefes de isla, el <strong>triple</strong>: un jefe superado con tres estrellas da <span class="num"><span class="moneda" aria-hidden="true"></span> 135</span> la primera vez, y mejorarlo más tarde de una a tres estrellas da <span class="num"><span class="moneda" aria-hidden="true"></span> 30</span>.</p>
+<p>Las teselas doradas no dan monedas en ningún modo: suman para la <a href="competir.html#evento">Fiebre dorada</a>, para el saldo del <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a> y para los <a href="logros.html">logros</a> de teselas doradas. Cada nivel superado, también al repetirlo, da además <a href="competir.html#copas">copas de liga</a> (10 + 5 por estrella, y más cuanto más avanzada es la isla y en los niveles difíciles y los jefes) y 20 XP del pase + 10 por estrella.</p>
 
 <h3>Si no llegas</h3>
 <p>Si te quedas sin jugadas («¡Sin jugadas!») o sin espacio, puedes usar una <a href="ayudas-y-monedas.html#segunda">segunda oportunidad</a>: 5 jugadas más en el primer caso, o un tablero despejado en el segundo. Si no, el nivel queda como no superado y puedes reintentarlo.</p>
@@ -229,7 +230,7 @@
 
 <h3 id="premios">Tabla y premios</h3>
 <p>Tu mejor puntuación del día entra en una <strong>tabla de 50 jugadores</strong>. Cuando termina el día cobras según tu puesto: en la liga Bronce, de 30 monedas (puestos 26.º a 50.º) a <strong>300 monedas y 15 diamantes</strong> para el 1.º. La tabla completa de premios, y cómo suben con la liga, está en <a href="competir.html#premios-torneo">Competir</a>.</p>
-<p>Durante la partida, cada tesela dorada que recoges vale 1 moneda en el primer intento del día; en las repeticiones ya no suman. Cada partida terminada da además copas de liga (1 cada 50 puntos, máximo 80) y experiencia del pase.</p>
+<p>Durante la partida, cada tesela dorada que recoges suma para la <a href="competir.html#evento">Fiebre dorada</a> y, en el primer intento del día, también para tu saldo del <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a>; en las repeticiones ya no suman al saldo. Cada partida terminada da además copas de liga (1 cada 50 puntos, máximo 80) y experiencia del pase.</p>
 
 <h3 id="racha">La racha</h3>
 <p>La racha cuenta los <strong>días seguidos</strong> en los que has terminado al menos una partida del torneo, con cualquier puntuación. Si hoy todavía no has jugado, la racha de ayer se mantiene hasta que acabe el día. Un día sin jugar la devuelve a cero. La racha desbloquea <a href="logros.html">logros</a> a los 3, 7, 14 y 30 días seguidos; el de 30 días da un fondo de avatar exclusivo.</p>

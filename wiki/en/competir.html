@@ -38,14 +38,14 @@
 <tr><th>What it is</th><td>A single game with the day's special rules (two modifiers), the same for everyone.</td><td>Not a game: it is the sum of the <strong>trophies</strong> you earn from everything you play.</td></tr>
 <tr><th>How long it lasts</th><td>One day. It closes at midnight.</td><td>One week, Monday to Sunday.</td></tr>
 <tr><th>Who you face</th><td>A table of 50 players.</td><td>A group of 20 players in your own league.</td></tr>
-<tr><th>What counts</th><td>Your <strong>best score</strong> in that game.</td><td>The week's trophies: Adventure levels (15 to 25 each), Classic games (up to 60), tournament games (up to 80), your final tournament place (up to 100) and claimed missions (10 each).</td></tr>
+<tr><th>What counts</th><td>Your <strong>best score</strong> in that game.</td><td>The week's trophies: Adventure levels (15 to 145 each), Classic games (up to 300), tournament games (up to 80), your final tournament place (up to 100), Arena matches (3 to 15) and claimed missions (10 each).</td></tr>
 <tr><th>Attempts</th><td>3 per day; each extra attempt costs 3 diamonds.</td><td>No limit: the more you play, the more trophies you earn.</td></tr>
 <tr><th>When it closes</th><td>Prizes are handed out by place and a new tournament starts the next day.</td><td>The top 5 <strong>move up a league</strong> and the bottom 5 <strong>move down</strong>: Bronze → Silver → Gold → Platinum → Diamond → Master. Trophies go back to zero.</td></tr>
-<tr><th>Prizes by place</th><td>30 to 300 coins and, in the top 25, 2 to 15 diamonds plus league trophies. See <a href="#premios-torneo">the table</a>.</td><td>30 to 400 coins and, in the top 10, 1 to 10 diamonds. See <a href="#premios-liga">the table</a>.</td></tr>
+<tr><th>Prizes by place</th><td>30 to 300 coins and, in the top 25, 2 to 15 diamonds plus league trophies. See <a href="#premios-torneo">the table</a>.</td><td>In Bronze, 30 to 400 coins and, in the top 10, 1 to 10 diamonds; in Master, up to 900 coins and 25 diamonds. See <a href="#premios-liga">the table</a>.</td></tr>
 <tr><th>What it rewards</th><td>One great game.</td><td>Consistency.</td></tr>
 </tbody></table></div>
 <div class="texto">
-<p>The two are connected: every tournament game and your final place in it add trophies toward the league, and in higher leagues the coin prizes of both the tournament and the league are bigger.</p>
+<p>The two are connected: every tournament game and your final place in it add trophies toward the league, and in higher leagues the tournament's coin prizes and the league's coin and diamond prizes are bigger.</p>
 </div>
 
 <h2 id="torneo">Daily tournament</h2>
@@ -120,7 +120,7 @@
 
 <h2 id="ranking-logros">Achievement ranking</h2>
 <div class="texto">
-<p>Each <a href="logros.html">achievement</a> is worth as many <strong>achievement points</strong> as its coin reward: 30 to 800 depending on its tier within its family, and 16,250 across all 105. The <strong>Achievements</strong> screen shows your points and your place among <strong>20 players</strong> at the top, with the table below. You climb by unlocking achievements; this ranking pays no prizes either.</p>
+<p>Each <a href="logros.html">achievement</a> is worth as many <strong>achievement points</strong> as its coin reward: 20 to 500 depending on its tier within its family, and 16,280 across all 121. The <strong>Achievements</strong> screen shows your points and your place among <strong>20 players</strong> at the top, with the table below. You climb by unlocking achievements; this ranking pays no prizes either.</p>
 </div>
 
 <h2 id="liga">Weekly league</h2>
@@ -132,27 +132,47 @@
 <div class="tabla"><table>
 <thead><tr><th>What you play</th><th>Trophies</th></tr></thead>
 <tbody>
-<tr><th>Adventure level completed</th><td>10 + 5 per star (15 to 25)</td></tr>
-<tr><th>Classic game</th><td>1 per 100 points, up to 60</td></tr>
+<tr><th>Adventure level completed</th><td>(10 + 5 per star) × the island multiplier; ×1.5 on hard levels and ×2 on bosses (15 to 145)</td></tr>
+<tr><th>Classic game</th><td>1 per 100 points, and every point is worth more at high scores; up to 300</td></tr>
 <tr><th>Tournament game</th><td>1 per 50 points, up to 80</td></tr>
 <tr><th>Final place in the Daily tournament</th><td>Up to 100 more (see the tournament prize table)</td></tr>
+<tr><th><a href="#duelo">Arena</a> match</th><td>15 for a win, 8 for a draw and 3 for a loss</td></tr>
 <tr><th>Daily mission claimed</th><td>10</td></tr>
 </tbody></table></div>
+<p><strong>Adventure: the further you are, the more trophies.</strong> Each island you have already passed adds 10%: levels on island 1 are worth ×1.0; on island 2, ×1.1; on island 10, ×1.9; and on island 20, ×2.9. On top of that, <a href="modos.html#dificiles">hard levels</a> are worth ×1.5 and island bosses ×2. The result is rounded.</p>
+<div class="tabla"><table>
+<thead><tr><th>Level completed with ★★★</th><th class="n">Island 1</th><th class="n">Island 10</th><th class="n">Island 20</th></tr></thead>
+<tbody>
+<tr><th>Regular level</th><td class="n">25</td><td class="n">48</td><td class="n">73</td></tr>
+<tr><th>Hard level</th><td class="n">38</td><td class="n">71</td><td class="n">109</td></tr>
+<tr><th>Island boss</th><td class="n">50</td><td class="n">95</td><td class="n">145</td></tr>
+</tbody></table></div>
+<p><strong>Classic: every point is worth more at high scores.</strong> The trophies for a game are points ÷ 100 × (1 + points ÷ 20,000), rounded down, with a maximum of 300 per game. For example: 3,000 points give 34 trophies; 7,000 give 94; and 15,000 give 262. The maximum is reached at about 16,500 points.</p>
 
 <h3 id="ligas">The six leagues</h3>
 <p><strong>Bronze → Silver → Gold → Platinum → Diamond → Master.</strong> You start in Bronze. When the week ends, the <strong>top 5 are promoted</strong> and the <strong>bottom 5 are relegated</strong>; from 6th to 15th you stay where you are. You cannot be relegated from Bronze or promoted from Master. Trophies go back to zero every Monday.</p>
 
 <h3 id="premios-liga">Weekly prizes</h3>
+<p>Prizes <strong>grow with the league</strong>. <strong>Coins go up 25% for each league</strong> above Bronze (2.25 times in Master) and <strong>diamonds go up 30% for each league</strong>, rounded (two and a half times in Master).</p>
 <div class="tabla"><table>
-<thead><tr><th>Place</th><th class="n">Coins</th><th class="n">Diamonds</th></tr></thead>
+<thead><tr><th>Coins</th><th class="n">Bronze</th><th class="n">Silver</th><th class="n">Gold</th><th class="n">Platinum</th><th class="n">Diamond</th><th class="n">Master</th></tr></thead>
 <tbody>
-<tr><th>1st</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 400</span></td><td class="n">10</td></tr>
-<tr><th>2nd–3rd</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 250</span></td><td class="n">6</td></tr>
-<tr><th>4th–5th</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 150</span></td><td class="n">4</td></tr>
-<tr><th>6th–10th</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 80</span></td><td class="n">1</td></tr>
-<tr><th>11th–20th</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 30</span></td><td class="n">—</td></tr>
+<tr><th>1st</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 400</span></td><td class="n">500</td><td class="n">600</td><td class="n">700</td><td class="n">800</td><td class="n">900</td></tr>
+<tr><th>2nd–3rd</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 250</span></td><td class="n">313</td><td class="n">375</td><td class="n">438</td><td class="n">500</td><td class="n">563</td></tr>
+<tr><th>4th–5th</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 150</span></td><td class="n">188</td><td class="n">225</td><td class="n">263</td><td class="n">300</td><td class="n">338</td></tr>
+<tr><th>6th–10th</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 80</span></td><td class="n">100</td><td class="n">120</td><td class="n">140</td><td class="n">160</td><td class="n">180</td></tr>
+<tr><th>11th–20th</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 30</span></td><td class="n">38</td><td class="n">45</td><td class="n">53</td><td class="n">60</td><td class="n">68</td></tr>
 </tbody></table></div>
-<p>This is the Bronze table. <strong>Coins go up 25% for each league</strong> (2.25 times in Master); diamonds do not change. The prize is handed out when you open the game after the week closes, and only if you earned at least one trophy that week.</p>
+<div class="tabla"><table>
+<thead><tr><th>Diamonds</th><th class="n">Bronze</th><th class="n">Silver</th><th class="n">Gold</th><th class="n">Platinum</th><th class="n">Diamond</th><th class="n">Master</th></tr></thead>
+<tbody>
+<tr><th>1st</th><td class="n">10</td><td class="n">13</td><td class="n">16</td><td class="n">19</td><td class="n">22</td><td class="n">25</td></tr>
+<tr><th>2nd–3rd</th><td class="n">6</td><td class="n">8</td><td class="n">10</td><td class="n">11</td><td class="n">13</td><td class="n">15</td></tr>
+<tr><th>4th–5th</th><td class="n">4</td><td class="n">5</td><td class="n">6</td><td class="n">8</td><td class="n">9</td><td class="n">10</td></tr>
+<tr><th>6th–10th</th><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><th>11th–20th</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+</tbody></table></div>
+<p>The prize is handed out when you open the game after the week closes, and only if you earned at least one trophy that week. On the League screen <strong>every league has its own shield</strong>: tap the shield of any league to see its prizes.</p>
 </div>
 <figure class="captura"><img src="img/liga.png" alt="League screen: the current league, this week's trophies, the ladder of six leagues, the group table with promotion and relegation zones, and the prizes" width="780" height="1688" loading="lazy"><figcaption>The League: your group of the week.</figcaption></figure>
 </div>
@@ -173,7 +193,7 @@
 </ul>
 
 <h2 id="evento">Gold rush (weekly event)</h2>
-<p>Every week, Monday to Sunday, all the <a href="como-jugar.html">golden tiles</a> you collect count toward the event, in any mode. There are 7 steps and each gives a prize, claimed in order from the “Gold rush” card on the menu:</p>
+<p>Every week, Monday to Sunday, all the <a href="ayudas-y-monedas.html#doradas">golden tiles</a> you collect count toward the event, in any mode (those from the tutorial do not count). There are 11 steps and each gives a prize, claimed in order from the “Gold rush” card on the menu:</p>
 <div class="tabla"><table>
 <thead><tr><th>Step</th><th class="n">Golden tiles</th><th>Prize</th></tr></thead>
 <tbody>
@@ -184,8 +204,13 @@
 <tr><th>5</th><td class="n">100</td><td>400 coins</td></tr>
 <tr><th>6</th><td class="n">140</td><td>2 Hammers, 2 Rotates and 2 Swaps</td></tr>
 <tr><th>7</th><td class="n">200</td><td>5 diamonds</td></tr>
+<tr><th>8</th><td class="n">300</td><td>300 coins</td></tr>
+<tr><th>9</th><td class="n">450</td><td>3 Hammers, 3 Rotates and 3 Swaps</td></tr>
+<tr><th>10</th><td class="n">650</td><td>5 diamonds</td></tr>
+<tr><th>11</th><td class="n">900</td><td>8 diamonds</td></tr>
 </tbody></table></div>
 <p>The event restarts on Monday. If you reached steps without claiming them, their prizes are delivered automatically when the week closes.</p>
+<p>Golden tiles no longer pay coins: besides counting toward the event, each one is added to your <strong>balance</strong> to spend in the <a href="ayudas-y-monedas.html#mercado">Golden market</a>, which you can also reach with the “Golden market” button on this screen. Claiming event steps does not use up that balance.</p>
 
 <h2 id="carrera">Island race</h2>
 <p>A short competition against 4 rivals: whoever beats <strong>5 new Adventure levels</strong> first wins.</p>
@@ -193,7 +218,7 @@
 <li>Levels you win for the first time count. If you have completed Adventure, Star Crown or <a href="modos.html#semanal">Island of the week</a> levels you win again count too.</li>
 <li>The race lasts up to 3 hours. If time runs out, your current place stands: whoever has more levels is ahead and, on a tie, whoever reached that number first.</li>
 <li>You can start 2 races a day.</li>
-<li>Prizes: 1st, 250 coins and 2 diamonds; 2nd, 120 coins; 3rd, 60 coins.</li>
+<li>Prizes: 1st, 150 coins and 1 diamond; 2nd, 80 coins; 3rd, 40 coins.</li>
 </ul>
 <p>In this version the race rivals are generated by the game, as in the rankings.</p>
 
@@ -201,11 +226,11 @@
 <p>Adventure stars also rebuild the islands. <strong>Every island has its own building</strong>, raised in 5 stages. You can only build on islands you have reached.</p>
 <table>
 <tr><th>Stage</th><th>Cost</th><th>Prize when built</th></tr>
-<tr><td>1. Foundations</td><td>★ 3</td><td>60 coins</td></tr>
-<tr><td>2. Walls</td><td>★ 5</td><td>120 coins</td></tr>
+<tr><td>1. Foundations</td><td>★ 3</td><td>30 coins</td></tr>
+<tr><td>2. Walls</td><td>★ 5</td><td>60 coins</td></tr>
 <tr><td>3. Roof</td><td>★ 7</td><td>1 booster of each kind</td></tr>
-<tr><td>4. Finishing touches</td><td>★ 9</td><td>250 coins</td></tr>
-<tr><td>5. Grand opening</td><td>★ 12</td><td>3 diamonds</td></tr>
+<tr><td>4. Finishing touches</td><td>★ 9</td><td>120 coins</td></tr>
+<tr><td>5. Grand opening</td><td>★ 12</td><td>2 diamonds</td></tr>
 </table>
 <ul>
 <li>Finishing one building costs ★ 36; all twenty, ★ 720 of the 900 in the game.</li>
@@ -219,7 +244,7 @@
 <tr><td>1 · Mosaic Meadow</td><td>Meadow windmill</td><td>Daily missions</td></tr>
 <tr><td>2 · Crystal Glacier</td><td>Ice observatory</td><td>Daily tournament and League</td></tr>
 <tr><td>3 · Broken Canyon</td><td>Gold mine</td><td>Gold rush</td></tr>
-<tr><td>4 · Ember Volcano</td><td>Lava colosseum</td><td>1-minute duel</td></tr>
+<tr><td>4 · Ember Volcano</td><td>Lava colosseum</td><td>Arena</td></tr>
 <tr><td>5 · Whisper Jungle</td><td>Jungle harbor</td><td>Island race</td></tr>
 <tr><td>6 · Neon City</td><td>City bank</td><td>Unlocks nothing: each stage gives +5% Adventure coins (up to +25%)</td></tr>
 </table>
@@ -231,24 +256,26 @@
 <tr><td>8 · Padlock Keep</td><td>Guardian statue</td><td>+3% coins in Daily missions</td></tr>
 <tr><td>9 · Cogwheel Works</td><td>Clock workshop</td><td>+3% coins in Daily tournament and League</td></tr>
 <tr><td>10 · Caramel Valley</td><td>Valley fountain</td><td>+3% coins in Gold rush</td></tr>
-<tr><td>11 · Coral Reef</td><td>Reef bridge</td><td>+3% coins in 1-minute duel</td></tr>
+<tr><td>11 · Coral Reef</td><td>Reef bridge</td><td>+3% coins in the Arena</td></tr>
 <tr><td>12 · Sakura Garden</td><td>Tea houses</td><td>+3% coins in Island race</td></tr>
 <tr><td>13 · Mirage Dunes</td><td>Oasis pyramid</td><td>+3% coins in Adventure</td></tr>
 <tr><td>14 · Amethyst Cave</td><td>Crystal forge</td><td>+3% coins in Classic mode</td></tr>
 <tr><td>15 · Cloud Kingdom</td><td>Cloud castle</td><td>+3% coins in Daily missions</td></tr>
 <tr><td>16 · Amber Woods</td><td>Sawmill</td><td>+3% coins in Daily tournament and League</td></tr>
 <tr><td>17 · Moon Base</td><td>Moon rocket</td><td>+3% coins in Gold rush</td></tr>
-<tr><td>18 · Ink Isle</td><td>Great library</td><td>+3% coins in 1-minute duel</td></tr>
+<tr><td>18 · Ink Isle</td><td>Great library</td><td>+3% coins in the Arena</td></tr>
 <tr><td>19 · Golden Temple</td><td>Sun temple</td><td>+3% coins in Island race</td></tr>
 <tr><td>20 · Star Crown</td><td>Star gate</td><td>+3% coins in Adventure</td></tr>
 </table>
 
-<h2 id="duelo">1-minute duel</h2>
-<p>Unlocked by starting the <strong>Lava colosseum</strong> (island 4). You and a rival play at the same time for 60 seconds with the same pieces; at the top you see their mini board and live score. Whoever has more points when the minute ends wins.</p>
+<h2 id="duelo">Arena</h2>
+<p>Unlocked by starting the <strong>Lava colosseum</strong> (island 4). Each Arena game is a 1-minute <strong>match</strong>: you and a rival play at the same time for 60 seconds with the same pieces; at the top you see their mini board and live score. Whoever has more points when the minute ends wins.</p>
 <ul>
-<li>Boosters are not allowed: only speed and good placement count.</li>
+<li>Boosters are not allowed and there is no pause: only speed and good placement count.</li>
 <li>If you run out of moves early, your score stays as it is and the rival plays on until the end.</li>
-<li>Prizes: a win gives 40 coins, 15 league cups and 25 pass XP; a draw 20, 8 and 15; a loss 10, 3 and 10.</li>
+<li>Prizes: a win gives 40 coins, 15 league trophies and 25 pass XP; a draw 20, 8 and 15; a loss 10, 3 and 10.</li>
+<li>Your <strong>first 5 matches of the day</strong> pay the full coin prize. From the sixth on, each match gives 5 coins, win or lose. Trophies and experience do not change.</li>
+<li>The Arena screen keeps the <strong>history of your last 10 matches</strong>: the rival, both scores and the result.</li>
 <li>The rival is from your league: the higher it is, the faster and more accurately they play.</li>
 <li>For now rivals are simulated; once the online server is live you will play against other people.</li>
 </ul>
@@ -258,7 +285,7 @@
 <ul>
 <li>Prizes from the <strong>daily tournament</strong>, the <strong>weekly league</strong> and <strong>Gold rush</strong> arrive there when they close, and the <a href="modos.html#semanal">Island of the week</a> prize when you complete it. Claim them from the letter, one by one or with “Claim all”.</li>
 <li>Notices and what’s new in each version arrive too, sometimes with a gift.</li>
-<li>The last 30 letters are kept. Letters with an unclaimed prize are never deleted.</li>
+<li>The last 30 letters are kept. You can <strong>delete letters you have read</strong>, one by one or all at once with “Delete read letters”; letters with an unclaimed prize are never deleted.</li>
 </ul>
 
 <h2 id="perfil">Profile and avatar</h2>
@@ -268,18 +295,26 @@
 <ul>
 <li><strong>Name:</strong> 2 to 12 characters. The game suggests a provisional one (“Jugador” and a number). It is stored only on your device.</li>
 <li><strong>Avatar:</strong> made of a face, a background and a frame.</li>
-<li>The Profile shows <strong>only what you already own</strong>: tap a face, a background or a frame to put it on. Everything else is bought in the <a href="ayudas-y-monedas.html#tienda">Shop</a>, under the Avatars, Backgrounds and Frames tabs; the “See everything in the shop” button takes you there. Exclusive items are not for sale: you earn them with <a href="logros.html#exclusivos">achievements</a>.</li>
+<li>The Profile shows <strong>only what you already own</strong>: tap a face, a background or a frame to put it on. Everything else is bought in the <a href="ayudas-y-monedas.html#tienda">Shop</a>, under the Avatars, Backgrounds and Frames tabs; the “See everything in the shop” button takes you there. Some items cannot be bought with coins or diamonds: those from <a href="logros.html#exclusivos">achievements</a>, those from the <a href="ayudas-y-monedas.html#mercado">Golden market</a> (paid for with golden tiles) and those from the <a href="#pase">pass</a>.</li>
 </ul>
 <div class="tabla"><table>
-<thead><tr><th>Part</th><th class="n">Total</th><th>Free</th><th>With coins</th><th>With diamonds</th><th>From the premium pass</th><th>Achievements only</th></tr></thead>
+<thead><tr><th>Part</th><th class="n">Total</th><th>Free</th><th>With coins</th><th>With diamonds</th><th>Golden market</th><th>From the pass</th><th>Achievements only</th></tr></thead>
 <tbody>
-<tr><th>Faces</th><td class="n">30</td><td>6</td><td>6 (400, 600 or 800)</td><td>6 (30 to 90)</td><td>2: Rocket (level 5) and Trophy (level 25)</td><td>10</td></tr>
-<tr><th>Backgrounds</th><td class="n">22</td><td>4</td><td>7 (300 to 1,200)</td><td>8 (30 to 60)</td><td>—</td><td>3: Prism, Lava and Midnight</td></tr>
-<tr><th>Frames</th><td class="n">8</td><td>1 (plain)</td><td>—</td><td>3: Gold 50, Neon 70 and Fire 90</td><td>1: Crystal (level 15)</td><td>3: Laurel, Rainbow and Legend</td></tr>
+<tr><th>Faces</th><td class="n">66</td><td>6</td><td>6 (400, 600 or 800)</td><td>14: 6 common (30 to 90) and 8 rare (120 to 300)</td><td>6 (600 to 800 golden tiles)</td><td>24: two for each monthly collection</td><td>10</td></tr>
+<tr><th>Backgrounds</th><td class="n">55</td><td>4</td><td>7 (300 to 1,200)</td><td>14: 8 common (30 to 60), 4 rare (120 to 200) and 2 animated legendaries (3,000 and 4,000)</td><td>3 (600, 700 and 800 golden tiles)</td><td>24: one for each monthly collection and each month's animated elite-pass background</td><td>3: Prism, Lava and Midnight</td></tr>
+<tr><th>Frames</th><td class="n">41</td><td>1 (plain)</td><td>—</td><td>10: Gold 50, Neon 70 and Fire 90; 4 rare (150 to 300) and 3 animated legendaries (3,000, 3,500 and 5,000)</td><td>3 (700, 800 and 900 golden tiles)</td><td>24: one for each monthly collection and each month's legendary level-50 frame</td><td>3: Laurel, Rainbow and Legend</td></tr>
 </tbody></table></div>
+<ul>
+<li><strong>Rarities:</strong> common items have no special border; <strong>rare</strong> items have a light-blue border and <strong>legendary</strong> items a golden border and an animation. See <a href="ayudas-y-monedas.html#rarezas">Rarities</a>.</li>
+<li><strong>Rare faces:</strong> 🦖 120, 🧛 150, 🧜 150, 🧞 180, 🧚 200, 🦸 220, 🧑‍🚀 250 and 🐉 300 diamonds.</li>
+<li><strong>Rare frames:</strong> Ice 150, Jade 180, Royal 250 and Plasma 300 diamonds. <strong>Animated legendary frames:</strong> Living rainbow 3,000, Living flame 3,500 and Cosmos 5,000 diamonds.</li>
+<li><strong>Pass collections:</strong> the two avatars, the background and the frame of each <a href="#colecciones">monthly collection</a> are only in the premium pass during their month. Outside their month they are sold for diamonds: 300 for each avatar, 350 for the background and 400 for the frame.</li>
+<li>The legendary frame of pass level 50 and the animated elite-pass background are <strong>never sold</strong>: you can only get them in their month.</li>
+<li><a href="ayudas-y-monedas.html#efectos">Line effects</a> are not part of the avatar: they change what bursts out when you clear a line on your board.</li>
+</ul>
 
 <h3 id="fondos">Backgrounds</h3>
-<p>There are 12 color backgrounds (3 of them exclusive to achievements) and 10 <strong>illustrated landscapes</strong>, including those of the first six islands.</p>
+<p>The basic backgrounds are 12 color ones (3 of them exclusive to achievements) and 10 <strong>illustrated landscapes</strong>, including those of the first six islands. On top of those come the rare gradients, the animated legendaries, the Golden market ones and the pass ones.</p>
 <div class="tabla"><table>
 <thead><tr><th>Backgrounds</th><th>Kind</th><th class="n">Price</th></tr></thead>
 <tbody>
@@ -297,6 +332,14 @@
 <tr><th>Volcano</th><td>Landscape</td><td class="n">45 diamonds</td></tr>
 <tr><th>City</th><td>Landscape</td><td class="n">45 diamonds</td></tr>
 <tr><th>Space</th><td>Landscape</td><td class="n">60 diamonds</td></tr>
+<tr><th>Ocean</th><td>Rare gradient</td><td class="n">120 diamonds</td></tr>
+<tr><th>Nebula and Emerald</th><td>Rare gradient</td><td class="n">150 diamonds each</td></tr>
+<tr><th>Ruby</th><td>Rare gradient</td><td class="n">200 diamonds</td></tr>
+<tr><th>Living aurora</th><td>Animated legendary</td><td class="n">3,000 diamonds</td></tr>
+<tr><th>Supernova</th><td>Animated legendary</td><td class="n">4,000 diamonds</td></tr>
+<tr><th>Wheat, Honey and Sunset</th><td>Gradient</td><td class="n">600, 700 and 800 golden tiles, in the <a href="ayudas-y-monedas.html#mercado">Golden market</a></td></tr>
+<tr><th>The background of each monthly collection (12)</th><td>Rare gradient</td><td class="n">Premium pass of its month (level 20); afterwards, 350 diamonds</td></tr>
+<tr><th>Each month's animated background (12)</th><td>Animated legendary</td><td class="n">Only with that month's elite pass</td></tr>
 <tr><th>Prism, Lava and Midnight</th><td>Color</td><td class="n"><a href="logros.html#exclusivos">Achievements</a> only</td></tr>
 </tbody></table></div>
 <p>Before every purchase the game asks you to <a href="ayudas-y-monedas.html#confirmacion">confirm</a>. What you buy is yours and is applied right away. Avatar items are cosmetic only: they change nothing in the game.</p>
@@ -307,7 +350,7 @@
 <h2 id="pase">Season pass</h2>
 <div class="con-captura">
 <div class="texto">
-<p>Every <strong>calendar month</strong> is a new season of <strong>30 levels</strong>. Everything you play gives experience (XP), and every <strong>100 XP</strong> is one pass level.</p>
+<p>Every <strong>calendar month</strong> is a new season of <strong>50 levels</strong>. Everything you play gives experience (XP), and every <strong>180 XP</strong> is one pass level. You can also <strong>“Level up now”</strong> for 30 diamonds, as often as you like, up to level 50.</p>
 
 <h3 id="xp">How to earn experience</h3>
 <div class="tabla"><table>
@@ -316,6 +359,7 @@
 <tr><th>Adventure level completed</th><td>20 + 10 per star (30 to 50)</td></tr>
 <tr><th>Classic game</th><td>1 per 40 points, up to 80</td></tr>
 <tr><th>Tournament game</th><td>40 + 1 per 40 points, up to 120</td></tr>
+<tr><th><a href="#duelo">Arena</a> match</th><td>25 for a win, 15 for a draw and 10 for a loss</td></tr>
 <tr><th>Daily mission claimed</th><td>30</td></tr>
 </tbody></table></div>
 
@@ -324,22 +368,52 @@
 <div class="tabla"><table>
 <thead><tr><th></th><th>Free track</th><th>Premium track</th></tr></thead>
 <tbody>
-<tr><th>Diamonds</th><td>30 in total: 5 every 5 levels</td><td>260 in total: 20 on eight levels and 100 on level 30</td></tr>
-<tr><th>Coins</th><td>2,100 in total, 100 or 150 at a time</td><td>3,600 in total, 400 at a time</td></tr>
-<tr><th>Boosters</th><td>6 of each (1 Hammer, 1 Rotate and 1 Swap at a time)</td><td>16 of each (2 of each at a time)</td></tr>
-<tr><th>Theme</th><td>—</td><td><a href="temas.html">Aurora</a>, on level 10</td></tr>
-<tr><th>Avatar</th><td>—</td><td>Rocket face (level 5), Crystal frame (level 15) and Trophy face (level 25)</td></tr>
+<tr><th>Diamonds</th><td>50 in total: 5 every 5 levels</td><td>310 in total: 15 on fourteen levels and 100 on level 25</td></tr>
+<tr><th>Coins</th><td>2,200 in total, 60 or 100 at a time</td><td>4,500 in total, 300 at a time</td></tr>
+<tr><th>Boosters</th><td>10 of each (1 Hammer, 1 Rotate and 1 Swap at a time)</td><td>28 of each (2 of each at a time)</td></tr>
+<tr><th>Theme</th><td>—</td><td><a href="temas.html">Aurora</a>, on level 15</td></tr>
+<tr><th>Collection of the month</th><td>—</td><td>An avatar (level 10), the background (level 20), the other avatar (level 30) and the frame (level 40)</td></tr>
+<tr><th>Legendary</th><td>—</td><td>The animated legendary frame of the month, on level 50. It is never sold.</td></tr>
 </tbody></table></div>
+
+<h3 id="colecciones">The collection of the month</h3>
+<p>Every calendar month has its own <strong>collection</strong>: two avatars, a background and a frame, all rare, which that month are only on the premium track of the pass (levels 10, 20, 30 and 40). There are 12 collections, one per month:</p>
+<div class="tabla"><table>
+<thead><tr><th>Month</th><th>Collection</th><th>Avatars</th></tr></thead>
+<tbody>
+<tr><th>January</th><td>Liftoff</td><td>🚀 Rocket and 🏆 Trophy</td></tr>
+<tr><th>February</th><td>Ocean</td><td>🐬 Dolphin and 🦑 Squid</td></tr>
+<tr><th>March</th><td>Garden</td><td>🐌 Snail and 🦎 Lizard</td></tr>
+<tr><th>April</th><td>Circus</td><td>🤡 Clown and 🦭 Seal</td></tr>
+<tr><th>May</th><td>Pirates</td><td>☠️ Skull and 🦀 Crab</td></tr>
+<tr><th>June</th><td>Sweets</td><td>🍭 Lollipop and 🧁 Cupcake</td></tr>
+<tr><th>July</th><td>Safari</td><td>🦒 Giraffe and 🦓 Zebra</td></tr>
+<tr><th>August</th><td>Music</td><td>🎸 Guitar and 🎧 Headphones</td></tr>
+<tr><th>September</th><td>Dinosaurs</td><td>🦕 Dinosaur and 🦣 Mammoth</td></tr>
+<tr><th>October</th><td>Monsters</td><td>👹 Ogre and 🧟 Zombie</td></tr>
+<tr><th>November</th><td>Myths</td><td>🧝 Elf and 🔱 Trident</td></tr>
+<tr><th>December</th><td>Winter</td><td>🦌 Reindeer and 🎄 Pine tree</td></tr>
+</tbody></table></div>
+<ul>
+<li>Collection items are <strong>only in the pass during their month</strong>. Outside their month they are sold in the Shop for diamonds: 300 for each avatar, 350 for the background and 400 for the frame.</li>
+<li>If a pass reward is an item or a theme you <strong>already owned</strong>, the pass gives you <strong>25 diamonds</strong> instead.</li>
+<li>The level-50 <strong>legendary frame</strong> is animated, changes every month and is never sold: the only way to get it is to reach the last level of that month's premium track.</li>
+</ul>
+
+<h3 id="elite">Elite pass</h3>
+<p>The <strong>elite pass</strong> includes the season's premium pass, <strong>skips 15 levels at once</strong> and grants the <strong>animated legendary background of the month</strong>, which cannot be obtained any other way. It is bought in the Android app (US$ 9.99, example price), once per season.</p>
+
+<h3 id="detalles-pase">How rewards are claimed</h3>
 <ul>
 <li>Rewards are <strong>claimed by hand</strong> on the Pass screen, with the “Claim” button of each level you have reached.</li>
 <li>When the month changes a new season starts from scratch: <strong>claim your rewards before it ends</strong>.</li>
-<li>The <strong>premium pass</strong> is bought in the Android app and is valid for the current season. If you buy it late in the season, you can claim the premium track of every level you have already reached at once.</li>
+<li>The <strong>premium pass</strong> and the elite pass are bought in the Android app and are valid for the current season. If you buy one late in the season, you can claim the premium track of every level you have already reached at once.</li>
 <li>In the <strong>paid edition</strong> on Steam and itch.io each season's premium pass is included.</li>
 <li>The <strong>web demo</strong> only has the free track.</li>
 </ul>
-<div class="nota"><p>The free track, without paying anything, gives 30 diamonds per season.</p></div>
+<div class="nota"><p>The free track, without paying anything, gives 50 diamonds per season.</p></div>
 </div>
-<figure class="captura"><img src="img/pase.png" alt="Season pass screen: the current level and the list of the 30 levels with the free-track and premium-track reward of each" width="780" height="1688" loading="lazy"><figcaption>The Pass: free track and premium track.</figcaption></figure>
+<figure class="captura"><img src="img/pase.png" alt="Season pass screen: the current level and the list of the 50 levels with the free-track and premium-track reward of each" width="780" height="1688" loading="lazy"><figcaption>The Pass: free track and premium track.</figcaption></figure>
 </div>
 <nav class="sigue" aria-label="Previous and next page">
 <a class="btn" href="modos.html">← Modes</a>
