@@ -77,7 +77,7 @@
 <li><strong>«En este nivel ahora»</strong>: los avatares de los jugadores que están en ese nivel.</li>
 <li>El <strong>ranking del nivel</strong>: 20 jugadores ordenados por las jugadas que usaron para superarlo (menos es mejor). Al ganar vuelves a verlo, ya con tu puesto.</li>
 </ul>
-<p>Los detalles de los rankings están en <a href="competir.html#ranking">Competir</a>. En esta versión el juego no tiene servidor: los jugadores que ves en el mapa y en los rankings los simula el propio juego en tu dispositivo.</p>
+<p>Los detalles de los rankings están en <a href="competir.html#ranking">Competir</a>. En el ranking de cada nivel compites con jugadores reales, y los lugares que faltan los completan rivales de práctica que genera el juego. En el mapa, tus amigos aparecen sobre el nivel en el que van; los demás jugadores que ves ahí son de práctica.</p>
 
 <h3 id="islas">Las islas</h3>
 <p>Cada una de las seis primeras islas presenta una mecánica nueva; las islas 7, 8 y 9 suman el <a href="#musgo">musgo</a>, los <a href="#candados">candados</a> y la <a href="#cinta">cinta transportadora</a>, y las demás las combinan. Cada isla se juega con su propio <a href="temas.html">tema de tablero</a>, lo tengas comprado o no. Las jugadas de la tabla ya incluyen el recorte de los niveles difíciles.</p>
@@ -279,7 +279,7 @@
 <li>El tablero empieza con un dibujo de unas 10 celdas ocupadas, 3 teselas doradas y un par de teselas heladas. Los modificadores lo cambian: Cantera lo llena hasta unas 20 celdas, Era de hielo trae 12 heladas y Lluvia de bombas pone una bomba desde el principio y suma otra cada 4 jugadas (hasta tres a la vez, con 11 jugadas de mecha).</li>
 <li>Guardar en la reserva no gasta jugadas (salvo con Sin reserva, que la desactiva); las ayudas se pueden usar con normalidad.</li>
 <li>Tienes <strong>3 intentos por día</strong> y cuenta el mejor. Cada intento extra cuesta 3 diamantes.</li>
-<li>El torneo cambia a medianoche, según la fecha de tu dispositivo.</li>
+<li>El torneo cambia a las 00:00 UTC para todos: es la hora del servidor, no la del reloj de tu dispositivo.</li>
 </ul>
 
 <h3 id="premios">Tabla y premios</h3>
@@ -288,7 +288,7 @@
 
 <h3 id="racha">La racha</h3>
 <p>La racha cuenta los <strong>días seguidos</strong> en los que has terminado al menos una partida del torneo, con cualquier puntuación. Si hoy todavía no has jugado, la racha de ayer se mantiene hasta que acabe el día. Un día sin jugar la devuelve a cero. La racha desbloquea <a href="logros.html">logros</a> a los 3, 7, 14 y 30 días seguidos; el de 30 días da un fondo de avatar exclusivo.</p>
-<div class="nota"><p>En esta versión el juego no tiene servidor: los rivales de la tabla del torneo los genera el propio juego en tu dispositivo, y tus puntuaciones no se envían a ningún lado. El tablero sí es el mismo para todas las personas que juegan ese día, así que puedes comparar tu marca con la de otras personas por fuera del juego (por ejemplo, contándosela o mandando una captura). La pantalla <a href="competir.html#amigos">Amigos</a> no muestra las marcas del torneo.</p></div>
+<div class="nota"><p>En la tabla del torneo compites con jugadores reales de tu liga; los lugares que no ocupan jugadores reales los completan rivales de práctica que genera el juego. El tablero es el mismo para todas las personas que juegan ese día, y el día cierra a las 00:00 UTC para todos. La pantalla <a href="competir.html#amigos">Amigos</a> no muestra las marcas del torneo.</p></div>
 </div>
 <figure class="captura"><img src="img/diario.png" alt="Pantalla del Torneo del día: los dos modificadores, los intentos que quedan, la tabla de posiciones y los premios" width="780" height="1688" loading="lazy"><figcaption>El Torneo del día: modificadores, posiciones y premios.</figcaption></figure>
 </div>
@@ -300,21 +300,21 @@
 <h3 id="arena-amigos">Contra amigos</h3>
 <p>Con la Arena abierta también puedes retar a tus <a href="competir.html#amigos">amigos</a>: desde la ficha del amigo o con <strong>«Retar a un amigo»</strong> en la pantalla de la Arena.</p>
 <ul>
-<li><strong>Si tu amigo está en línea,</strong> el combate es en vivo, igual que contra un rival cualquiera: las mismas piezas para los dos y 60 segundos.</li>
-<li><strong>Si no está en línea,</strong> juegas tu minuto, el reto le llega con las mismas piezas y, cuando responde, el resultado llega a tu <a href="competir.html#buzon">buzón</a> con su premio.</li>
-<li><strong>Tus amigos también te retan:</strong> sus retos aparecen arriba de la lista de amigos, en «Te retaron», hasta dos por día.</li>
+<li><strong>Es por turnos:</strong> juegas tu minuto y mandas el reto. Tu amigo no tiene que estar en línea: juega más tarde, con las mismas piezas, y el resultado te llega al <a href="competir.html#buzon">buzón</a> con su premio. Ninguno ve la marca del otro antes de jugar.</li>
+<li><strong>Hace falta conexión</strong> para mandar el reto: sin conexión, el reto no se envía.</li>
+<li><strong>Tus amigos también te retan:</strong> sus retos aparecen arriba de la lista de amigos, en «Te retaron». Un reto se puede responder durante 7 días, y con un mismo amigo puedes tener hasta 3 retos tuyos sin responder.</li>
 <li>Los combates con amigos son <strong>amistosos: no suman copas</strong> para la Liga.</li>
 <li>Sí dan monedas, las mismas que la Arena (40 por ganar, 20 por empatar y 10 por perder) y dentro del mismo límite diario de 5 combates con premio completo, y experiencia del pase.</li>
 <li>Quedan en el historial de combates de la Arena.</li>
 </ul>
-<p>En esta versión los amigos los genera el juego, igual que los rivales de la Arena.</p>
+<p>Los amigos son personas reales: cómo sumarlos está en <a href="competir.html#sumar-amigos">Competir</a>.</p>
 </div>
 
 <h2 id="duo">Dúo cooperativo</h2>
 <div class="texto">
 <p>Dos jugadores, cada uno en su tablero y con sus propias piezas, y un objetivo común: durante <strong>2 minutos</strong>, las líneas que limpian los dos <strong>se suman</strong> para abrir hasta tres cofres. Está en la pantalla de la Arena y se abre junto con ella.</p>
 <ul>
-<li><strong>Con quién:</strong> «Buscar compañero» te pone con alguien al azar; «Con un amigo» te deja elegir a uno de tus <a href="competir.html#amigos">amigos</a>, que tiene que estar en línea porque el dúo se juega en vivo.</li>
+<li><strong>Con quién:</strong> «Con un amigo» te deja elegir a uno de tus <a href="competir.html#amigos">amigos</a>: juegas con su <strong>última partida grabada</strong>, así que no hace falta que esté conectado, y él recibe después una carta en el buzón con un pequeño premio. «Buscar compañero» usa la partida grabada de otro jugador real de tu liga, si hay alguna; si no, te pone un compañero de práctica.</li>
 <li><strong>Tres cofres:</strong> cada uno se abre cuando el equipo llega a una cantidad de líneas, que depende de tu liga.</li>
 <li><strong>Impulso de equipo:</strong> cada 8 líneas del equipo se suman 6 segundos al reloj.</li>
 <li>No hay ayudas ni pausa. Si sales, el dúo termina y no hay premio.</li>
@@ -346,7 +346,7 @@
 <tr><th>3</th><td class="n"><span class="num"><span class="moneda" aria-hidden="true"></span> 70</span></td><td class="n">15</td><td class="n">40</td></tr>
 </tbody></table></div>
 <p>Los <strong>3 primeros dúos del día</strong> pagan el premio completo. Después, cada dúo da 5 monedas; las copas y la experiencia se siguen sumando. La <a href="competir.html#edificios-lejanos">mejora de monedas de los edificios de la Arena</a> no se aplica al dúo.</p>
-<p>En esta versión los compañeros de dúo los genera el juego, igual que los rivales de la Arena.</p>
+<p>Tu compañero juega con una partida grabada: lo que ves es cómo fueron sus líneas en esa partida. Tu propia partida de Arena o de dúo también queda grabada (solo las líneas que llevabas cada 5 segundos) para que otros jugadores puedan jugar contigo.</p>
 </div>
 <nav class="sigue" aria-label="Página anterior y siguiente">
 <a class="btn" href="puntuacion.html">← Puntuación</a>

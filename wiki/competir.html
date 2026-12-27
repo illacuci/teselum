@@ -26,7 +26,7 @@
 <h1>Competir: torneo, ligas, perfil y pase</h1>
 <p class="entrada">Todo lo que juegas cuenta para algo más que la partida: el Torneo del día, el ranking de cada nivel, el ranking de Aventura, el ranking de logros, la liga de la semana y el pase de la temporada.</p>
 
-<div class="nota"><p><strong>Rivales simulados:</strong> en esta versión el juego no tiene servidor, así que los rivales de todos los rankings (de nivel, de Aventura y de logros), de los torneos y de las ligas, y los jugadores que ves en el mapa, los genera el propio juego en tu dispositivo; también los <a href="#amigos">amigos</a>. Por eso mismo no se envía ningún dato tuyo a ningún lado: tu nombre, tu avatar y tus puntuaciones no salen del dispositivo, salvo que decidas compartir tu <a href="#invita">enlace de invitación</a>, que lleva dentro tu nombre y tu avatar. Los premios son reales dentro del juego. En una versión futura está previsto un servidor para tener rankings reales y una hora oficial.</p></div>
+<div class="nota"><p><strong>Jugadores reales y rivales de práctica:</strong> en el Torneo del día, la liga, el ranking de cada nivel, el Clásico de la semana y los rankings de Aventura y de logros compites con <strong>jugadores reales</strong>. Los lugares que no ocupan jugadores reales los completan <strong>rivales de práctica</strong> que genera el juego: así las tablas nunca están vacías. Los <a href="#amigos">amigos</a> son personas reales. Siguen siendo de práctica los rankings de los niveles de la <a href="modos.html#semanal">Isla de la semana</a>, los rivales que te busca la <a href="#duelo">Arena</a>, los de la <a href="#carrera">Carrera de islas</a> y los jugadores que ves en el mapa (salvo tus amigos). Sin conexión, todo funciona con rivales de práctica. Tu nombre de perfil, tu avatar y tus marcas se guardan en tu <a href="#cuenta">cuenta</a> y los ven otros jugadores: el detalle está en la <a href="privacidad.html">política de privacidad</a>.</p></div>
 
 <h2 id="torneo-o-liga">Torneo del día y Liga semanal: en qué se diferencian</h2>
 <div class="texto">
@@ -36,7 +36,7 @@
 <thead><tr><th></th><th><a href="#torneo">Torneo del día</a></th><th><a href="#liga">Liga semanal</a></th></tr></thead>
 <tbody>
 <tr><th>Qué es</th><td>Una sola partida con las reglas especiales del día (dos modificadores), iguales para todos.</td><td>No es una partida: es la suma de las <strong>copas</strong> que te da todo lo que juegas.</td></tr>
-<tr><th>Cuánto dura</th><td>Un día. Se cierra a medianoche.</td><td>Una semana, de lunes a domingo.</td></tr>
+<tr><th>Cuánto dura</th><td>Un día. Se cierra a las 00:00 UTC.</td><td>Una semana, de lunes a domingo. Se cierra a las 00:00 UTC del lunes.</td></tr>
 <tr><th>Contra quién</th><td>Una tabla de 50 jugadores.</td><td>Un grupo de 20 jugadores de tu misma liga.</td></tr>
 <tr><th>Qué cuenta</th><td>Tu <strong>mejor puntaje</strong> en esa partida.</td><td>Las copas de la semana: niveles de Aventura (15 a 145 cada uno), partidas de Clásico (hasta 300), partidas de torneo (hasta 80), el puesto final en el torneo (hasta 100), combates de la Arena (3 a 15), dúos cooperativos (2 a 15) y misiones cobradas (10 cada una).</td></tr>
 <tr><th>Intentos</th><td>3 por día; cada intento extra cuesta 3 diamantes.</td><td>Sin límite: cuanto más juegas, más copas sumas.</td></tr>
@@ -74,7 +74,7 @@
 <li>Cada intento extra cuesta <strong>3 diamantes</strong>; el juego te pide <a href="ayudas-y-monedas.html#confirmacion">confirmación</a> antes de gastarlos.</li>
 <li>El tablero y las piezas son los mismos en todos los intentos, así que cada repetición sirve para planificar mejor.</li>
 <li>Entras en la tabla al terminar tu primera partida. Durante el día los rivales van entrando y mejorando sus marcas: tu puesto puede cambiar hasta el cierre.</li>
-<li>El torneo cambia a medianoche, según la fecha de tu dispositivo.</li>
+<li>El torneo cambia a las 00:00 UTC para todos: es la hora del servidor, no la del reloj de tu dispositivo.</li>
 </ul>
 
 <h3 id="premios-torneo">Premios del torneo</h3>
@@ -221,7 +221,7 @@
 <li>Puedes empezar 2 carreras por día.</li>
 <li>Premios: 1.º, 150 monedas y 1 diamante; 2.º, 80 monedas; 3.º, 40 monedas.</li>
 </ul>
-<p>En esta versión los rivales de la carrera los genera el juego, igual que en los rankings.</p>
+<p>Los rivales de la carrera son rivales de práctica: los genera el juego.</p>
 
 <h2 id="islas">Restaurar las islas</h2>
 <p>Las estrellas de la Aventura también sirven para reconstruir las islas. <strong>Cada isla tiene su propio edificio</strong>, que se levanta en 5 etapas. Solo puedes construir en las islas a las que ya llegaste.</p>
@@ -279,22 +279,23 @@
 <li>Los <strong>5 primeros combates del día</strong> pagan el premio completo en monedas. A partir del sexto, cada combate da 5 monedas, ganes o pierdas. Las copas y la experiencia no cambian.</li>
 <li>La pantalla de la Arena guarda el <strong>historial de tus últimos 10 combates</strong>: el rival, los puntos de cada uno y el resultado.</li>
 <li>El rival es de tu misma liga: cuanto más alta, más rápido y preciso juega.</li>
-<li>Por ahora los rivales son simulados; con el servidor en línea se jugará contra otras personas.</li>
+<li>Los rivales que te busca la Arena son rivales de práctica, generados por el juego. Contra personas reales se juega retando a tus <a href="#amigos">amigos</a>, por turnos.</li>
 </ul>
 <p>En la misma pantalla están <strong>«Retar a un amigo»</strong>, para jugar <a href="modos.html#arena-amigos">combates amistosos contra tus amigos</a>, y el <a href="modos.html#duo">Dúo cooperativo</a>, en el que dos jugadores suman líneas para un objetivo común.</p>
 
 <h2 id="amigos">Amigos</h2>
 <p>El botón redondo <strong>Amigos</strong> está en la escena de la pantalla de inicio, arriba del <a href="#buzon">buzón</a>. Muestra un número cuando tienes solicitudes, retos o regalos pendientes. La pantalla tiene dos pestañas, <strong>«Mis amigos»</strong> y <strong>«Agregar»</strong>, y puedes tener hasta <strong>50 amigos</strong>.</p>
-<p>En esta versión los amigos los genera el juego, igual que los rivales de los rankings.</p>
+<p>Tus amigos son <strong>personas reales</strong> que juegan Teselum. Para sumarlos, mandar regalos y retarlos hace falta conexión.</p>
 
 <h3 id="sumar-amigos">Cómo sumar amigos</h3>
 <p>Hay cuatro formas:</p>
 <ul>
-<li><strong>Con su código de amigo:</strong> cada jugador tiene el suyo, con el formato ABC-DEF (seis letras o números, sin I, O, 0 ni 1). El tuyo se puede copiar o compartir.</li>
-<li><strong>Aceptando una solicitud</strong> de amistad, o pidiéndole amistad a uno de los «Jugadores sugeridos».</li>
-<li><strong>Conectando tu cuenta</strong> con Google, Facebook o Apple: los contactos que ya juegan se agregan solos como amigos. La primera vez da <strong>30 diamantes</strong>. En esta versión la conexión es simulada: no se abre ninguna cuenta ni se envía ningún dato, y el progreso sigue guardado solo en tu dispositivo.</li>
-<li><strong>Con tu enlace de invitación:</strong> quien entra al juego con ese enlace arranca siendo tu amigo y recibe <strong>200 monedas</strong> de bienvenida en el buzón, una sola vez.</li>
+<li><strong>Con su código de amigo:</strong> cada jugador tiene el suyo, con el formato ABC-DEF (seis letras o números, sin I, O, 0 ni 1). El tuyo se puede copiar o compartir. Al escribir el código de otra persona le mandas una solicitud.</li>
+<li><strong>Aceptando una solicitud</strong> de amistad que te mandó otro jugador.</li>
+<li><strong>Desde los «Jugadores sugeridos»:</strong> son otros jugadores reales, activos hace poco y de nivel parecido al tuyo. Les pides amistad y quedan como amigos cuando aceptan.</li>
+<li><strong>Con tu enlace de invitación:</strong> quien entra al juego por primera vez con ese enlace queda como tu amigo y recibe <strong>200 monedas</strong> de bienvenida en el buzón, una sola vez. Si esa persona ya jugaba, te llega su solicitud de amistad.</li>
 </ul>
+<p>El inicio de sesión con Google, Facebook o Apple todavía no está disponible, y el juego no pide acceso a tus contactos.</p>
 
 <h3 id="lista-amigos">La lista y el mapa</h3>
 <p>«Mis amigos» es un <strong>ranking entre amigos</strong>, tú incluido. Se puede ordenar por <strong>copas de la semana</strong>, por <strong>avance en la Aventura</strong> o por <strong>mejor partida del Clásico</strong>, y muestra quién está en línea.</p>
@@ -309,12 +310,12 @@
 <ul>
 <li><strong>Una vez por día</strong> puedes mandarle un regalo a cada amigo, de a uno o con «Regalar a todos».</li>
 <li>Regalar <strong>no cuesta nada</strong>: tu amigo recibe 15 monedas.</li>
-<li>Tus amigos también regalan, y casi siempre devuelven el regalo al día siguiente si les regalaste.</li>
+<li>Tus amigos también pueden regalarte. Un regalo se cobra el mismo día o al día siguiente; después se vence.</li>
 <li>Puedes cobrar hasta <strong>8 regalos por día</strong>, de 15 monedas cada uno.</li>
 </ul>
 
 <h3 id="invita">Invita y gana</h3>
-<p>Cuando las personas que invitaste con tu enlace se suman al juego, ganas diamantes. Cada premio se cobra una sola vez. En esta versión, sin cuentas, el juego todavía no puede saber quién entró con tu enlace: el contador empieza a moverse cuando el juego tenga cuentas.</p>
+<p>Cuando las personas que invitaste con tu enlace se suman al juego, ganas diamantes. Cada premio se cobra una sola vez. Cuenta cada persona que abre el juego por primera vez con tu enlace: el servidor guarda quién la invitó.</p>
 <div class="tabla"><table>
 <thead><tr><th>Invitados que se sumaron</th><th class="n">Diamantes</th></tr></thead>
 <tbody>
@@ -334,12 +335,24 @@
 <li>Se guardan las últimas 30 cartas. Puedes <strong>borrar las cartas leídas</strong>, una por una o todas juntas con «Borrar las cartas leídas»; las que tienen un premio sin cobrar no se borran.</li>
 </ul>
 
+<h2 id="cuenta">Cuenta y progreso en la nube</h2>
+<p>La primera vez que abres el juego con conexión se crea sola una <strong>cuenta anónima</strong> para ese dispositivo en el servidor del juego. No pide correo, teléfono, nombre real ni contraseña. Desde entonces el progreso se guarda en el dispositivo y se sube solo a tu cuenta. Lo ves en <strong>Ajustes › Cuenta</strong>.</p>
+<ul>
+<li><strong>Seguir en otro dispositivo:</strong> en Ajustes › Cuenta toca «Crear código de recuperación». Es un código de 16 letras y números, con el formato XXXX-XXXX-XXXX-XXXX. En el otro dispositivo, Ajustes › Cuenta › «Tengo un código»: el progreso de ese dispositivo se cambia por el de tu cuenta.</li>
+<li><strong>Cuida el código:</strong> quien lo tenga puede entrar a tu cuenta. Guárdalo en un lugar seguro y no lo compartas. El servidor guarda solo una huella del código, no el código.</li>
+<li><strong>Sin código no hay recuperación:</strong> si borras los datos del navegador o de la app, o cambias de dispositivo, sin el código no se puede volver a entrar a la cuenta. Conviene crearlo cuanto antes.</li>
+<li><strong>Dos progresos:</strong> si dos dispositivos tienen avances distintos sin sincronizar, el juego te muestra los dos y te pregunta con cuál seguir. El otro se pierde.</li>
+<li><strong>Sin conexión:</strong> puedes seguir jugando. El progreso queda en el dispositivo y se sube cuando vuelve la conexión.</li>
+<li><strong>Hora oficial:</strong> el día de juego (torneo, misiones y regalo diario) y la semana de liga cambian a las <strong>00:00 UTC</strong> para todos. Es la hora del servidor, no la del reloj de tu dispositivo; solo un dispositivo que nunca se conectó usa su propia fecha.</li>
+<li><strong>Borrar la cuenta:</strong> Ajustes › Cuenta › «Borrar mi cuenta» elimina del servidor la cuenta y todo lo asociado, y reinicia el juego en ese dispositivo. «Borrar progreso» es otra cosa: reinicia el progreso de juego y la cuenta sigue. Ver la <a href="privacidad.html#borrar">política de privacidad</a>.</li>
+</ul>
+
 <h2 id="perfil">Perfil y avatar</h2>
 <div class="con-captura">
 <div class="texto">
 <p>Tu nombre y tu avatar los eliges en la <a href="como-jugar.html#bienvenida">bienvenida</a>, al terminar el tutorial. Para cambiarlos, toca tu avatar, arriba a la izquierda en la pantalla de inicio, o el botón <strong>Perfil</strong> de la barra de abajo. Lo que elijas es lo que se muestra en las tablas y en el mapa de Aventura.</p>
 <ul>
-<li><strong>Nombre:</strong> de 2 a 12 caracteres. El juego propone uno provisional («Jugador» y un número). Se guarda solo en tu dispositivo; si compartes tu <a href="#invita">enlace de invitación</a>, el enlace lo lleva dentro.</li>
+<li><strong>Nombre:</strong> de 2 a 12 caracteres. El juego propone uno provisional («Jugador» y un número). Se guarda en tu <a href="#cuenta">cuenta</a> y lo ven otros jugadores en las tablas y en tu ficha: no hace falta que sea tu nombre real.</li>
 <li><strong>Avatar:</strong> se compone de una cara, un fondo y un marco.</li>
 <li>El Perfil muestra <strong>solo lo que ya es tuyo</strong>: toca una cara, un fondo o un marco para ponértelo. Lo demás se compra en la <a href="ayudas-y-monedas.html#tienda">Tienda</a>, en las pestañas Avatares, Fondos y Marcos; el botón «Ver todo en la tienda» te lleva allí. Hay artículos que no se compran con monedas ni con diamantes: los de <a href="logros.html#exclusivos">logros</a>, los del <a href="ayudas-y-monedas.html#mercado">Mercado dorado</a> (se pagan con teselas doradas) y los del <a href="#pase">pase</a>.</li>
 </ul>
