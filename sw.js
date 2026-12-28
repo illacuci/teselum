@@ -14,7 +14,8 @@ self.addEventListener('fetch', (e) => {
   const fijo = u.pathname.includes('/assets/');
   if (!fijo) {
     // Primero a la red para recibir versiones nuevas; sin conexión, a la copia.
-    e.respondWith(fetch(e.request).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return r; }).catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html'))));
+    // Las direcciones con parámetros (por ejemplo, la vuelta de Google con su código de un solo uso) no se guardan.
+    e.respondWith(fetch(e.request).then((r) => { if (!u.search) { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); } return r; }).catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html'))));
   } else {
     e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).then((red) => { const copia = red.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return red; })));
   }
