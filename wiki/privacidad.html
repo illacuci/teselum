@@ -54,7 +54,7 @@
 <li>el identificador aleatorio de la cuenta y el número del que sale tu código de amigo;</li>
 <li>tu perfil de juego: el nombre de perfil que elijas (hasta 12 caracteres; no hace falta que sea tu nombre real), el avatar, el fondo y el marco;</li>
 <li>una copia completa de tu progreso, lo mismo que se guarda en tu dispositivo (apartado 5): monedas, diamantes, ayudas, temas y artículos de avatar, estrellas, logros, pase, ajustes y lo demás;</li>
-<li>las marcas que entran en las tablas: tu puntuación del Torneo del día, tus copas de la liga de la semana, tu mejor marca en cada nivel de Aventura, tu mejor Clásico de la semana, tus mejores marcas en los juegos de cada fiesta, el nivel alcanzado, tus estrellas y tus puntos de logros;</li>
+<li>las marcas que entran en las tablas: tu puntuación del Torneo del día, tus copas de la liga de la semana, tu mejor marca en cada nivel de Aventura, tu mejor Clásico de la semana, tu mejor combate de Arena de la semana, tus mejores marcas en los juegos de cada fiesta, el nivel alcanzado, tus estrellas y tus puntos de logros;</li>
 <li>tu lista de amigos y el registro de las solicitudes, los regalos, los retos y los dúos entre ustedes;</li>
 <li>tu última partida grabada de la Arena (las piezas que te tocaron, las jugadas que hiciste, en qué momento y tu puntaje) y del Dúo cooperativo (cuántas líneas llevabas cada 5 segundos), para que otro jugador pueda jugar contra esa partida o «con» ella; y los tiempos de tu última Carrera de islas, para que otros corran contra ella;</li>
 <li>qué cartas del buzón ya recibiste, quién te invitó (si entraste por primera vez con un enlace de invitación) y las fechas de creación de la cuenta y de tu última conexión;</li>
@@ -67,7 +67,7 @@
 <p><strong>Sin conexión:</strong> el juego funciona igual y guarda en el dispositivo; cuando vuelve la conexión, sincroniza. Si el juego nunca llega a conectarse, no se crea ninguna cuenta ni se envía ningún dato.</p>
 
 <h2 id="otros-jugadores">4. Qué ven otros jugadores</h2>
-<p>Los demás jugadores pueden ver tu <strong>perfil de juego</strong>: el nombre de perfil, el avatar, el fondo y el marco; tu liga y tus copas de la semana; tu nivel de Aventura y tus estrellas; tu mejor Clásico; tus puntos de logros, y tus marcas en las tablas (Torneo del día, liga, ranking de cada nivel, Clásico de la semana, Aventura y logros). En tu ficha, que ven tus amigos, quienes tienen tu código de amigo y los jugadores a quienes el juego te sugiere, aparece también si estás en línea o hace cuánto fue tu última conexión.</p>
+<p>Los demás jugadores pueden ver tu <strong>perfil de juego</strong>: el nombre de perfil, el avatar, el fondo y el marco; tu liga y tus copas de la semana; tu nivel de Aventura y tus estrellas; tu mejor Clásico; tus puntos de logros, y tus marcas en las tablas (Torneo del día, liga, ranking de cada nivel, Clásico de la semana, Arena de la semana, Aventura y logros). En tu ficha, que ven tus amigos, quienes tienen tu código de amigo y los jugadores a quienes el juego te sugiere, aparece también si estás en línea o hace cuánto fue tu última conexión.</p>
 <p>Nada más: no hay chat ni mensajes libres, y el identificador de tu cuenta no sale nunca del servidor. Los jugadores se identifican entre sí por el código de amigo.</p>
 <p><strong>Rivales de práctica:</strong> los lugares de las tablas que no ocupan jugadores reales los completan «rivales de práctica» que genera el juego. No son personas y no hay datos de nadie detrás.</p>
 <p><strong>Amigos:</strong> son personas reales. Se suman con el código de amigo, con el enlace de invitación, aceptando solicitudes o desde los jugadores sugeridos. El juego no pide acceso a tus contactos.</p>
@@ -85,7 +85,7 @@
 <li>logros y estadísticas de juego (líneas, teselas doradas, mejor combo, partidas jugadas);</li>
 <li>tu código de amigo, tu lista de amigos y el registro de solicitudes, regalos, retos, dúos e invitaciones;</li>
 <li>ajustes (sonido, música, vibración, idioma) y si ya viste el tutorial;</li>
-<li>en Android, si compraste el «Pack inicial» y si tienes el pase premium de la temporada;</li>
+<li>en Android, si compraste el «Lote inicial» y si tienes el pase premium de la temporada;</li>
 <li>la sesión de tu cuenta anónima y, si lo creaste en ese dispositivo, tu código de recuperación.</li>
 </ul>
 <p>Esta información se guarda en el almacenamiento local del navegador o de la aplicación. Con conexión, el juego sube sola una copia del progreso al servidor (apartado 3).</p>
@@ -95,7 +95,7 @@
 <div class="tabla"><table>
 <thead><tr><th>Versión</th><th>Servicios de terceros dentro del juego</th><th>Para qué</th></tr></thead>
 <tbody>
-<tr><th>Android (Google Play)</th><td>Supabase; Facturación de Google Play</td><td>Alojar el servidor del juego (cuenta anónima, progreso, tablas y amigos); procesar las compras dentro de la aplicación (diamantes, Pack inicial, Lote de fin de semana, pase premium y pase élite)</td></tr>
+<tr><th>Android (Google Play)</th><td>Supabase; Facturación de Google Play</td><td>Alojar el servidor del juego (cuenta anónima, progreso, tablas y amigos); procesar las compras dentro de la aplicación (diamantes, Lote inicial, Lote de fin de semana, pase premium, pase élite, Pack de la fiesta y Pack de la isla)</td></tr>
 <tr><th>Web (demo)</th><td>Supabase</td><td>Alojar el servidor del juego</td></tr>
 <tr><th>Steam e itch.io (escritorio)</th><td>Supabase</td><td>Alojar el servidor del juego. Edición de pago sin compras internas</td></tr>
 </tbody></table></div>
@@ -110,7 +110,7 @@
 </ul>
 
 <h2 id="compras">7. Compras</h2>
-<p>Las compras dentro de la aplicación solo existen en Android y las procesa Google Play. Nosotros no recibimos ni almacenamos los datos de tu método de pago. El juego solo recibe de Google Play la confirmación de la compra para entregar el producto, y le consulta si ya tienes el Pack inicial para poder restaurarlo. Para comprobar que la compra es real, el juego envía a nuestro servidor el comprobante que entrega Google Play (un código de la compra, sin datos de pago) y el servidor se lo consulta a Google. Del comprobante guardamos solo una huella que no permite reconstruirlo, junto con el producto, el número de pedido y tu cuenta anónima, para llevar el registro de ventas; si borras tu cuenta, ese registro queda sin ningún vínculo contigo. Los diamantes y lo demás que compres pasan a formar parte de tu progreso, también en la copia que guarda el servidor. En Steam y en itch.io, la compra del juego la procesa la propia tienda.</p>
+<p>Las compras dentro de la aplicación solo existen en Android y las procesa Google Play. Nosotros no recibimos ni almacenamos los datos de tu método de pago. El juego solo recibe de Google Play la confirmación de la compra para entregar el producto, y le consulta si ya tienes el Lote inicial para poder restaurarlo. Para comprobar que la compra es real, el juego envía a nuestro servidor el comprobante que entrega Google Play (un código de la compra, sin datos de pago) y el servidor se lo consulta a Google. Del comprobante guardamos solo una huella que no permite reconstruirlo, junto con el producto, el número de pedido y tu cuenta anónima, para llevar el registro de ventas; si borras tu cuenta, ese registro queda sin ningún vínculo contigo. Los diamantes y lo demás que compres pasan a formar parte de tu progreso, también en la copia que guarda el servidor. En Steam y en itch.io, la compra del juego la procesa la propia tienda.</p>
 
 <h2 id="menores">8. Menores</h2>
 <p>Mosaic Isles es apto para todo público por su contenido, pero no está dirigido específicamente a niños. El juego no pide datos personales a nadie, tampoco a menores. El nombre de perfil es visible para otros jugadores, así que conviene no usar el nombre real: el juego propone uno genérico. No hay chat. La versión de Android ofrece compras opcionales: si eres madre, padre o tutor, puedes exigir autenticación para las compras o desactivarlas con los controles parentales de Google Play. Para cualquier duda, o para pedir que borremos la cuenta de un menor, escríbenos a leonardocostasmartinez@gmail.com.</p>
@@ -119,7 +119,7 @@
 <ul>
 <li><strong>Borrar tu cuenta, dentro del juego:</strong> Ajustes › Cuenta › «Borrar mi cuenta». Elimina del servidor tu cuenta de juego y todo lo asociado (perfil, progreso guardado, marcas en las tablas, amigos, solicitudes, regalos, retos, partida grabada y código de recuperación) y reinicia el juego en ese dispositivo. No se puede deshacer. También se elimina el registro de la sesión anónima con la que se abrió la cuenta.</li>
 <li><strong>Borrar tu cuenta, por correo:</strong> si ya no tienes el juego o no puedes entrar, escribe a leonardocostasmartinez@gmail.com indicando tu código de amigo y la borramos nosotros.</li>
-<li><strong>Borrar progreso:</strong> Ajustes › Borrar progreso. Es otra cosa: reinicia el progreso de juego y deja la cuenta como está. Se conservan el idioma, el perfil, los diamantes y lo conseguido con ellos para el avatar, el avance del pase y el registro de la compra del Pack inicial.</li>
+<li><strong>Borrar progreso:</strong> Ajustes › Borrar progreso. Es otra cosa: reinicia el progreso de juego y deja la cuenta como está. Se conservan el idioma, el perfil, los diamantes y lo conseguido con ellos para el avatar, el avance del pase y el registro de la compra del Lote inicial.</li>
 <li><strong>En el navegador:</strong> borra los datos del sitio desde el que juegas (ajustes del navegador › datos de sitios). Esto elimina lo guardado en el dispositivo, no la cuenta del servidor.</li>
 <li><strong>En Android:</strong> Ajustes › Aplicaciones › Mosaic Isles › Almacenamiento › Borrar datos, o desinstala la aplicación. Esto elimina lo guardado en el dispositivo, no la cuenta del servidor.</li>
 <li><strong>En escritorio:</strong> desinstala el juego y borra su carpeta de datos de usuario. Esto elimina lo guardado en el dispositivo, no la cuenta del servidor.</li>
