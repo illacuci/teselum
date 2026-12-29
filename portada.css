@@ -578,27 +578,32 @@ p {
   gap: 0.7rem;
 }
 
+/* Cada red, con los colores de su marca. */
 .pie .redes .red {
   display: grid;
   place-items: center;
   width: 2.75rem;
   min-height: 2.75rem;
-  border-radius: 50%;
-  border: 2px solid var(--linea);
-  color: var(--txt);
-  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+  border-radius: 0.8rem;
+  background: var(--linea);
+  color: #fff;
+  transition: transform 0.15s, filter 0.15s;
 }
 
 .pie .redes .red:hover {
-  border-color: var(--oro);
-  color: var(--oro);
+  color: #fff;
+  filter: brightness(1.12);
   transform: translateY(-2px);
   text-decoration: none;
 }
 
 .pie .redes .red svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.pie .redes .red.instagram {
+  background: radial-gradient(circle at 28% 108%, #fdf497 0%, #fdf497 6%, #fd5949 42%, #d6249f 62%, #285aeb 96%);
 }
 
 /* ------------------------------------------------------------------ pantallas medianas y chicas */
