@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Panel · Mosaic Isles</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icono-32.png">
+<style>
+/* Panel de seguimiento de Mosaic Isles. Página privada: no muestra nada sin iniciar sesión con una cuenta que
+   figure en la tabla «admins» del servidor (ver servidor/esquema.sql, «panel de seguimiento»). Un solo archivo,
+   sin dependencias. */
+:root {
+  color-scheme: dark;
+  --fondo: #101012;
+  --surface-1: #191919;
+  --surface-2: #222224;
+  --linea: #303034;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --bueno: #0aac23;
+  --aviso: #fbb315;
+  --critico: #eb6263;
+  --radio: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--fondo); color: var(--text-primary); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- entrada */
+#entrada { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+#entrada form { width: min(360px, 100%); background: var(--surface-1); border: 1px solid var(--linea); border-radius: var(--radio); padding: 26px 24px; display: grid; gap: 14px; }
+#entrada h1 { margin: 0 0 2px; font-size: 20px; }
+#entrada p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+label.campo { display: grid; gap: 5px; font-size: 13px; color: var(--text-secondary); }
+input[type="email"], input[type="password"], input[type="search"], select {
+  background: var(--surface-2); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 12px; color: var(--text-primary); min-height: 42px; width: 100%;
+}
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.btn { background: var(--series-1); color: #fff; border: 0; border-radius: 9px; padding: 10px 16px; font-weight: 600; min-height: 42px; }
+.btn.liso { background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--linea); font-weight: 500; }
+.btn.peligro { background: transparent; color: var(--critico); border: 1px solid var(--critico); font-weight: 500; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.error { color: var(--critico); font-size: 14px; min-height: 1.2em; }
+
+/* ---------- armazón */
+header.barra { position: sticky; top: 0; z-index: 5; background: rgba(16, 16, 18, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+.barra .fila { max-width: 1240px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.barra h1 { font-size: 17px; margin: 0; margin-right: auto; display: flex; align-items: baseline; gap: 10px; }
+.barra h1 small { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.barra select { width: auto; min-height: 36px; padding: 6px 10px; }
+.barra .btn { min-height: 36px; padding: 6px 12px; }
+.interr { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+.interr input { width: 16px; height: 16px; accent-color: var(--series-1); }
+nav.pestanas { max-width: 1240px; margin: 0 auto; padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+nav.pestanas::-webkit-scrollbar { display: none; }
+nav.pestanas button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; color: var(--text-secondary); white-space: nowrap; font-size: 14px; }
+nav.pestanas button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--series-1); font-weight: 600; }
+nav.pestanas .cuenta { background: var(--critico); color: #111; border-radius: 9px; font-size: 11px; font-weight: 700; padding: 1px 6px; margin-left: 5px; }
+main.cuerpo { max-width: 1240px; margin: 0 auto; padding: 18px 18px 60px; display: grid; gap: 16px; }
+.aviso { background: var(--surface-1); border: 1px solid var(--linea); border-left: 3px solid var(--aviso); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--text-secondary); }
+
+/* ---------- piezas */
+.fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.ficha { background: var(--surface-1); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; min-width: 0; }
+.ficha .rot { font-size: 12.5px; color: var(--text-secondary); }
+.ficha .val { font-size: 28px; font-weight: 650; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.ficha .nota { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+.delta { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.delta.sube { color: var(--bueno); }
+.delta.baja { color: var(--critico); }
+.tarjeta { background: var(--surface-1); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px 18px; min-width: 0; }
+.tarjeta h2 { margin: 0; font-size: 15px; }
+.tarjeta .sub { margin: 2px 0 12px; font-size: 13px; color: var(--text-secondary); }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.leyenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+.leyenda i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+svg.graf { display: block; width: 100%; height: auto; overflow: visible; }
+svg.graf text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg.graf .rej { stroke: var(--linea); stroke-width: 1; }
+svg.graf .eje { stroke: #4a4a50; stroke-width: 1; }
+svg.graf .guia { stroke: #6a6a72; stroke-width: 1; stroke-dasharray: 3 3; }
+details.tabla { margin-top: 10px; font-size: 13px; }
+details.tabla summary { color: var(--text-secondary); cursor: pointer; width: max-content; }
+.rollo { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12.5px; position: sticky; top: 0; background: var(--surface-1); }
+td.d, th.d { text-align: right; font-variant-numeric: tabular-nums; }
+tr.toca { cursor: pointer; }
+tr.toca:hover td { background: var(--surface-2); }
+.marca { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 6px; padding: 1px 6px; border: 1px solid var(--linea); color: var(--text-secondary); margin-left: 6px; }
+.marca.roja { color: var(--critico); border-color: var(--critico); }
+.barras { display: grid; gap: 9px; }
+.barras .b { display: grid; grid-template-columns: minmax(96px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: 13.5px; }
+.barras .b .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barras .b .pista { height: 12px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.barras .b .pista i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); min-width: 2px; }
+.barras .b .v { font-variant-numeric: tabular-nums; color: var(--text-secondary); min-width: 44px; text-align: right; }
+.vacio { color: var(--text-secondary); font-size: 14px; padding: 18px 0; text-align: center; }
+#globo { position: fixed; z-index: 30; pointer-events: none; background: #2b2b30; border: 1px solid #45454c; border-radius: 9px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); max-width: 260px; }
+#globo b { display: block; margin-bottom: 3px; }
+#globo span { display: flex; gap: 8px; align-items: center; color: var(--text-secondary); }
+#globo span i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+#globo span em { font-style: normal; color: var(--text-primary); margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
+.celda { display: inline-block; min-width: 86px; padding: 3px 8px; border-radius: 6px; text-align: right; }
+
+/* ---------- jugadores y ficha */
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.filtros input[type="search"] { flex: 1 1 220px; }
+.filtros select { width: auto; }
+.paginas { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+#hoja { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.55); display: flex; justify-content: flex-end; }
+#hoja .panel { width: min(560px, 100%); height: 100%; overflow-y: auto; background: var(--fondo); border-left: 1px solid var(--linea); padding: 18px 18px 40px; display: grid; gap: 14px; align-content: start; }
+#hoja .cab { display: flex; align-items: flex-start; gap: 10px; }
+#hoja .cab h2 { margin: 0; font-size: 20px; flex: 1; overflow-wrap: anywhere; }
+#hoja .cab small { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); margin-top: 2px; }
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+.datos div { background: var(--surface-1); border: 1px solid var(--linea); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+.datos div span { display: block; font-size: 12px; color: var(--text-secondary); }
+.datos div b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dias { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; }
+.dias i { aspect-ratio: 1; border-radius: 3px; background: var(--surface-2); }
+.dias i.si { background: var(--series-1); }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.enlace { background: none; border: 0; padding: 0; color: var(--series-1); text-decoration: underline; }
+@media (max-width: 560px) {
+  .barra .fila { padding: 8px 12px; gap: 8px; }
+  main.cuerpo { padding: 14px 12px 50px; }
+  .fichas { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ficha .val { font-size: 23px; }
+  .tarjeta { padding: 14px 12px; }
+}
+</style>
+</head>
+<body>
+
+<main id="entrada" hidden>
+  <form id="formEntrada" autocomplete="on">
+    <div>
+      <h1>Panel de Mosaic Isles</h1>
+      <p>Solo para administradores.</p>
+    </div>
+    <label class="campo">Correo<input type="email" id="correo" name="username" autocomplete="username" required></label>
+    <label class="campo">Contraseña<input type="password" id="clave" name="password" autocomplete="current-password" required></label>
+    <div class="error" id="errorEntrada" role="alert"></div>
+    <button class="btn" id="botonEntrar">Entrar</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="barra">
+    <div class="fila">
+      <h1>Mosaic Isles <small id="actualizado"></small></h1>
+      <select id="rango" aria-label="Período de los gráficos">
+        <option value="7">7 días</option>
+        <option value="30" selected>30 días</option>
+        <option value="90">90 días</option>
+      </select>
+      <label class="interr"><input type="checkbox" id="conPruebas">Cuentas de prueba</label>
+      <button class="btn liso" id="recargar">Actualizar</button>
+      <button class="btn liso" id="salir">Salir</button>
+    </div>
+    <nav class="pestanas" role="tablist" id="pestanas"></nav>
+  </header>
+  <main class="cuerpo" id="cuerpo"></main>
+</div>
+
+<div id="hoja" hidden></div>
+<div id="globo" hidden></div>
+
+<script>
+'use strict';
+// ---------------------------------------------------------------- servidor
+// La dirección y la llave son públicas (las mismas del juego). En localhost se puede apuntar al servidor de
+// prueba con «?servidor=http://localhost:4321»; en el sitio publicado ese parámetro se ignora.
+const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+const NUBE_URL = (local && new URLSearchParams(location.search).get('servidor')) || 'https://elryyktgpxkvkaemtuav.supabase.co';
+const NUBE_CLAVE = 'sb_publishable_lt1BN-xQxvVn_D2Rh-yH0w_v3_HP2uA';
+const CLAVE_SESION = 'mosaic-panel';
+
+let sesion = null;
+try { sesion = JSON.parse(localStorage.getItem(CLAVE_SESION) || 'null'); } catch { sesion = null; }
+
+async function pedir(ruta, cuerpo, token) {
+  let r;
+  try {
+    r = await fetch(NUBE_URL + ruta, {
+      method: 'POST',
+      headers: { apikey: NUBE_CLAVE, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+      body: JSON.stringify(cuerpo ?? {}),
+    });
+  } catch {
+    throw { estado: 0, mensaje: 'sin_conexion' };
+  }
+  const texto = await r.text();
+  let dato = null;
+  try { dato = texto ? JSON.parse(texto) : null; } catch { dato = null; }
+  if (!r.ok) throw { estado: r.status, mensaje: String(dato?.message ?? dato?.msg ?? dato?.error_description ?? dato?.error_code ?? 'http ' + r.status) };
+  return dato;
+}
+function tomarSesion(r) {
+  sesion = { acceso: r.access_token, refresco: r.refresh_token, vence: Date.now() + (Number(r.expires_in) || 3600) * 1000 };
+  localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
+}
+function cerrarSesion() {
+  sesion = null;
+  localStorage.removeItem(CLAVE_SESION);
+}
+async function refrescar() {
+  tomarSesion(await pedir('/auth/v1/token?grant_type=refresh_token', { refresh_token: sesion.refresco }));
+}
+async function rpc(nombre, args) {
+  if (!sesion) throw { estado: 401, mensaje: 'sin_sesion' };
+  if (Date.now() > sesion.vence - 60000) await refrescar();
+  try {
+    return await pedir('/rest/v1/rpc/' + nombre, args, sesion.acceso);
+  } catch (e) {
+    if (e.estado !== 401) throw e;
+    await refrescar();
+    return pedir('/rest/v1/rpc/' + nombre, args, sesion.acceso);
+  }
+}
+
+// ---------------------------------------------------------------- utilidades
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const FN = new Intl.NumberFormat('es-AR');
+const FD = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (v) => FN.format(Math.round(Number(v) || 0));
+const usd = (v) => 'US$ ' + FD.format(Number(v) || 0);
+const pct = (a, b) => (b > 0 ? Math.round((100 * a) / b) + ' %' : '—');
+const fechaDia = (d, largo) => new Date(d * 86400000).toLocaleDateString('es-AR', { day: 'numeric', month: largo ? 'long' : 'short', timeZone: 'UTC' });
+const fechaHora = (ms) => new Date(ms).toLocaleString('es-AR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+function hace(ms) {
+  const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if (m < 2) return 'recién';
+  if (m < 60) return `hace ${m} min`;
+  if (m < 60 * 36) return `hace ${Math.round(m / 60)} h`;
+  return `hace ${Math.round(m / 1440)} días`;
+}
+const PRODUCTOS = {
+  diamantes_100: '70 diamantes', diamantes_550: '390 diamantes', diamantes_1200: '850 diamantes', diamantes_2600: '1.850 diamantes',
+  diamantes_6500: '4.600 diamantes', diamantes_14000: '9.900 diamantes', oferta_finde: 'Lote de fin de semana', pase_elite: 'Pase élite',
+  pack_inicial: 'Lote inicial', pase_premium: 'Pase premium', pack_fiesta: 'Pack de la fiesta', pack_isla: 'Pack de la isla',
+};
+const ORIGENES = {
+  'android-app': 'Android (app)', 'android-web': 'Android (navegador)', 'iphone-web': 'iPhone / iPad (navegador)', 'windows-web': 'Windows (navegador)',
+  'mac-web': 'Mac (navegador)', 'linux-web': 'Linux (navegador)', escritorio: 'Escritorio (app)', otro: 'Otro', 'sin dato': 'Sin dato', '': 'Sin dato',
+};
+const LIGAS = ['Bronce', 'Plata', 'Oro', 'Platino', 'Diamante', 'Maestro'];
+const ALERTAS = { diamantes: 'Diamantes que suben más de lo posible', torneo: 'Puntaje de torneo fuera de tope', clasico: 'Puntaje de Clásico fuera de tope', arena: 'Puntaje de Arena fuera de tope', fiesta: 'Puntaje de fiesta fuera de tope', copas: 'Copas fuera de tope', nivel: 'Nivel fuera de tope', estrellas: 'Estrellas fuera de tope', logros: 'Logros fuera de tope' };
+const nombrePais = (() => {
+  let f = null;
+  try { f = new Intl.DisplayNames(['es'], { type: 'region' }); } catch { f = null; }
+  return (k) => (k === '??' || !k ? 'Sin dato' : (f && f.of(k)) || k);
+})();
+const nombreAlerta = (q) => ALERTAS[q] || (String(q).startsWith('validar_') ? 'Partida que no valida (' + String(q).slice(8) + ')' : q);
+
+// Globo de detalle (uno solo para toda la página).
+const globo = $('#globo');
+function mostrarGlobo(ev, html) {
+  globo.innerHTML = html;
+  globo.hidden = false;
+  const r = globo.getBoundingClientRect();
+  let x = ev.clientX + 14;
+  let y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  globo.style.left = Math.max(6, x) + 'px';
+  globo.style.top = Math.max(6, y) + 'px';
+}
+const ocultarGlobo = () => (globo.hidden = true);
+
+// ---------------------------------------------------------------- gráficos
+function pasos(max) {
+  if (max <= 4) return { tope: Math.max(1, Math.ceil(max)), paso: 1 };
+  const bruto = max / 4;
+  const pot = Math.pow(10, Math.floor(Math.log10(bruto)));
+  const paso = [1, 2, 2.5, 5, 10].map((m) => m * pot).find((p) => p >= bruto);
+  return { tope: Math.ceil(max / paso) * paso, paso };
+}
+/**
+ * Líneas (una o varias series en la misma unidad) o barras (una serie) por día.
+ * series: [{ nombre, color, valores }]; dias: números de día; formato: cómo se escribe un valor.
+ */
+function grafico(caja, { dias, series, barras = false, formato = num }) {
+  const dibujar = () => {
+    const W = Math.max(300, caja.clientWidth);
+    const H = W < 520 ? 210 : 250;
+    const m = { i: 44, d: series.length > 1 && !barras ? 62 : 14, a: 12, b: 24 };
+    const max = Math.max(1, ...series.flatMap((s) => s.valores.map(Number)));
+    const { tope, paso } = pasos(max);
+    const ancho = W - m.i - m.d;
+    const alto = H - m.a - m.b;
+    const n = dias.length;
+    const x = (i) => m.i + (barras ? (ancho * (i + 0.5)) / n : n > 1 ? (ancho * i) / (n - 1) : ancho / 2);
+    const y = (v) => m.a + alto - (alto * v) / tope;
+    let s = '';
+    for (let v = 0; v <= tope + 1e-9; v += paso) {
+      s += `<line class="${v === 0 ? 'eje' : 'rej'}" x1="${m.i}" x2="${W - m.d}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.i - 8}" y="${y(v) + 4}" text-anchor="end">${esc(formato(v).replace('US$ ', ''))}</text>`;
+    }
+    const cada = Math.max(1, Math.ceil(n / (W < 520 ? 5 : 9)));
+    dias.forEach((d, i) => {
+      if ((n - 1 - i) % cada === 0) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(fechaDia(d))}</text>`;
+    });
+    if (barras) {
+      const an = Math.max(2, Math.min(26, ancho / n - 2));
+      series[0].valores.forEach((v, i) => {
+        const h = (alto * v) / tope;
+        if (v > 0) s += `<path fill="${series[0].color}" d="M${x(i) - an / 2},${y(0)} v${-Math.max(0, h - 4)} q0,-4 4,-4 h${an - 8} q4,0 4,4 v${Math.max(0, h - 4)} z"/>`;
+      });
+    } else {
+      const fines = series.map((se) => y(Number(se.valores[n - 1]) || 0));
+      // Las etiquetas del final no se pisan: si quedan muy juntas, se separan.
+      if (series.length === 2 && Math.abs(fines[0] - fines[1]) < 14) {
+        const medio = (fines[0] + fines[1]) / 2;
+        const arriba = fines[0] <= fines[1] ? 0 : 1;
+        fines[arriba] = medio - 7;
+        fines[1 - arriba] = medio + 7;
+      }
+      series.forEach((se, k) => {
+        s += `<polyline fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${se.valores.map((v, i) => `${x(i).toFixed(1)},${y(Number(v)).toFixed(1)}`).join(' ')}"/>`;
+        s += `<circle cx="${x(n - 1)}" cy="${y(Number(se.valores[n - 1]) || 0)}" r="4" fill="${se.color}" stroke="var(--surface-1)" stroke-width="2"/>`;
+        if (series.length > 1) s += `<text x="${x(n - 1) + 9}" y="${fines[k] + 4}" style="fill:var(--text-primary)">${esc(se.nombre)}</text>`;
+      });
+    }
+    s += `<line class="guia" id="guia" y1="${m.a}" y2="${m.a + alto}" x1="0" x2="0" visibility="hidden"/>`;
+    s += `<rect x="${m.i}" y="${m.a}" width="${ancho}" height="${alto}" fill="transparent" id="zona"/>`;
+    caja.innerHTML = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+    const zona = $('#zona', caja);
+    const guia = $('#guia', caja);
+    const mover = (ev) => {
+      const r = zona.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      const i = barras ? Math.min(n - 1, Math.floor(f * n)) : Math.round(f * (n - 1));
+      guia.setAttribute('x1', x(i));
+      guia.setAttribute('x2', x(i));
+      guia.setAttribute('visibility', 'visible');
+      mostrarGlobo(ev, `<b>${esc(fechaDia(dias[i], true))}</b>` + series.map((se) => `<span><i style="background:${se.color}"></i>${esc(se.nombre)}<em>${esc(formato(se.valores[i]))}</em></span>`).join(''));
+    };
+    zona.addEventListener('pointermove', mover);
+    zona.addEventListener('pointerdown', mover);
+    zona.addEventListener('pointerleave', () => { guia.setAttribute('visibility', 'hidden'); ocultarGlobo(); });
+  };
+  dibujar();
+  new ResizeObserver(() => { if (caja.isConnected && Math.abs(caja.clientWidth - (caja._w || 0)) > 8) { caja._w = caja.clientWidth; dibujar(); } }).observe(caja);
+}
+/** Barras verticales por categoría (una serie): etiquetas [{ corta, larga }], valores, y el detalle que muestra el globo. */
+function columnas(caja, { etiquetas, valores, detalle, formato = num }) {
+  const dibujar = () => {
+    const W = Math.max(300, caja.clientWidth);
+    const H = W < 520 ? 210 : 250;
+    const m = { i: 44, d: 10, a: 12, b: 24 };
+    const { tope, paso } = pasos(Math.max(1, ...valores));
+    const ancho = W - m.i - m.d;
+    const alto = H - m.a - m.b;
+    const n = valores.length;
+    const y = (v) => m.a + alto - (alto * v) / tope;
+    const an = Math.max(3, Math.min(34, ancho / n - 2));
+    let s = '';
+    for (let v = 0; v <= tope + 1e-9; v += paso) s += `<line class="${v === 0 ? 'eje' : 'rej'}" x1="${m.i}" x2="${W - m.d}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.i - 8}" y="${y(v) + 4}" text-anchor="end">${esc(formato(v))}</text>`;
+    const cada = Math.max(1, Math.ceil(n / (W < 520 ? 7 : 21)));
+    valores.forEach((v, i) => {
+      const cx = m.i + (ancho * (i + 0.5)) / n;
+      const h = (alto * v) / tope;
+      if (v > 0) s += `<path fill="var(--series-1)" d="M${cx - an / 2},${y(0)} v${-Math.max(0, h - 4)} q0,-4 4,-4 h${an - 8} q4,0 4,4 v${Math.max(0, h - 4)} z"/>`;
+      if (i % cada === 0) s += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${esc(etiquetas[i].corta)}</text>`;
+      s += `<rect data-i="${i}" x="${m.i + (ancho * i) / n}" y="${m.a}" width="${ancho / n}" height="${alto}" fill="transparent"/>`;
+    });
+    caja.innerHTML = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+    caja.querySelectorAll('rect[data-i]').forEach((r) => {
+      const ver = (ev) => mostrarGlobo(ev, detalle(Number(r.dataset.i)));
+      r.addEventListener('pointermove', ver);
+      r.addEventListener('pointerdown', ver);
+      r.addEventListener('pointerleave', ocultarGlobo);
+    });
+  };
+  dibujar();
+  new ResizeObserver(() => { if (caja.isConnected && Math.abs(caja.clientWidth - (caja._w || 0)) > 8) { caja._w = caja.clientWidth; dibujar(); } }).observe(caja);
+}
+/** Barras horizontales con nombre y valor a la vista. filas: [{ nombre, valor, texto? }] */
+function barrasH(filas, formato = num) {
+  if (!filas.length || filas.every((f) => !Number(f.valor))) return '<div class="vacio">Todavía no hay datos.</div>';
+  const max = Math.max(...filas.map((f) => Number(f.valor)));
+  return `<div class="barras">${filas.map((f) => `<div class="b"><span class="nom" title="${esc(f.nombre)}">${esc(f.nombre)}</span><span class="pista">${Number(f.valor) > 0 ? `<i style="width:${(100 * f.valor) / max}%"></i>` : ''}</span><span class="v">${esc(f.texto ?? formato(f.valor))}</span></div>`).join('')}</div>`;
+}
+function ficha(rotulo, valor, nota = '') {
+  return `<div class="ficha"><div class="rot">${esc(rotulo)}</div><div class="val">${valor}</div>${nota ? `<div class="nota">${nota}</div>` : ''}</div>`;
+}
+/** Cambio contra el período anterior, con flecha y texto (no solo color). */
+function cambio(ahora, antes) {
+  ahora = Number(ahora); antes = Number(antes);
+  if (!antes && !ahora) return 'sin movimiento';
+  if (!antes) return '<span class="delta sube">▲ nuevo</span> vs. semana anterior';
+  const p = Math.round((100 * (ahora - antes)) / antes);
+  if (p === 0) return 'igual que la semana anterior';
+  return `<span class="delta ${p > 0 ? 'sube' : 'baja'}">${p > 0 ? '▲' : '▼'} ${Math.abs(p)} %</span> vs. semana anterior`;
+}
+const tablaDatos = (cab, filas) => `<details class="tabla"><summary>Ver tabla</summary><div class="rollo"><table><thead><tr>${cab.map((c, i) => `<th class="${i ? 'd' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${filas.map((f) => `<tr>${f.map((c, i) => `<td class="${i ? 'd' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+
+// ---------------------------------------------------------------- vistas
+let R = null; // el resumen cargado
+let vista = 'resumen';
+const VISTAS = [['resumen', 'Resumen'], ['retencion', 'Retención'], ['avance', 'Avance'], ['economia', 'Economía'], ['actividad', 'Actividad'], ['jugadores', 'Jugadores'], ['alertas', 'Alertas']];
+const cuerpo = $('#cuerpo');
+
+function pintarPestanas() {
+  $('#pestanas').innerHTML = VISTAS.map(([id, nombre]) => `<button role="tab" data-v="${id}" aria-selected="${id === vista}">${nombre}${id === 'alertas' && R?.alertas.length ? `<span class="cuenta">${R.alertas.length}</span>` : ''}</button>`).join('');
+}
+function avisoPruebas() {
+  const t = R.totales;
+  if ($('#conPruebas').checked) return '<div class="aviso">Se están contando también las cuentas de prueba.</div>';
+  return t.pruebas ? `<div class="aviso">Hay ${num(t.pruebas)} ${t.pruebas === 1 ? 'cuenta de prueba que no se cuenta' : 'cuentas de prueba que no se cuentan'} en estos números.</div>` : '';
+}
+
+const PINTAR = {
+  resumen() {
+    const t = R.totales;
+    const dias = R.serie.map((x) => x.d);
+    cuerpo.innerHTML = `
+      <div class="fichas">
+        ${ficha('Jugadores', num(t.jugadores), `${num(t.nuevos_hoy)} ${t.nuevos_hoy === 1 ? 'nuevo' : 'nuevos'} hoy`)}
+        ${ficha('Activos hoy', num(t.activos_hoy), `${pct(t.activos_hoy, t.jugadores)} de los jugadores`)}
+        ${ficha('Activos en 7 días', num(t.activos_7), cambio(t.activos_7, t.activos_prev7))}
+        ${ficha('Nuevos en 7 días', num(t.nuevos_7), cambio(t.nuevos_7, t.nuevos_prev7))}
+        ${ficha('Ventas en 7 días', usd(t.usd_7), cambio(t.usd_7, t.usd_prev7))}
+        ${ficha('Vuelven al día siguiente', pct(R.retencion.r1.vuelven, R.retencion.r1.base), R.retencion.r1.base ? `${num(R.retencion.r1.vuelven)} de ${num(R.retencion.r1.base)} jugadores` : 'todavía sin datos')}
+      </div>
+      <section class="tarjeta">
+        <h2>Jugadores por día</h2>
+        <p class="sub">Activos: abrieron el juego ese día. Nuevos: lo abrieron por primera vez. Los días cierran a las 00:00 UTC.</p>
+        <div class="leyenda"><span><i style="background:var(--series-1)"></i>Activos</span><span><i style="background:var(--series-2)"></i>Nuevos</span></div>
+        <div id="gJug"></div>
+        ${tablaDatos(['Día', 'Activos', 'Nuevos', 'Compras', 'Ventas'], R.serie.slice().reverse().map((x) => [fechaDia(x.d, true), num(x.activos), num(x.nuevos), num(x.compras), usd(x.usd)]))}
+      </section>
+      <section class="tarjeta">
+        <h2>Ventas por día</h2>
+        <p class="sub">A precio de lista en dólares, antes de impuestos y de la comisión de la tienda.</p>
+        <div id="gVen"></div>
+      </section>
+      ${avisoPruebas()}`;
+    grafico($('#gJug'), { dias, series: [{ nombre: 'Activos', color: 'var(--series-1)', valores: R.serie.map((x) => x.activos) }, { nombre: 'Nuevos', color: 'var(--series-2)', valores: R.serie.map((x) => x.nuevos) }] });
+    if (Number(t.usd) > 0) grafico($('#gVen'), { dias, barras: true, formato: usd, series: [{ nombre: 'Ventas', color: 'var(--series-1)', valores: R.serie.map((x) => Number(x.usd)) }] });
+    else $('#gVen').innerHTML = '<div class="vacio">Todavía no hay ventas registradas.</div>';
+  },
+
+  retencion() {
+    const ks = [1, 3, 7, 14, 30];
+    const celda = (v, n) => {
+      if (v === null || v === undefined) return '<td class="d" title="Todavía no pasó ese plazo">·</td>';
+      const p = n ? v / n : 0;
+      return `<td class="d"><span class="celda" style="background:rgba(51,140,237,${(0.08 + 0.5 * p).toFixed(2)})">${n ? Math.round(100 * p) + ' %' : '—'} <small style="color:var(--text-secondary)">(${num(v)})</small></span></td>`;
+    };
+    const filas = R.cohortes.filter((c) => c.n > 0).reverse();
+    cuerpo.innerHTML = `
+      <div class="fichas">
+        ${ks.map((k) => { const r = R.retencion['r' + k]; return ficha(k === 1 ? 'Vuelven al día siguiente' : `Vuelven al día ${k}`, pct(r.vuelven, r.base), r.base ? `${num(r.vuelven)} de ${num(r.base)} jugadores` : 'todavía sin datos'); }).join('')}
+      </div>
+      <section class="tarjeta">
+        <h2>Retención por día de llegada</h2>
+        <p class="sub">De quienes llegaron cada día, cuántos jugaron exactamente 1, 3, 7, 14 y 30 días después. Un punto significa que ese plazo todavía no pasó.</p>
+        ${filas.length ? `<div class="rollo"><table><thead><tr><th>Llegaron el</th><th class="d">Jugadores</th>${ks.map((k) => `<th class="d">Día ${k}</th>`).join('')}</tr></thead><tbody>
+          ${filas.map((c) => `<tr><td>${esc(fechaDia(c.d, true))}</td><td class="d">${num(c.n)}</td>${ks.map((k) => celda(c['r' + k], c.n)).join('')}</tr>`).join('')}
+        </tbody></table></div>` : '<div class="vacio">No llegó ningún jugador en este período.</div>'}
+      </section>
+      <div class="aviso">Como referencia para juegos casuales de celular: un día 1 por encima del 35 % y un día 7 por encima del 12 % se consideran buenos. Con pocos jugadores estos porcentajes saltan mucho de un día a otro.</div>
+      ${avisoPruebas()}`;
+  },
+
+  avance() {
+    const total = R.totales.jugadores;
+    // Cuántos llegaron al menos a cada isla = los que están en ella o más adelante.
+    const llegaron = R.islas.map((_, i) => R.islas.slice(i).reduce((a, b) => a + b, 0));
+    const etI = R.islas.map((_, i) => (i < 20 ? { corta: String(i + 1), larga: `Isla ${i + 1} (niveles ${i * 15 + 1} a ${i * 15 + 15})` } : { corta: 'Fin', larga: 'Terminaron las 20 islas' }));
+    let antes = 0;
+    const alNivel = R.primeros.map((c, i) => { const v = total - antes; antes += c; return v; });
+    cuerpo.innerHTML = `
+      <div class="fichas">
+        ${ficha('Pasaron el nivel 1', pct(alNivel[1] ?? 0, total), `${num(alNivel[1] ?? 0)} de ${num(total)} jugadores`)}
+        ${ficha('Llegaron al nivel 10', pct(alNivel[9] ?? 0, total), `${num(alNivel[9] ?? 0)} jugadores`)}
+        ${ficha('Llegaron a la isla 2', pct(llegaron[1], total), `${num(llegaron[1])} jugadores`)}
+        ${ficha('Llegaron a la isla 5', pct(llegaron[4], total), `${num(llegaron[4])} jugadores`)}
+        ${ficha('Terminaron la Aventura', pct(llegaron[20], total), `${num(llegaron[20])} jugadores`)}
+      </div>
+      <section class="tarjeta">
+        <h2>Jugadores que llegaron a cada isla</h2>
+        <p class="sub">Cada isla tiene 15 niveles. La caída entre una barra y la siguiente es la gente que se quedó en esa isla.</p>
+        <div id="gIslas"></div>
+        ${tablaDatos(['Isla', 'Llegaron', '% del total', 'Están ahí'], etI.map((e, i) => [e.larga, num(llegaron[i]), pct(llegaron[i], total), num(R.islas[i])]))}
+      </section>
+      <section class="tarjeta">
+        <h2>Los primeros 30 niveles</h2>
+        <p class="sub">Jugadores que llegaron a cada nivel. Sirve para ver en qué nivel del arranque se va la gente.</p>
+        <div id="gNiveles"></div>
+      </section>
+      ${avisoPruebas()}`;
+    columnas($('#gIslas'), { etiquetas: etI, valores: llegaron, detalle: (i) => `<b>${esc(etI[i].larga)}</b><span>Llegaron<em>${num(llegaron[i])} (${pct(llegaron[i], total)})</em></span><span>Están ahí ahora<em>${num(R.islas[i])}</em></span>` });
+    columnas($('#gNiveles'), { etiquetas: alNivel.map((_, i) => ({ corta: String(i + 1) })), valores: alNivel, detalle: (i) => `<b>Nivel ${i + 1}</b><span>Llegaron<em>${num(alNivel[i])} (${pct(alNivel[i], total)})</em></span><span>Están ahí ahora<em>${num(R.primeros[i])}</em></span>` });
+  },
+
+  economia() {
+    const t = R.totales;
+    const e = R.economia || {};
+    cuerpo.innerHTML = `
+      <div class="fichas">
+        ${ficha('Ventas totales', usd(t.usd), `${num(t.compras)} ${t.compras === 1 ? 'compra' : 'compras'}`)}
+        ${ficha('Jugadores que compraron', num(t.compradores), `${pct(t.compradores, t.jugadores)} de los jugadores`)}
+        ${ficha('Venta por jugador', usd(t.jugadores ? t.usd / t.jugadores : 0), 'ventas ÷ jugadores')}
+        ${ficha('Venta por comprador', usd(t.compradores ? t.usd / t.compradores : 0), 'ventas ÷ compradores')}
+        ${ficha('Pase premium activo', num(e.premium), `${num(e.elite)} con pase élite`)}
+        ${ficha('Lote inicial comprado', num(e.pack_inicial), `${pct(e.pack_inicial, t.jugadores)} de los jugadores`)}
+      </div>
+      <div class="dos">
+        <section class="tarjeta">
+          <h2>Ventas por producto</h2>
+          <p class="sub">A precio de lista en dólares.</p>
+          ${barrasH(R.productos.map((p) => ({ nombre: PRODUCTOS[p.k] || p.k, valor: Number(p.usd), texto: `${usd(p.usd)} · ${num(p.n)}` })))}
+        </section>
+        <section class="tarjeta">
+          <h2>Monedas en manos de los jugadores</h2>
+          <p class="sub">Suma de lo que tienen guardado hoy.</p>
+          <div class="datos">
+            <div><span>Diamantes</span><b>${num(e.diamantes)}</b></div>
+            <div><span>Diamantes por jugador</span><b>${num(t.con_progreso ? e.diamantes / t.con_progreso : 0)}</b></div>
+            <div><span>Monedas</span><b>${num(e.monedas)}</b></div>
+            <div><span>Monedas por jugador</span><b>${num(t.con_progreso ? e.monedas / t.con_progreso : 0)}</b></div>
+            <div><span>Perlas</span><b>${num(e.perlas)}</b></div>
+            <div><span>Partidas jugadas</span><b>${num(e.partidas)}</b></div>
+          </div>
+        </section>
+      </div>
+      <div class="aviso">Las ventas salen de las compras de Google Play que el servidor comprobó, valuadas a precio de lista en dólares. Lo que realmente se cobra es menor (impuestos y comisión de la tienda) y está en Play Console.</div>
+      ${avisoPruebas()}`;
+  },
+
+  actividad() {
+    const m = R.modos;
+    const t = R.totales;
+    cuerpo.innerHTML = `
+      <div class="dos">
+        <section class="tarjeta">
+          <h2>Modos de juego</h2>
+          <p class="sub">Jugadores que participaron en cada uno.</p>
+          ${barrasH([
+            { nombre: 'Torneo · hoy', valor: m.torneo_hoy }, { nombre: 'Torneo · últimos 7 días', valor: m.torneo_7 }, { nombre: 'Liga · esta semana', valor: m.liga },
+            { nombre: 'Clásico · esta semana', valor: m.clasico }, { nombre: 'Arena · esta semana', valor: m.arena }, { nombre: 'Fiestas · últimas 3 semanas', valor: m.fiestas },
+          ])}
+        </section>
+        <section class="tarjeta">
+          <h2>Amigos</h2>
+          <p class="sub">Lo social del juego.</p>
+          ${barrasH([
+            { nombre: 'Amistades', valor: t.amistades }, { nombre: 'Llegaron por invitación', valor: t.invitados }, { nombre: 'Regalos · 7 días', valor: m.regalos_7 },
+            { nombre: 'Retos · 7 días', valor: m.retos_7 }, { nombre: 'Partidas a dúo · 7 días', valor: m.duos_7 },
+          ])}
+        </section>
+        <section class="tarjeta">
+          <h2>Países</h2>
+          <p class="sub">Según la última vez que entró cada jugador.</p>
+          ${barrasH(R.paises.map((p) => ({ nombre: nombrePais(p.k), valor: p.n, texto: `${num(p.n)} · ${pct(p.n, t.jugadores)}` })))}
+        </section>
+        <section class="tarjeta">
+          <h2>Dispositivos</h2>
+          <p class="sub">Dónde se juega.</p>
+          ${barrasH(R.origenes.map((p) => ({ nombre: ORIGENES[p.k] || p.k, valor: p.n, texto: `${num(p.n)} · ${pct(p.n, t.jugadores)}` })))}
+        </section>
+      </div>
+      ${avisoPruebas()}`;
+  },
+
+  jugadores() {
+    cuerpo.innerHTML = `
+      <section class="tarjeta">
+        <div class="filtros">
+          <input type="search" id="buscar" placeholder="Buscar por nombre o número de jugador" aria-label="Buscar jugador" value="${esc(lista.buscar)}">
+          <select id="orden" aria-label="Orden">
+            ${[['visto', 'Última vez'], ['creado', 'Más nuevos'], ['nivel', 'Nivel'], ['dias', 'Días jugados'], ['compras', 'Compras'], ['diamantes', 'Diamantes']].map(([v, n]) => `<option value="${v}" ${lista.orden === v ? 'selected' : ''}>${n}</option>`).join('')}
+          </select>
+        </div>
+        <div id="lista"><div class="vacio">Cargando…</div></div>
+      </section>`;
+    let reloj = 0;
+    $('#buscar').addEventListener('input', (e) => { clearTimeout(reloj); reloj = setTimeout(() => { lista.buscar = e.target.value; lista.pagina = 0; cargarLista(); }, 300); });
+    $('#orden').addEventListener('change', (e) => { lista.orden = e.target.value; lista.pagina = 0; cargarLista(); });
+    cargarLista();
+  },
+
+  alertas() {
+    cuerpo.innerHTML = `
+      <section class="tarjeta">
+        <h2>Marcas que el servidor no aceptó</h2>
+        <p class="sub">Puntajes fuera de lo posible, diamantes que suben sin compra o partidas que no validan. Una sola alerta puede ser un error; varias del mismo jugador suelen ser trampa.</p>
+        ${R.alertas.length ? `<div class="rollo"><table><thead><tr><th>Cuándo</th><th>Jugador</th><th>Qué pasó</th><th class="d">Valor</th></tr></thead><tbody>
+          ${R.alertas.map((a) => `<tr class="toca" data-num="${a.num}"><td>${esc(fechaHora(a.cuando))}</td><td>${esc(a.nombre)}</td><td>${esc(nombreAlerta(a.que))}</td><td class="d">${num(a.valor)}</td></tr>`).join('')}
+        </tbody></table></div>` : '<div class="vacio">Sin alertas.</div>'}
+      </section>
+      <div class="aviso">Validación de partidas: <b>${R.validacion === 'exigir' ? 'exigida' : 'en observación'}</b>. ${R.validacion === 'exigir' ? 'Las tablas muestran a los demás solo las marcas que el servidor comprobó.' : 'Las tablas muestran todas las marcas y solo se anota lo que no valida.'} Jugadores vetados: ${num(R.totales.vetados)}.</div>`;
+  },
+};
+
+// ---------------------------------------------------------------- lista y ficha de jugadores
+const lista = { buscar: '', orden: 'visto', pagina: 0 };
+async function cargarLista() {
+  const caja = $('#lista');
+  if (!caja) return;
+  let r;
+  try {
+    r = await rpc('panel_jugadores', { p_buscar: lista.buscar, p_orden: lista.orden, p_pagina: lista.pagina, p_pruebas: $('#conPruebas').checked });
+  } catch (e) {
+    return void (caja.innerHTML = `<div class="vacio">${esc(textoError(e))}</div>`);
+  }
+  if (!$('#lista')) return;
+  if (!r.filas.length) return void (caja.innerHTML = '<div class="vacio">No hay jugadores que coincidan.</div>');
+  const paginas = Math.max(1, Math.ceil(r.total / r.por_pagina));
+  caja.innerHTML = `<div class="rollo"><table><thead><tr><th>Jugador</th><th class="d">Nivel</th><th class="d">Estrellas</th><th>Última vez</th><th>Llegó</th><th class="d">Días</th><th class="d">Compras</th><th class="d">Diamantes</th><th>Dispositivo</th><th>País</th></tr></thead><tbody>
+    ${r.filas.map((f) => `<tr class="toca" data-num="${f.num}"><td>${esc(f.nombre)}${f.vetado ? '<span class="marca roja">vetado</span>' : ''}${f.prueba ? '<span class="marca">prueba</span>' : ''}</td><td class="d">${num(f.nivel)}</td><td class="d">${num(f.estrellas)}</td><td title="${esc(fechaHora(f.visto))}">${esc(hace(f.visto))}</td><td>${esc(new Date(f.creado).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: '2-digit' }))}</td><td class="d">${num(f.dias)}</td><td class="d">${Number(f.usd) ? usd(f.usd) : '—'}</td><td class="d">${num(f.diamantes)}</td><td>${esc(ORIGENES[f.origen] || f.origen)}</td><td>${esc(f.pais ? nombrePais(f.pais) : '—')}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="paginas"><span>${num(r.total)} ${r.total === 1 ? 'jugador' : 'jugadores'} · página ${r.pagina + 1} de ${paginas}</span><button class="btn liso" id="pagAntes" ${r.pagina <= 0 ? 'disabled' : ''}>Anterior</button><button class="btn liso" id="pagDespues" ${r.pagina + 1 >= paginas ? 'disabled' : ''}>Siguiente</button></div>`;
+  $('#pagAntes').addEventListener('click', () => { lista.pagina--; cargarLista(); });
+  $('#pagDespues').addEventListener('click', () => { lista.pagina++; cargarLista(); });
+}
+
+const hoja = $('#hoja');
+function pintarFicha(j) {
+  const p = j.progreso;
+  const hoy = Math.floor(Date.now() / 86400000);
+  const jugo = new Set(j.dias);
+  const dato = (r, v) => `<div><span>${esc(r)}</span><b>${v}</b></div>`;
+  hoja.innerHTML = `<div class="panel" role="dialog" aria-label="Ficha del jugador">
+    <div class="cab"><h2>${esc(j.nombre)}${j.vetado ? '<span class="marca roja">vetado</span>' : ''}${j.prueba ? '<span class="marca">prueba</span>' : ''}<small>Jugador n.º ${esc(j.num)} · ${j.cuenta === 'google' ? 'cuenta de Google' : 'cuenta anónima'} · ${num(j.dispositivos)} ${j.dispositivos === 1 ? 'dispositivo' : 'dispositivos'}</small></h2><button class="btn liso" id="cerrarHoja">Cerrar</button></div>
+    <div class="datos">
+      ${dato('Nivel', num(j.nivel))}${dato('Estrellas', num(j.estrellas))}${dato('Liga', esc(LIGAS[j.liga] ?? j.liga))}${dato('Mejor Clásico', num(j.clasico))}
+      ${dato('Llegó', esc(new Date(j.creado).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' })))}${dato('Última vez', esc(hace(j.visto)))}${dato('Días jugados', num(j.dias_total))}${dato('Dispositivo', esc(ORIGENES[j.origen] || j.origen))}
+      ${dato('País', esc(j.pais ? nombrePais(j.pais) : '—'))}${dato('Amigos', num(j.amigos.length))}${dato('Invitó a', num(j.invitados))}${dato('Lo invitó', j.invito ? `<button class="enlace" data-num="${j.invito.num}">${esc(j.invito.nombre)}</button>` : '—')}
+    </div>
+    <section class="tarjeta">
+      <h2>Últimos 90 días</h2>
+      <p class="sub">Cada cuadro es un día; en azul, los que jugó.</p>
+      <div class="dias">${Array.from({ length: 90 }, (_, i) => { const d = hoy - 89 + i; return `<i class="${jugo.has(d) ? 'si' : ''}" title="${esc(fechaDia(d, true))}${jugo.has(d) ? ' · jugó' : ''}"></i>`; }).join('')}</div>
+    </section>
+    ${p ? `<section class="tarjeta">
+      <h2>Progreso guardado</h2>
+      <p class="sub">Guardado n.º ${num(p.rev)}, ${esc(hace(p.actualizado))} · ${p.peso < 10240 ? FD.format(p.peso / 1024).replace(/0$/, '') : num(p.peso / 1024)} KB</p>
+      <div class="datos">
+        ${dato('Diamantes', num(p.diamantes))}${dato('Monedas', num(p.monedas))}${dato('Perlas', num(p.perlas))}${dato('Teselas doradas', num(p.doradas))}
+        ${dato('Pase', p.elite ? 'Élite' : p.premium ? 'Premium' : 'Gratis')}${dato('XP del pase', num(p.pase_xp))}${dato('Lote inicial', p.pack_inicial ? 'Comprado' : 'No')}${dato('Tutorial', p.tutorial ? 'Hecho' : 'Sin terminar')}
+        ${dato('Partidas', num(p.partidas))}${dato('Líneas', num(p.lineas))}${dato('Logros', num(p.logros))}${dato('Temas', num(p.temas))}
+        ${dato('Artículos de avatar', num(p.articulos))}${dato('Títulos', num(p.titulos))}${dato('Idioma', esc(p.idioma || 'el del dispositivo'))}${dato('Tema en uso', esc(p.tema || '—'))}
+      </div>
+    </section>` : '<div class="aviso">Este jugador todavía no guardó progreso en el servidor.</div>'}
+    <section class="tarjeta">
+      <h2>Compras</h2>
+      <p class="sub">${j.compras.length ? usd(j.compras.reduce((a, c) => a + Number(c.usd), 0)) + ' a precio de lista' : 'Sin compras.'}</p>
+      ${j.compras.length ? `<div class="rollo"><table><thead><tr><th>Cuándo</th><th>Producto</th><th class="d">Precio</th></tr></thead><tbody>${j.compras.map((c) => `<tr><td>${esc(fechaHora(c.cuando))}</td><td>${esc(PRODUCTOS[c.producto] || c.producto)}${c.veces > 1 ? `<span class="marca" title="El mismo recibo llegó ${c.veces} veces">×${c.veces}</span>` : ''}</td><td class="d">${usd(c.usd)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    </section>
+    <section class="tarjeta">
+      <h2>Marcas</h2>
+      <div class="datos" style="margin-top:10px">
+        ${dato('Mejor torneo', num(j.marcas.torneo))}${dato('Torneos jugados', num(j.marcas.torneos))}${dato('Clásico semanal', num(j.marcas.clasico_sem))}${dato('Arena', num(j.marcas.arena))}${dato('Copas', num(j.marcas.copas))}${dato('Marcas de fiesta', num(j.marcas.fiestas))}
+      </div>
+    </section>
+    ${j.amigos.length ? `<section class="tarjeta"><h2>Amigos</h2><p class="sub" style="margin-bottom:0">${j.amigos.map((a) => `<button class="enlace" data-num="${a.num}">${esc(a.nombre)}</button>`).join(' · ')}</p></section>` : ''}
+    ${j.rechazos.length ? `<section class="tarjeta"><h2>Alertas de este jugador</h2><div class="rollo" style="margin-top:8px"><table><thead><tr><th>Cuándo</th><th>Qué pasó</th><th class="d">Valor</th></tr></thead><tbody>${j.rechazos.map((a) => `<tr><td>${esc(fechaHora(a.cuando))}</td><td>${esc(nombreAlerta(a.que))}</td><td class="d">${num(a.valor)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+    <div class="acciones">
+      <button class="btn ${j.vetado ? 'liso' : 'peligro'}" data-marcar="vetado" data-valor="${j.vetado ? 0 : 1}">${j.vetado ? 'Quitar el veto' : 'Vetar de las tablas'}</button>
+      <button class="btn liso" data-marcar="prueba" data-valor="${j.prueba ? 0 : 1}">${j.prueba ? 'Ya no es de prueba' : 'Marcar como cuenta de prueba'}</button>
+    </div>
+    <p class="sub" style="margin:0;color:var(--text-secondary);font-size:13px">Un jugador vetado sigue jugando normalmente, pero no aparece en las tablas ni en los sugeridos de los demás. Una cuenta de prueba no se cuenta en este panel.</p>
+    <div class="error" id="errorFicha" role="alert"></div>
+  </div>`;
+  hoja.hidden = false;
+  hoja.dataset.num = j.num;
+}
+async function abrirFicha(n) {
+  try {
+    const j = await rpc('panel_jugador', { p_num: Number(n) });
+    if (j) pintarFicha(j);
+  } catch (e) {
+    alertaSesion(e);
+  }
+}
+const cerrarFicha = () => { hoja.hidden = true; hoja.innerHTML = ''; };
+hoja.addEventListener('click', async (ev) => {
+  const t = ev.target;
+  if (t === hoja || t.id === 'cerrarHoja') return cerrarFicha();
+  if (t.dataset.num) return abrirFicha(t.dataset.num);
+  if (t.dataset.marcar) {
+    const que = t.dataset.marcar;
+    const valor = t.dataset.valor === '1';
+    if (que === 'vetado' && valor && !confirm('¿Vetar a este jugador de las tablas? Se puede deshacer.')) return;
+    t.disabled = true;
+    try {
+      pintarFicha(await rpc('panel_marcar', { p_num: Number(hoja.dataset.num), p_que: que, p_valor: valor }));
+      cargar(true);
+    } catch (e) {
+      t.disabled = false;
+      $('#errorFicha').textContent = textoError(e);
+    }
+  }
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !hoja.hidden) cerrarFicha(); });
+cuerpo.addEventListener('click', (ev) => {
+  const f = ev.target.closest('tr[data-num]');
+  if (f) abrirFicha(f.dataset.num);
+});
+
+// ---------------------------------------------------------------- arranque
+function textoError(e) {
+  if (e?.mensaje === 'sin_conexion') return 'No hay conexión con el servidor.';
+  if (/no_admin/.test(e?.mensaje || '')) return 'Esta cuenta no es administradora del panel.';
+  if (/invalid.*credentials|invalid_grant/i.test(e?.mensaje || '')) return 'El correo o la contraseña no coinciden.';
+  if (/not confirmed/i.test(e?.mensaje || '')) return 'Ese correo todavía no está confirmado en Supabase.';
+  if (/Could not find the function|no existe la función/i.test(e?.mensaje || '')) return 'El servidor todavía no tiene las funciones del panel (falta aplicar el esquema).';
+  return 'No se pudo completar: ' + (e?.mensaje || 'error desconocido');
+}
+function mostrarEntrada(mensaje = '') {
+  $('#app').hidden = true;
+  $('#entrada').hidden = false;
+  $('#errorEntrada').textContent = mensaje;
+  cerrarFicha();
+}
+function alertaSesion(e) {
+  if (e?.estado === 401 || /refresh|Refresh|JWT|sin_sesion|no_admin/.test(e?.mensaje || '')) {
+    const m = /no_admin/.test(e?.mensaje || '') ? textoError(e) : 'La sesión venció. Entrá de nuevo.';
+    cerrarSesion();
+    mostrarEntrada(m);
+    return true;
+  }
+  return false;
+}
+function pintar() {
+  pintarPestanas();
+  PINTAR[vista]();
+  $('#actualizado').textContent = 'actualizado ' + new Date(R.generado).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+}
+let cargando = false;
+async function cargar(silencio = false) {
+  if (cargando) return;
+  cargando = true;
+  $('#recargar').disabled = true;
+  try {
+    R = await rpc('panel_resumen', { p_dias: Number($('#rango').value), p_pruebas: $('#conPruebas').checked });
+    $('#entrada').hidden = true;
+    $('#app').hidden = false;
+    // Al refrescar en segundo plano no se redibuja la lista de jugadores que se está mirando.
+    if (!silencio || vista !== 'jugadores') pintar();
+    else { pintarPestanas(); cargarLista(); }
+  } catch (e) {
+    if (!alertaSesion(e)) {
+      if ($('#app').hidden) mostrarEntrada(textoError(e));
+      else cuerpo.innerHTML = `<div class="aviso">${esc(textoError(e))}</div>`;
+    }
+  } finally {
+    cargando = false;
+    $('#recargar').disabled = false;
+  }
+}
+$('#pestanas').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-v]');
+  if (!b || !R) return;
+  vista = b.dataset.v;
+  ocultarGlobo();
+  pintar();
+  scrollTo({ top: 0 });
+});
+$('#rango').addEventListener('change', () => cargar());
+$('#conPruebas').addEventListener('change', () => { lista.pagina = 0; cargar(); });
+$('#recargar').addEventListener('click', () => cargar());
+$('#salir').addEventListener('click', () => { cerrarSesion(); R = null; mostrarEntrada(); });
+$('#formEntrada').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const boton = $('#botonEntrar');
+  boton.disabled = true;
+  $('#errorEntrada').textContent = '';
+  try {
+    tomarSesion(await pedir('/auth/v1/token?grant_type=password', { email: $('#correo').value.trim(), password: $('#clave').value }));
+    $('#clave').value = '';
+    await cargar();
+  } catch (e) {
+    $('#errorEntrada').textContent = textoError(e);
+  } finally {
+    boton.disabled = false;
+  }
+});
+// Con la pestaña a la vista, los números se refrescan solos cada cinco minutos.
+setInterval(() => { if (R && !document.hidden && hoja.hidden) cargar(true); }, 300000);
+if (sesion) cargar();
+else mostrarEntrada();
+</script>
+</body>
+</html>
